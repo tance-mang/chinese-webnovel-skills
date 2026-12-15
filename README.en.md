@@ -51,6 +51,10 @@ Idea → Spark → Outline → Killer opening → Golden-finger → Characters �
 
 ## 🚀 Install
 
+**Quick browser trial (no install):** [Try WebNovel Studio online](https://socialistic.ai/en/skill/chinese-webnovel-skills-373cce?utm_source=github&utm_medium=readme&utm_campaign=20261213-chinese-novel-gen-skill-authors&utm_content=hyperlink) without local setup or an API key—test a chapter opening hook or upload a `.txt`/`.docx` draft for retention diagnosis and AI-slop scoring before installing locally.
+
+[![Try WebNovel Studio on Socialistic](https://socialistic.ai/api/embed/chinese-webnovel-skills-373cce?lang=en)](https://socialistic.ai/en/skill/chinese-webnovel-skills-373cce?utm_source=github&utm_medium=readme&utm_campaign=20261213-chinese-novel-gen-skill-authors&utm_content=badge)
+
 > Prerequisite: [Claude Code](https://code.claude.com) installed (CLI or the VSCode / JetBrains extension).
 
 In Claude Code, run:
