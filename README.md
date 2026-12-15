@@ -52,6 +52,10 @@ Claude Code 插件 · 也可用于 ChatGPT / DeepSeek / Gemini / Kimi 等任意�
 
 ## ⚡ 3 分钟跑起来（两种用法，选一个）
 
+**先看效果（免安装）：** 可直接在浏览器[在线试跑“网文工坊”](https://socialistic.ai/zh/skill/chinese-webnovel-skills-373cce?utm_source=github&utm_medium=readme&utm_campaign=20261213-chinese-novel-gen-skill-authors&utm_content=hyperlink)，无需本地环境或自备 API Key，支持输入题材试写开篇钩子，或上传 `.txt` / `.docx` 稿件体验追读诊断与 AI 味检测。
+
+[![Try 网文工坊 · 中文网文写作 on Socialistic](https://socialistic.ai/api/embed/chinese-webnovel-skills-373cce?lang=zh)](https://socialistic.ai/zh/skill/chinese-webnovel-skills-373cce?utm_source=github&utm_medium=readme&utm_campaign=20261213-chinese-novel-gen-skill-authors&utm_content=badge)
+
 **A. 终端版（不用 Claude，接你自己的 AI，不会写代码也能跑）**
 ```bash
 git clone https://github.com/tance-mang/chinese-webnovel-skills.git
