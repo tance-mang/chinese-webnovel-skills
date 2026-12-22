@@ -1,0 +1,243 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { createVault, unlockVault, encryptState } from "../public/vault.mjs";
+import { newProject, diagnose, srt } from "../public/story.mjs";
+import { endpoint, generate } from "../public/model.mjs";
+import {
+  suggestedModules,
+  styleStats,
+  workflowInstruction,
+  validateState,
+} from "../public/workbench.mjs";
+import { allowedTarget, relay } from "../scripts/relay.mjs";
+
+test("vault encrypts metadata, recovers, rejects wrong passwords and tampering", async () => {
+  const data = {
+    projects: [newProject("秘密标题")],
+    savedKey: "private-api-key",
+  };
+  data.projects[0].chapters[0].text = "私人正文".repeat(50000);
+  const created = await createVault("long unique test password", data);
+  assert(!JSON.stringify(created.envelope).includes("秘密标题"));
+  assert(!JSON.stringify(created.envelope).includes("private-api-key"));
+  assert.deepEqual(
+    (await unlockVault(created.envelope, "long unique test password")).state,
+    data,
+  );
+  assert.deepEqual(
+    (await unlockVault(created.envelope, created.recoveryCode, true)).state,
+    data,
+  );
+  await assert.rejects(unlockVault(created.envelope, "wrong password"));
+  const changed = structuredClone(created.envelope);
+  changed.data.ciphertext =
+    (changed.data.ciphertext[0] === "A" ? "B" : "A") +
+    changed.data.ciphertext.slice(1);
+  await assert.rejects(unlockVault(changed, "long unique test password"));
+  const next = await encryptState(created.envelope, created.key, {
+    projects: [],
+  });
+  assert.notEqual(next.data.iv, created.envelope.data.iv);
+  assert.deepEqual(
+    (await unlockVault(next, "long unique test password")).state,
+    { projects: [] },
+  );
+});
+test("records detect temporal, location, resource and payoff conflicts", () => {
+  const p = newProject();
+  p.chapters.push({ text: "" });
+  p.events = [
+    { id: "a", values: ["A", "2", "5", "p", "North", ""] },
+    { id: "b", values: ["B", "3", "4", "p", "South", ""] },
+    { id: "c", values: ["C", "8", "7", "", "", "none"] },
+  ];
+  p.resources = [{ values: ["fuel", "1", "-2", "p", ""] }];
+  p.hooks = [{ values: ["clue", "1", "1", "open"] }];
+  const issues = diagnose(p).join("\n");
+  for (const phrase of [
+    "Location conflict",
+    "End precedes start",
+    "Cause not found",
+    "Negative balance",
+    "Past payoff",
+  ])
+    assert(issues.includes(phrase));
+});
+test("SRT preserves dialogue and validates times", () => {
+  const values = ["镜头", "1", "0", "2.5", "", "", "你好"];
+  assert(srt([{ values }]).includes("00:00:00,000 --> 00:00:02,500\n你好"));
+  values[3] = "-1";
+  assert.throws(() => srt([{ values }]));
+});
+test("API addresses reject embedded credentials and insecure remote endpoints", () => {
+  for (const value of [
+    "http://remote.example/v1",
+    "https://user:pass@api.example",
+    "javascript:alert(1)",
+    "https://api.example?key=secret",
+  ])
+    assert.throws(() => endpoint(value));
+  assert.equal(
+    endpoint("http://localhost:11434/v1"),
+    "http://localhost:11434/v1",
+  );
+});
+test("Responses stream must complete before a draft can be accepted", async () => {
+  const original = globalThis.fetch;
+  try {
+    for (const completed of [true, false]) {
+      globalThis.fetch = async () =>
+        new Response(
+          'data: {"type":"response.output_text.delta","delta":"正文"}\n\n' +
+            (completed ? 'data: {"type":"response.completed"}\n\n' : ""),
+          { headers: { "content-type": "text/event-stream" } },
+        );
+      const job = generate(
+        { url: "https://api.example/v1", mode: "responses", model: "test" },
+        "test-key",
+        "task",
+        new AbortController().signal,
+        () => {},
+      );
+      if (completed) assert.equal(await job, "正文");
+      else await assert.rejects(job);
+    }
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+test("genre combinations enable separate typed modules and validate restored records", () => {
+  const p = newProject();
+  p.genres = ["公路求生", "规则怪谈", "系统", "悬疑推理"];
+  assert.deepEqual(suggestedModules(p), [
+    "growth",
+    "road",
+    "rules",
+    "system",
+    "mystery",
+  ]);
+  const data = validateState({ projects: [p], config: {}, savedKey: "" });
+  assert(data.projects[0].moduleData);
+  const bad = structuredClone(data);
+  bad.projects[0].people.push({
+    id: "p",
+    values: [{ html: "invalid" }],
+    status: "confirmed",
+  });
+  assert.throws(() => validateState(bad));
+});
+test("learning and deep planning instructions retain author decisions and plain headings", () => {
+  const p = newProject();
+  p.mode = "deep";
+  p.coach = true;
+  p.language = "English";
+  const text = workflowInstruction(p);
+  for (const word of [
+    "await author confirmation",
+    "Chapter headings must be plain text",
+    "开启",
+    "English",
+  ])
+    assert(text.includes(word));
+  assert.equal(styleStats("你好。\nHello!").length, 12);
+});
+test("local connector accepts explicit model routes and rejects other destinations", () => {
+  assert.equal(
+    allowedTarget("https://api.x.ai/v1/responses").hostname,
+    "api.x.ai",
+  );
+  assert.equal(
+    allowedTarget("http://localhost:11434/v1/chat/completions").port,
+    "11434",
+  );
+  for (const target of [
+    "https://example.com/v1/responses",
+    "http://169.254.169.254/v1/models",
+    "http://127.0.0.1:22/v1/models",
+    "https://api.x.ai/admin",
+    "https://name:secret@api.x.ai/v1/models",
+  ])
+    assert.throws(() => allowedTarget(target));
+});
+test("local connector refuses cross-origin and unauthenticated requests", async () => {
+  for (const headers of [
+    { host: "127.0.0.1:4173", origin: "https://other.example" },
+    { host: "127.0.0.1:4173" },
+  ]) {
+    let status;
+    const response = { writeHead: (code) => (status = code), end: () => {} };
+    assert.equal(
+      await relay(
+        { url: "/api/relay", method: "POST", headers },
+        response,
+        "http://127.0.0.1:4173",
+      ),
+      true,
+    );
+    assert.equal(status, 403);
+  }
+});
+test("all text protocols parse Unicode SSE chunks and withhold truncated output", async () => {
+  const original = globalThis.fetch;
+  try {
+    for (const [mode, events, invalid] of [
+      [
+        "chat",
+        [
+          { choices: [{ delta: { content: "雨中的车站。" } }] },
+          { choices: [{ finish_reason: "stop" }] },
+        ],
+        { choices: [{ finish_reason: "length" }] },
+      ],
+      [
+        "anthropic",
+        [
+          { type: "content_block_delta", delta: { text: "雨中的车站。" } },
+          { type: "message_stop" },
+        ],
+        { type: "message_delta", delta: { stop_reason: "max_tokens" } },
+      ],
+      [
+        "gemini",
+        [
+          {
+            candidates: [
+              {
+                content: { parts: [{ text: "雨中的车站。" }] },
+                finishReason: "STOP",
+              },
+            ],
+          },
+        ],
+        { candidates: [{ finishReason: "MAX_TOKENS" }] },
+      ],
+    ]) {
+      const run = async (frames) => {
+        const bytes = new TextEncoder().encode(
+          frames.map((e) => "data: " + JSON.stringify(e) + "\n\n").join(""),
+        );
+        globalThis.fetch = async () =>
+          new Response(
+            new ReadableStream({
+              start(c) {
+                for (let i = 0; i < bytes.length; i += 7)
+                  c.enqueue(bytes.slice(i, i + 7));
+                c.close();
+              },
+            }),
+          );
+        return generate(
+          { url: "https://api.example/v1", mode, model: "test" },
+          "key",
+          "task",
+          new AbortController().signal,
+          () => {},
+        );
+      };
+      assert.equal(await run(events), "雨中的车站。");
+      await assert.rejects(run([events[0], invalid]));
+    }
+  } finally {
+    globalThis.fetch = original;
+  }
+});

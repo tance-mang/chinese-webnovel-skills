@@ -1,3 +1,9 @@
+> **Web workspace: [Open WebNovel Studio](https://webnovel-studio-6js.pages.dev/)**
+>
+> Ad-free, no account required, Chinese/English, bring your own AI key. Write and plan novels or screenplays with an encrypted local vault and encrypted backups. AI suggestions require author approval. Other visitors cannot browse your work.
+>
+> [Run locally and user guide](web/README.md) · [Privacy and security](web/SECURITY.md) · [Test record](web/TESTING.md) · [Research and scope](web/RESEARCH.md)
+
 <div align="center">
 
 # WebNovel Studio · 网文工坊
@@ -22,7 +28,7 @@ Idea → Spark → Outline → Killer opening → Golden-finger → Characters �
 > In one line: upgrade authors who write Chinese web novels with Claude from "copy-pasting scattered prompts" to "a professional toolkit that understands the commercial logic of web fiction."
 > Covers both male-channel (男频) and female-channel (女频), tuned for Qidian / Fanqie / Jinjiang / UC / Zhihu / Webnovel (Qidian International), with fan-fiction compliance and a full genre library.
 
-> **Note:** This plugin helps you write **in Chinese**. The novels it produces are Chinese web fiction. These docs are bilingual so non-Chinese and non-English speakers can both navigate the project.
+> **Writing languages:** Chinese workflows remain available. Use the English skills for original fiction, localization and translation; the web workspace lets you choose the story language independently of its Chinese/English interface.
 
 ## 📑 Table of Contents
 

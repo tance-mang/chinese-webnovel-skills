@@ -1,0 +1,39 @@
+name: Web workspace checks
+on:
+  push:
+    branches: [main]
+    paths: ['web/**', 'skills/**', 'references/**', '.github/workflows/web.yml']
+  pull_request:
+    paths: ['web/**', 'skills/**', 'references/**', '.github/workflows/web.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: web-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test && npm run build
+        working-directory: web
+      - uses: actions/upload-artifact@v4
+        with:
+          name: webnovel-static
+          path: web/dist
+      - name: Deploy when repository credentials are configured
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        shell: bash
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "Build passed. Automatic deployment is not configured; use the documented local deploy command."
+            exit 0
+          fi
+          npx --yes wrangler@4.176.2 pages deploy web/dist --project-name webnovel-studio --branch main

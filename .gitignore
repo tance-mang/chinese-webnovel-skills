@@ -47,3 +47,10 @@ PUBLISHING.md
 
 # 终端版 CLI 的本地配置(含API key)
 cli/config.json
+
+# Web build output: source only, never include browser backups or credentials
+/web/dist/
+/web/public/skills.json
+/web/.wrangler/
+/web/*backup*.json
+
