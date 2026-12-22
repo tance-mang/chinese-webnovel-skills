@@ -1,5 +1,7 @@
 import {
   createVault,
+  createDeviceVault,
+  openDeviceVault,
   unlockVault,
   encryptState,
   storage,
@@ -21,6 +23,8 @@ import {
   styleStats,
   workflowInstruction,
   validateState,
+  portableBackup,
+  readPortableBackup,
 } from "./workbench.mjs";
 
 import { passwordProblem, onboardingMessages } from "./onboarding.mjs";
@@ -50,7 +54,10 @@ let sessionKey = "",
   registry = { skills: [], references: {} },
   saveChain = Promise.resolve(),
   releaseSession = null;
-const channel = new BroadcastChannel("wn-vault");
+let sessionIssue = false;
+let legacyArchive = await storage("get", undefined, "legacy-backup").catch(
+  () => null,
+);
 const t = (zh, en) => (lang === "zh" ? zh : en);
 const p = () => state?.projects.find((x) => x.id === projectId);
 const chapter = () => p()?.chapters.find((x) => x.id === chapterId);
@@ -186,24 +193,6 @@ async function flush() {
   }
   await saveChain;
 }
-async function lock(broadcast = true) {
-  if (!state) return;
-  await flush();
-  controller?.abort();
-  key = null;
-  state = null;
-  sessionKey = "";
-  draft = "";
-  aiTask = "";
-  projectId = null;
-  chapterId = null;
-  document.querySelectorAll("dialog").forEach((d) => d.close());
-  document.body.classList.remove("focus-mode");
-  releaseSession?.();
-  releaseSession = null;
-  if (broadcast) channel.postMessage("lock");
-  render();
-}
 async function acquireSession() {
   if (releaseSession) return;
   if (!navigator.locks) throw Error("Browser does not support locking");
@@ -226,15 +215,6 @@ async function acquireSession() {
       .catch(reject);
   });
 }
-channel.onmessage = () => {
-  if (state) lock(false).catch(error);
-};
-let lastActivity = Date.now();
-for (const event of ["pointerdown", "keydown", "input"])
-  document.addEventListener(event, () => (lastActivity = Date.now()));
-setInterval(() => {
-  if (state && Date.now() - lastActivity > 10 * 60000) lock().catch(error);
-}, 15000);
 window.addEventListener("beforeunload", (e) => {
   if (pending) {
     e.preventDefault();
@@ -242,29 +222,19 @@ window.addEventListener("beforeunload", (e) => {
   }
 });
 function bar() {
-  return `<header class="bar">${brand}<div class="actions">${state ? btn("home", "我的作品", "Library") + btn("settings", "连接 AI", "Connect AI") + btn("vault", "保险库", "Vault") + btn("lock", "锁定", "Lock") : ""}${btn("language", lang === "zh" ? "English" : "简体中文", lang === "zh" ? "English" : "简体中文")}</div></header>`;
+  return `<header class="bar">${brand}<div class="actions">${state ? btn("home", "我的作品", "Library") + btn("settings", "连接 AI", "Connect AI") + btn("vault", "本地与备份", "Storage & backup") : ""}${btn("language", lang === "zh" ? "English" : "简体中文", lang === "zh" ? "English" : "简体中文")}</div></header>`;
 }
 function render() {
   document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
   root.innerHTML = bar();
   if (!state) {
-    if (storageIssue) {
-      root.insertAdjacentHTML(
-        "beforeend",
-        `<main class="welcome"><h1>${t("本地空间暂时无法读取", "Local workspace unavailable")}</h1><p role="alert">${esc(t(...onboardingMessages.read))}</p>${btn("retry-storage", "重新读取", "Try again")}<p>${t("这里没有云端账号。若有加密备份，请保留文件，暂时不要清理浏览器数据。", "There is no cloud account here. Keep any encrypted backups and do not clear browser data.")}</p></main>`,
-      );
-      return;
-    }
+    const legacy = envelope?.version === 1;
     root.insertAdjacentHTML(
       "beforeend",
-      `<main class="welcome"><div class="intro"><div><h1>${t("给故事一张<br>安静的书桌。", "A quiet desk<br>for your next story.")}</h1><p>${t("从一个脑洞，到人物、大纲和第一章。你的作品保存在这台设备，按自己的节奏写，也可以连接自己的 AI。", "From a small idea to characters, an outline and the first chapter. Write at your pace, with your own AI if you choose.")}</p><div class="paper-note"><strong>${t("故事由你决定", "Your story, your decisions")}</strong><p>${t("免费使用 · 无广告 · 无需账号<br>中文与英文创作，共用一个私人空间。", "Free to use · No ads · No account<br>Chinese and English writing in one private workspace.")}</p><small>${t("本地存储和备份在浏览器内加密。发送给 AI 的资料由所选服务商处理。", "Local storage and backups are encrypted in your browser. Your chosen AI provider processes the material you send.")}</small></div></div><div><form id="vault-form" class="vault-form stack" novalidate><small>${envelope ? t("已有本地空间", "Existing local workspace") : t("首次使用 · 仅创建一次", "First use · Create once")}</small><h2>${envelope ? t("解锁，继续创作", "Unlock and continue") : t("创建你的本地空间", "Create your local workspace")}</h2><p class="muted">${envelope ? t("此浏览器已找到加密作品。请输入原密码，不需要注册或设置新密码。", "Encrypted work was found in this browser. Use your existing password; no new password or registration is needed.") : t("这不是网站账号注册。设置一个密码，用来加密这台设备上的作品。以后用同一密码解锁。", "This is not an online account. Set one password to encrypt work on this device, then use that password to unlock it.")}</p>${input("password", envelope ? t("原保险库密码", "Existing vault password") : t("设置密码（至少 12 个字符）", "Set password (at least 12 characters)"), "", "password")}${envelope ? `<label><input type="checkbox" id="recover">${t("改用恢复密钥解锁", "Unlock with recovery key instead")}</label>` : input("confirm-password", t("确认密码", "Confirm password"), "", "password")}<p id="vault-error" role="alert" class="danger" hidden></p><button class="primary">${envelope ? t("用原密码解锁", "Unlock with existing password") : t("创建本地空间", "Create local workspace")}</button><small>${t("作品自动加密保存到当前浏览器。写完请导出加密备份，浏览器清理数据可能删除本机副本。", "Work saves encrypted in this browser. Export an encrypted backup after writing; clearing browser data can remove the local copy.")}</small>${btn("restore", envelope ? "导入其他保险库备份" : "我有旧作品：导入加密备份", envelope ? "Import another vault backup" : "I have existing work: import backup")}${btn("storage-help", "密码和作品保存在哪里？", "Where are my password and stories?")}</form></div></div></main>`,
+      `<main class="welcome"><h1>${legacy ? t("旧作品只迁移一次，以后免密码", "Migrate once, then write without a password") : t("正在打开本地工作台", "Opening your local workspace")}</h1>${storageIssue ? `<p role="alert">${esc(t(...onboardingMessages.read))}</p>${btn("retry-storage", "重试打开", "Retry")}` : sessionIssue ? `<p role="alert">${t("另一标签页正在编辑。为避免相互覆盖，请先关闭该标签页，再重试。", "Another tab is editing. Close it first to avoid overwriting changes, then retry.")}</p>${btn("retry-storage", "重新打开", "Retry")}` : legacy ? `<p>${t("旧版作品已经加密，不能直接去掉原密码。输入原密码或恢复密钥迁移一次，之后此浏览器自动打开，不再要求密码。", "Existing work is encrypted. Use its original password or recovery key once to migrate; this browser will then open it automatically.")}</p><form id="vault-form" class="vault-form stack" novalidate>${input("password", t("原密码或恢复密钥（仅迁移这一次）", "Original password or recovery key (migration only)"), "", "password")}<label><input type="checkbox" id="recover">${t("使用恢复密钥", "Use recovery key")}</label><p id="vault-error" class="danger" role="alert" hidden></p><button class="primary">${t("迁移作品，以后免密码", "Migrate to passwordless")}</button>${btn("fresh-local", "保留旧库副本，开始空白创作", "Keep old vault and start fresh")}${btn("restore", "导入其他作品备份", "Import a different backup")}</form>` : `<p>${t("无需注册，也无需设置密码。作品只保存在当前浏览器，发送给 AI 的内容仍需你确认。", "No registration or password. Work stays in this browser; you review material before sending it to AI.")}</p>`}<p>${t("不同浏览器不自动共享作品。下载作品备份后，可在另一个浏览器直接导入。", "Browsers do not automatically share stories. Download a backup and import it in your other browser.")}</p>${btn("storage-help", "保存与隐私说明", "Storage & privacy")}</main>`,
     );
-    document.querySelector("#vault-form").onsubmit = unlock;
-    document.querySelector("#password").autocomplete = envelope
-      ? "current-password"
-      : "new-password";
-    if (!envelope)
-      document.querySelector("#confirm-password").autocomplete = "new-password";
+    if (legacy && !storageIssue && !sessionIssue)
+      document.querySelector("#vault-form").onsubmit = migrateLegacy;
     return;
   }
   if (!p()) {
@@ -299,7 +269,7 @@ function render() {
 function library() {
   root.insertAdjacentHTML(
     "beforeend",
-    `<main class="welcome"><div class="actions"><div><h1>${t("我的故事", "Your stories")}</h1><p class="muted">${t("留一点地方，给尚未发生的事。", "Make room for what happens next.")}</p></div></div><div class="actions">${btn("new-project", "新建作品", "New project", "primary")}${btn("import-text", "导入正文", "Import manuscript")}${btn("import-project", "导入项目 JSON", "Import project JSON")}${btn("backup", "加密备份", "Encrypted backup")}<input id="search-books" placeholder="${t("搜索作品", "Find a story")}" aria-label="${t("搜索作品", "Search stories")}"></div><br><div class="books" id="books">${state.projects.map((project) => `<article class="book" data-book-title="${esc(project.title.toLowerCase())}"><small>${esc(project.market)} · ${esc(project.language)}</small><h3>${esc(project.title)}</h3><p class="muted">${esc(project.genres.join(" · "))}<br>${project.target ? Math.round((project.chapters.reduce((n, c) => n + c.text.length, 0) / project.target) * 100) + "% · " : ""}${project.chapters.length} ${t("章", "chapters")} · ${project.chapters.reduce((n, c) => n + c.text.length, 0).toLocaleString()} ${t("字符", "characters")}</p><button data-project="${project.id}" class="primary">${t("继续创作", "Continue writing")}</button></article>`).join("") || `<div class="empty">${t("新建一本书，把第一个想法记下来。", "Create a book and write down the first idea.")}</div>`}</div></main>`,
+    `<main class="welcome"><div class="actions"><div><h1>${t("我的故事", "Your stories")}</h1><p class="muted">${t("留一点地方，给尚未发生的事。", "Make room for what happens next.")}</p></div></div><div class="actions">${btn("new-project", "新建作品", "New project", "primary")}${btn("import-text", "导入正文", "Import manuscript")}${btn("import-project", "导入项目 JSON", "Import project JSON")}${btn("backup", "下载作品备份", "Download story backup") + btn("restore", "导入作品备份", "Import story backup")}<input id="search-books" placeholder="${t("搜索作品", "Find a story")}" aria-label="${t("搜索作品", "Search stories")}"></div><br><p class="muted">${t("切换浏览器：下载作品备份 → 在另一个浏览器导入。普通备份是明文，请保管好文件。", "Switch browsers: download a backup → import it in the other browser. Normal backups are plaintext; keep the file private.")}</p><div class="books" id="books">${state.projects.map((project) => `<article class="book" data-book-title="${esc(project.title.toLowerCase())}"><small>${esc(project.market)} · ${esc(project.language)}</small><h3>${esc(project.title)}</h3><p class="muted">${esc(project.genres.join(" · "))}<br>${project.target ? Math.round((project.chapters.reduce((n, c) => n + c.text.length, 0) / project.target) * 100) + "% · " : ""}${project.chapters.length} ${t("章", "chapters")} · ${project.chapters.reduce((n, c) => n + c.text.length, 0).toLocaleString()} ${t("字符", "characters")}</p><button data-project="${project.id}" class="primary">${t("继续创作", "Continue writing")}</button></article>`).join("") || `<div class="empty">${t("新建一本书，把第一个想法记下来。", "Create a book and write down the first idea.")}</div>`}</div></main>`,
   );
   document.querySelector("#search-books").oninput = (e) =>
     document
@@ -311,6 +281,18 @@ function library() {
           )),
       );
 }
+function initialState() {
+  return {
+    projects: [],
+    config: {
+      provider: "deepseek",
+      ...providers.deepseek,
+      model: "",
+      max: 4096,
+    },
+    savedKey: "",
+  };
+}
 function showVaultProblem(code) {
   const node = document.querySelector("#vault-error");
   const message = t(...(onboardingMessages[code] || onboardingMessages.read));
@@ -319,100 +301,109 @@ function showVaultProblem(code) {
     node.textContent = message;
   } else notify(message);
 }
-async function unlock(e) {
-  e.preventDefault();
-  const password = val("password"),
-    problem = passwordProblem(
-      password,
-      val("confirm-password"),
-      Boolean(envelope),
-    );
-  if (problem) {
-    showVaultProblem(problem);
+async function installLocal(next) {
+  validateState(next);
+  const created = await createDeviceVault(next);
+  await storage("put", created.envelope);
+  envelope = created.envelope;
+  key = created.key;
+  state = next;
+  saveChain = Promise.resolve();
+  storageIssue = false;
+  sessionIssue = false;
+}
+async function startLocal() {
+  if (state) return;
+  sessionIssue = false;
+  storageIssue = false;
+  try {
+    await acquireSession();
+  } catch {
+    sessionIssue = true;
+    render();
     return;
   }
-  const button = e.target.querySelector('button[type="submit"],button.primary');
+  try {
+    envelope = await storage("get");
+    if (!envelope) await installLocal(initialState());
+    else if (envelope.version === 2) {
+      const opened = await openDeviceVault(envelope);
+      validateState(opened.state);
+      key = opened.key;
+      state = opened.state;
+      saveChain = Promise.resolve();
+    } else if (envelope.version !== 1) throw Error("Invalid workspace");
+    render();
+  } catch {
+    storageIssue = true;
+    releaseSession?.();
+    releaseSession = null;
+    render();
+  }
+}
+async function migrateLegacy(e) {
+  e.preventDefault();
+  const password = val("password");
+  if (!password) {
+    showVaultProblem("empty");
+    return;
+  }
+  const button = e.target.querySelector("button.primary");
   button.disabled = true;
-  const recovery = Boolean(document.querySelector("#recover")?.checked);
   let phase = "unlock";
   try {
-    if (envelope) {
-      const result = await unlockVault(envelope, password, recovery);
-      validateState(result.state);
-      phase = "session";
-      await acquireSession();
-      phase = "read";
-      const latest = await storage("get");
-      phase = "unlock";
-      const fresh = await unlockVault(latest, password, recovery);
-      validateState(fresh.state);
-      envelope = latest;
-      key = fresh.key;
-      state = fresh.state;
-      saveChain = Promise.resolve();
-      render();
-    } else {
-      phase = "session";
-      await acquireSession();
-      phase = "read";
-      const existing = await storage("get");
-      if (existing) {
-        envelope = existing;
-        releaseSession?.();
-        releaseSession = null;
-        render();
-        showVaultProblem("existing");
-        return;
-      }
-      const initial = {
-        projects: [],
-        config: {
-          provider: "deepseek",
-          ...providers.deepseek,
-          model: "",
-          max: 4096,
-        },
-        savedKey: "",
-      };
-      phase = "write";
-      const created = await createVault(password, initial);
-      await storage("put", created.envelope);
-      envelope = created.envelope;
-      key = created.key;
-      state = initial;
-      saveChain = Promise.resolve();
-      render();
-      const d = dialog(
-        t(
-          "本地空间已创建：保存恢复密钥",
-          "Workspace created: save your recovery key",
-        ),
-        `<p>${t("下次用刚才的密码解锁，不用重新设置。恢复密钥可在忘记密码时使用，只显示这一次，请单独离线保管。", "Next time, use the password you just set. This recovery key can unlock your vault if you forget it. Keep it offline; it is shown only once.")}</p><pre class="block">${esc(created.recoveryCode)}</pre>`,
-        t("我已单独保存", "I saved it separately"),
-      );
-      d.querySelector("form").onsubmit = (event) => {
-        event.preventDefault();
-        d.close();
-      };
-    }
+    const opened = await unlockVault(
+      envelope,
+      password,
+      document.querySelector("#recover").checked,
+    );
+    validateState(opened.state);
+    phase = "session";
+    await acquireSession();
+    phase = "write";
+    legacyArchive = envelope;
+    await storage("put", legacyArchive, "legacy-backup");
+    await installLocal(opened.state);
+    render();
+    notify(
+      t(
+        "旧作品已迁移，此后打开无需密码。",
+        "Migration complete. No password needed next time.",
+      ),
+    );
   } catch {
-    if (!state) {
-      key = null;
-      releaseSession?.();
-      releaseSession = null;
-    }
     showVaultProblem(phase);
     button.disabled = false;
   }
 }
+async function freshLocal() {
+  if (
+    !confirm(
+      t(
+        "保留旧版加密库副本后开始空白创作？旧作品仍需原密码或恢复密钥才能恢复，不会被解密。",
+        "Keep the old encrypted vault and start fresh? Old work still requires its original password or recovery key.",
+      ),
+    )
+  )
+    return;
+  await acquireSession();
+  legacyArchive = envelope;
+  await storage("put", legacyArchive, "legacy-backup");
+  download(
+    "webnovel-old-encrypted-vault.json",
+    JSON.stringify(legacyArchive),
+    "application/json",
+  );
+  await installLocal(initialState());
+  render();
+}
 function storageHelp() {
   dialog(
-    t("本地空间，不是网站账号", "A local workspace, not an online account"),
-    `<p>${t("首次创建一次，以后用原密码解锁。网站没有注册用户表，也没有服务器登录记录。", "Create once, then unlock with the original password. There is no registered-user database or server-side login history.")}</p><p>${t("作品、标题和设置保存在当前浏览器的 IndexedDB 中，已经加密；不保存明文密码。其他设备、不同浏览器、本地版和公开网站各有独立空间。", "Stories, titles and settings are encrypted in this browser’s IndexedDB. Plaintext passwords are not stored. Other devices, browsers, and local versus hosted versions have separate storage.")}</p><p>${t("写作后进入“保险库 → 导出加密备份”，把文件保存在自己选择的目录；换设备时导入该文件并输入原密码。恢复密钥请与备份分开保管。", "After writing, use Vault → Export encrypted backup and keep the file in a folder you choose. Import it on another device using the original password. Keep the recovery key separately.")}</p><p>${t("仅自己使用的设备可以选择不加密的产品设计，但当前版本为保护作品仍要求保险库密码。邮箱注册、云端找回和跨设备自动同步尚未提供。", "A private-device product could offer unencrypted storage, but this version requires a vault password to protect your work. Email registration, online password recovery and automatic cross-device sync are not provided.")}</p>`,
+    t("免密码写作与隐私", "Passwordless writing & privacy"),
+    `<p>${t("无需注册、登录或密码。作品自动保存到此浏览器的 IndexedDB；本地数据仍加密，由此浏览器自动保管密钥。任何能使用这个浏览器配置文件的人也能打开作品，免密码不提供身份验证。", "No registration, login or password. Work is encrypted in this browser’s IndexedDB, with a browser-held key. Anyone using this browser profile can open it; passwordless storage does not authenticate a person.")}</p><p>${t("两个浏览器互不共享本地数据。点击“下载作品备份”，在另一个浏览器选择“导入作品备份”。普通备份为明文且不含 API 密钥；需要保护文件时再主动选择可选加密备份。", "Two browsers have separate storage. Download a backup, then import it in the other browser. Normal backups are plaintext and omit API keys. Encrypted file backups are optional.")}</p><p>${t("其他访客无法通过本站浏览你的本地作品。本站没有作品上传、公共作品库或云账号；只有你确认发送的资料会发给所选 AI 服务商。不要清理站点数据来刷新页面。", "Other visitors cannot browse your local work through this site. There is no manuscript upload endpoint, public library or cloud account. Only the material you approve is sent to your AI provider. Do not clear site data just to refresh the app.")}</p>`,
     null,
   );
 }
-
 function renderCenter() {
   const center = document.querySelector("#center"),
     project = p();
@@ -490,7 +481,7 @@ function renderCenter() {
     return;
   }
   if (view === "publish") {
-    center.innerHTML = `<div class="panel"><h2>${t("发布准备", "Prepare for publication")}</h2><p>${t("先核验版权、平台政策与 AI 使用披露，再由作者到官方平台提交。", "Verify rights, platform policies and AI disclosures before submitting through the platform.")}</p><div class="actions">${btn("export-text", "导出小说 TXT", "Export novel TXT")}${btn("export-screenplay", "导出漫剧制作包", "Export production pack")}${btn("export-project", "导出项目 JSON（明文）", "Export project JSON (plaintext)")}${btn("backup", "导出加密保险库", "Export encrypted vault")}</div><h3>${t("平台与政策", "Platforms & policies")}</h3><div class="link-row">${[
+    center.innerHTML = `<div class="panel"><h2>${t("发布准备", "Prepare for publication")}</h2><p>${t("先核验版权、平台政策与 AI 使用披露，再由作者到官方平台提交。", "Verify rights, platform policies and AI disclosures before submitting through the platform.")}</p><div class="actions">${btn("export-text", "导出小说 TXT", "Export novel TXT")}${btn("export-screenplay", "导出漫剧制作包", "Export production pack")}${btn("export-project", "导出项目 JSON（明文）", "Export project JSON (plaintext)")}${btn("backup", "下载作品备份（明文）", "Download story backup (plaintext)")}</div><h3>${t("平台与政策", "Platforms & policies")}</h3><div class="link-row">${[
       ["番茄 / Fanqie", "https://fanqienovel.com"],
       ["晋江 / Jinjiang", "https://www.jjwxc.net"],
       ["七猫 / Qimao", "https://www.qimao.com"],
@@ -657,7 +648,7 @@ function settings() {
   const c = state.config;
   const d = dialog(
     t("连接自己的 AI", "Connect your AI"),
-    `<div class="stack"><p>${hasConnector() ? t("本地中转已连接。请求从这台电脑发送，不经过本站服务器。", "Local connector active. Requests leave this computer without our server.") : t("托管网页使用浏览器直连；遇到 CORS 限制可下载仓库运行本地版。", "Hosted mode connects directly. Run the local app if a provider blocks CORS.")}</p><p>${t("密钥默认只在本次解锁会话使用。直连请求可能受服务商 CORS 限制；失败时可导出指令到已有聊天工具。", "Keys stay in this unlocked session by default. Some providers block direct browser requests through CORS; export the prompt to your chat app if needed.")}</p>${select(
+    `<div class="stack"><p>${hasConnector() ? t("本地中转已连接。请求从这台电脑发送，不经过本站服务器。", "Local connector active. Requests leave this computer without our server.") : t("托管网页使用浏览器直连；遇到 CORS 限制可下载仓库运行本地版。", "Hosted mode connects directly. Run the local app if a provider blocks CORS.")}</p><p>${t("密钥默认只在本次打开页面时使用。直连请求可能受服务商 CORS 限制；失败时可导出指令到已有聊天工具。", "Keys stay in this open page by default. Some providers block direct browser requests through CORS; export the prompt to your chat app if needed.")}</p>${select(
       "provider",
       t("服务商", "Provider"),
       Object.entries(providers).map(([id, v]) => [id, v.name]),
@@ -672,7 +663,7 @@ function settings() {
         ["gemini", "Gemini"],
       ],
       c.mode,
-    )}${input("api-key", "API Key", sessionKey || state.savedKey || "", "password")}<div class="actions">${btn("models", "读取模型列表", "Load models")}</div>${input("model-id", t("模型 ID，可手动填写", "Model ID, or type it manually"), c.model)}<datalist id="model-options"></datalist>${input("max-tokens", t("最大输出 token", "Maximum output tokens"), c.max, "number")}<label><input id="persist-key" type="checkbox" ${state.savedKey ? "checked" : ""}>${t("将密钥加密保存在保险库", "Keep the key encrypted inside this vault")}</label><small>${t("确认接收方后再生成。服务商会收到你在预览中选择的明文资料。", "Review the destination before generating. The provider receives the plaintext shown in the request preview.")}</small></div>`,
+    )}${input("api-key", "API Key", sessionKey || state.savedKey || "", "password")}<div class="actions">${btn("models", "读取模型列表", "Load models")}</div>${input("model-id", t("模型 ID，可手动填写", "Model ID, or type it manually"), c.model)}<datalist id="model-options"></datalist>${input("max-tokens", t("最大输出 token", "Maximum output tokens"), c.max, "number")}<label><input id="persist-key" type="checkbox" ${state.savedKey ? "checked" : ""}>${t("保存在此浏览器（使用此配置文件的人可访问）", "Save in this browser (accessible to this profile)")}</label><small>${t("确认接收方后再生成。服务商会收到你在预览中选择的明文资料。", "Review the destination before generating. The provider receives the plaintext shown in the request preview.")}</small></div>`,
     t("保存配置", "Save configuration"),
   );
   d.querySelector("#provider").onchange = (e) => {
@@ -850,82 +841,119 @@ function preview() {
 }
 async function backup() {
   await flush().catch(() => {});
-  if (state && key) envelope = await encryptState(envelope, key, state);
   download(
-    "webnovel-encrypted-backup.json",
-    JSON.stringify(envelope),
+    "webnovel-private-plaintext-backup.json",
+    JSON.stringify(portableBackup(state)),
     "application/json",
+  );
+  notify(
+    t(
+      "已下载明文作品备份，不含 API 密钥。请妥善保存此文件。",
+      "Plaintext story backup downloaded, without API keys. Keep this file private.",
+    ),
   );
 }
 async function restore() {
   const f = await file(".json");
   if (!f) return;
   if (f.size > 80 * 1024 * 1024) throw Error();
-  const data = validateEnvelope(JSON.parse(await f.text()));
+  const data = JSON.parse(await f.text());
+  const encrypted = data?.version === 1 && data?.wrapped;
+  if (encrypted) validateEnvelope(data);
+  else readPortableBackup(data);
+  const count = encrypted ? "?" : data.state.projects.length;
   const d = dialog(
-    t("验证并导入备份", "Verify and import backup"),
-    `${input("restore-password", t("备份密码或恢复密钥", "Backup password or recovery key"), "", "password")}<label><input id="restore-recovery" type="checkbox">${t("使用恢复密钥", "Use recovery key")}</label><p>${t("导入会替换本机保险库。请先导出现有加密备份。", "Import replaces the local vault. Export your current encrypted backup first.")}</p>`,
-    t("验证并替换", "Verify and replace"),
+    t("导入作品备份", "Import story backup"),
+    `${encrypted ? `<p>${t("这是旧版或可选加密备份，仅本次导入需要原密码。导入后日常使用仍免密码。", "This encrypted backup needs its original password for this import only. Daily use remains passwordless.")}</p>${input("restore-password", t("备份原密码或恢复密钥", "Backup password or recovery key"), "", "password")}<label><input id="restore-recovery" type="checkbox">${t("使用恢复密钥", "Use recovery key")}</label>` : `<p>${count} ${t("部作品；普通备份无需密码。", "stories; no password needed for this normal backup.")}</p>`}<p class="issue">${t("导入将替换此浏览器的作品和设置。若这里已有新内容，请先下载作品备份，防止两边版本互相覆盖。", "Import replaces stories and settings in this browser. Download your current backup first if it has newer work.")}</p><p id="import-error" class="danger" role="alert" hidden></p>`,
+    t("确认导入并替换本机版本", "Import and replace local version"),
   );
   d.querySelector("form").onsubmit = async (e) => {
     e.preventDefault();
+    const button = d.querySelector('button[type="submit"]');
+    button.disabled = true;
     try {
-      const unlocked = await unlockVault(
-        data,
-        val("restore-password"),
-        d.querySelector("#restore-recovery").checked,
-      );
-      validateState(unlocked.state);
+      const next = encrypted
+        ? (
+            await unlockVault(
+              data,
+              val("restore-password"),
+              d.querySelector("#restore-recovery").checked,
+            )
+          ).state
+        : readPortableBackup(data);
+      validateState(next);
+      next.savedKey = "";
       await flush();
       await acquireSession();
-      await storage("put", data);
-      envelope = data;
-      key = unlocked.key;
-      state = validateState(unlocked.state);
-      saveChain = Promise.resolve();
+      await installLocal(next);
+      controller?.abort();
+      sessionKey = "";
+      draft = "";
       projectId = null;
       chapterId = null;
-      sessionKey = "";
       d.close();
       render();
+      notify(
+        t(
+          "作品已导入，此后无需密码。",
+          "Stories imported. No password needed to reopen.",
+        ),
+      );
     } catch {
-      error();
+      const n = d.querySelector("#import-error");
+      n.hidden = false;
+      n.textContent = t(
+        "导入未完成：请检查备份格式、原密码、其他标签页或本地存储。当前作品未被自动清空。",
+        "Import failed. Check the file, original password, other tabs or storage. Existing stories were not automatically cleared.",
+      );
+      button.disabled = false;
     }
   };
 }
 function vaultSettings() {
-  const d = dialog(
-    t("保险库与备份", "Vault & backups"),
-    `<p>${t("作品在此浏览器保存，清理站点数据会删除本机副本。建议每次写作后导出加密备份。空闲 10 分钟自动锁定，同浏览器标签页同步锁定。", "Work is stored in this browser. Clearing site data removes the local copy. Export an encrypted backup after writing. The vault locks after 10 idle minutes and across tabs.")}</p><div class="actions">${btn("backup", "导出加密备份", "Export encrypted backup")}${btn("restore", "导入备份", "Import backup")}${btn("password-change", "更换密码与恢复密钥", "Change password & recovery key")}</div><p>${t("本地静态加密保护保存与迁移。AI 请求使用 HTTPS，所选服务商需要读取明文。当前没有云同步或服务器作品库。", "At-rest encryption protects storage and file transfers. AI requests use HTTPS and your selected provider reads their plaintext. Cloud sync is not enabled.")}</p><small>${t("恶意浏览器扩展、已解锁设备或被篡改网页仍可能读取当前工作。浏览器无法保证彻底擦除内存。", "Malicious extensions, an unlocked device or altered app code can access open work. JavaScript cannot guarantee secure memory erasure.")}</small>`,
+  dialog(
+    t("本地保存与备份", "Local storage & backups"),
+    `<p>${t("免密码打开，作品自动保存到此浏览器。另一个浏览器有独立空间；用作品备份在两边迁移，尚无自动同步。普通备份是明文，不包含 API 密钥。", "Open without a password; work saves in this browser. Your other browser has separate storage. Move work with backups; there is no automatic sync. Normal backups are plaintext and exclude API keys.")}</p><div class="actions">${btn("backup", "下载作品备份（明文）", "Download story backup (plaintext)")}${btn("restore", "导入作品备份", "Import story backup")}${btn("encrypted-backup", "可选：加密备份文件", "Optional: encrypted backup")}${legacyArchive ? btn("legacy-archive", "下载迁移前的旧版加密库", "Download original encrypted vault") : ""}</div><p>${t("清理浏览器站点数据可能删除作品和本机密钥，请先保留备份。免密码意味着同一浏览器配置文件的使用者可访问作品；不能据此承诺只有你本人才能打开。", "Clearing site data may remove work and its local key. Keep backups. Passwordless mode allows access to anyone using this browser profile; it cannot promise person-level authentication.")}</p><p>${t("网站和 API 的网络防护仍保留。发送给 AI 的明文由你预览确认，当前没有服务器作品库。", "Website and API network protections remain. You review plaintext before sending it to AI. There is no server-side manuscript library.")}</p>`,
     null,
   );
 }
-async function changePassword() {
-  await flush();
+function encryptedBackup() {
   const d = dialog(
-    t("重新加密保险库", "Re-encrypt vault"),
-    `${input("new-password", t("新密码，至少 12 位", "New password, at least 12 characters"), "", "password")}${input("repeat-password", t("确认新密码", "Confirm new password"), "", "password")}<p>${t("会生成新的恢复密钥，请保管新备份。", "A new recovery key will be generated. Keep the new backup.")}</p>`,
-    t("重新加密", "Re-encrypt"),
+    t("仅为备份文件设置密码", "Set a password for this backup file only"),
+    `<p>${t("此操作可选，不给日常工作台增加密码。普通备份可直接在另一个浏览器导入。", "Optional: this does not add a password to daily writing. Normal backups import directly in your other browser.")}</p>${input("backup-password", t("备份文件密码（至少12字符）", "Backup password (at least 12 characters)"), "", "password")}${input("backup-confirm", t("确认备份密码", "Confirm backup password"), "", "password")}<p id="backup-error" class="danger" role="alert" hidden></p>`,
+    t("下载加密备份", "Download encrypted backup"),
   );
   d.querySelector("form").onsubmit = async (e) => {
     e.preventDefault();
+    const problem = passwordProblem(
+      val("backup-password"),
+      val("backup-confirm"),
+      false,
+    );
+    if (problem) {
+      const n = d.querySelector("#backup-error");
+      n.hidden = false;
+      n.textContent = t(...onboardingMessages[problem]);
+      return;
+    }
     try {
-      if (val("new-password") !== val("repeat-password")) throw Error();
-      const result = await createVault(val("new-password"), state);
-      await storage("put", result.envelope);
-      envelope = result.envelope;
-      key = result.key;
-      channel.postMessage("lock");
-      d.close();
-      const next = dialog(
-        t("新恢复密钥", "New recovery key"),
-        `<pre class="block">${esc(result.recoveryCode)}</pre>`,
-        t("我已保存", "I saved it"),
+      await flush().catch(() => {});
+      const result = await createVault(
+        val("backup-password"),
+        portableBackup(state).state,
       );
-      next.querySelector("form").onsubmit = (e) => {
-        e.preventDefault();
-        next.close();
-      };
+      download(
+        "webnovel-encrypted-backup.json",
+        JSON.stringify(result.envelope),
+        "application/json",
+      );
+      d.close();
+      notify(
+        t(
+          "加密备份已下载，导入该文件时需要刚设置的备份密码。",
+          "Encrypted backup downloaded. Its password is required when importing this file.",
+        ),
+      );
     } catch {
       error();
     }
@@ -1074,13 +1102,21 @@ root.onclick = async (e) => {
     }
     switch (button.dataset.action) {
       case "retry-storage":
-        try {
-          envelope = await storage("get");
-          storageIssue = false;
-          render();
-        } catch {
-          notify(t(...onboardingMessages.read));
-        }
+        await startLocal();
+        break;
+      case "fresh-local":
+        await freshLocal();
+        break;
+      case "encrypted-backup":
+        encryptedBackup();
+        break;
+      case "legacy-archive":
+        if (legacyArchive)
+          download(
+            "webnovel-old-encrypted-vault.json",
+            JSON.stringify(legacyArchive),
+            "application/json",
+          );
         break;
       case "storage-help":
         storageHelp();
@@ -1110,17 +1146,11 @@ root.onclick = async (e) => {
       case "vault":
         vaultSettings();
         break;
-      case "lock":
-        await lock();
-        break;
       case "backup":
         await backup();
         break;
       case "restore":
         await restore();
-        break;
-      case "password-change":
-        await changePassword();
         break;
       case "reading":
         readingSettings();
@@ -1416,7 +1446,13 @@ document.addEventListener("click", async (e) => {
   try {
     if (a.dataset.action === "backup") await backup();
     if (a.dataset.action === "restore") await restore();
-    if (a.dataset.action === "password-change") await changePassword();
+    if (a.dataset.action === "encrypted-backup") encryptedBackup();
+    if (a.dataset.action === "legacy-archive" && legacyArchive)
+      download(
+        "webnovel-old-encrypted-vault.json",
+        JSON.stringify(legacyArchive),
+        "application/json",
+      );
   } catch {
     error();
   }
@@ -1432,6 +1468,7 @@ if (registry.skills.length)
 if ("serviceWorker" in navigator)
   navigator.serviceWorker.register("./sw.js").catch(() => {});
 render();
+await startLocal();
 
 function applyReading() {
   const c = state?.reading || {};

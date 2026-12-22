@@ -11,7 +11,22 @@ const types = {
   ".svg": "image/svg+xml",
   ".webmanifest": "application/manifest+json",
 };
+const securityHeaders = Object.fromEntries(
+  (await readFile(path.join(root, "_headers"), "utf8"))
+    .split("\n")
+    .filter((line) =>
+      /^  (?:Content-Security-Policy|Referrer-Policy|X-Content-Type-Options|X-Frame-Options|Permissions-Policy):/.test(
+        line,
+      ),
+    )
+    .map((line) => {
+      const i = line.indexOf(":");
+      return [line.slice(0, i).trim(), line.slice(i + 1).trim()];
+    }),
+);
 createServer(async (req, res) => {
+  for (const [name, value] of Object.entries(securityHeaders))
+    res.setHeader(name, value);
   try {
     if (await relay(req, res, "http://127.0.0.1:4173")) return;
     if (req.method !== "GET" && req.method !== "HEAD") {

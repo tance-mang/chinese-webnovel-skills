@@ -273,3 +273,21 @@ export function validateState(state) {
   }
   return state;
 }
+export function portableBackup(state) {
+  const copy = structuredClone(state);
+  // Credentials are neither required nor appropriate for cross-browser backups.
+  copy.savedKey = "";
+  return {
+    format: "webnovel-local-backup",
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    state: copy,
+  };
+}
+export function readPortableBackup(value) {
+  if (value?.format !== "webnovel-local-backup" || value.version !== 1)
+    throw Error("Invalid workspace backup");
+  const copy = validateState(structuredClone(value.state));
+  copy.savedKey = "";
+  return copy;
+}

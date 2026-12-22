@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: npm ci --ignore-scripts
+        working-directory: web
       - run: npm test && npm run build
         working-directory: web
       - uses: actions/upload-artifact@v4

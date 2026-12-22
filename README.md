@@ -1,6 +1,6 @@
 > **网页版已上线：[打开网文工坊](https://webnovel-studio-6js.pages.dev/)**
 >
-> 白色创作工作台 · 无广告、无需账号 · 中文/English · 自带 AI API · 本地加密保存与备份。
+> 白色创作工作台 · 无广告、无需账号 · 中文/English · 自带 AI API · 免密码本地保存、可选加密备份。
 > 支持男频女频、无 CP/无男主、群像、题材专属记录、小说与漫剧剧本。AI 建议由作者确认，作品不会公开给其他访客。
 >
 > [本地运行与使用说明](web/README.md) · [隐私与安全](web/SECURITY.md) · [测试记录](web/TESTING.md) · [调研和实际功能范围](web/RESEARCH.md)

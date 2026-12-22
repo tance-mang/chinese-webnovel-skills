@@ -122,6 +122,37 @@ export async function unlockVault(envelope, password, recovery = false) {
 export async function encryptState(envelope, key, state) {
   return { ...envelope, data: await seal(key, state, `${envelope.id}:data`) };
 }
+// Passwordless local storage: the browser stores an unexportable device key.
+// This protects the stored ciphertext, not access by someone using this profile.
+export async function createDeviceVault(state) {
+  const id = crypto.randomUUID();
+  const key = await crypto.subtle.generateKey(
+    { name: "AES-GCM", length: 256 },
+    false,
+    ["encrypt", "decrypt"],
+  );
+  const envelope = {
+    version: 2,
+    id,
+    deviceKey: key,
+    data: await seal(key, state, `${id}:data`),
+  };
+  return { envelope, key };
+}
+export async function openDeviceVault(envelope) {
+  const key = envelope?.deviceKey;
+  if (
+    envelope?.version !== 2 ||
+    typeof envelope.id !== "string" ||
+    !key ||
+    key.type !== "secret" ||
+    key.extractable ||
+    key.algorithm?.name !== "AES-GCM" ||
+    key.algorithm.length !== 256
+  )
+    throw Error("Invalid local workspace");
+  return { key, state: await open(key, envelope.data, `${envelope.id}:data`) };
+}
 export function database() {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open("webnovel-private-vault", 1);
@@ -130,7 +161,7 @@ export function database() {
     request.onerror = () => reject(request.error);
   });
 }
-export async function storage(mode, value) {
+export async function storage(mode, value, recordKey = "main") {
   const db = await database();
   return new Promise((resolve, reject) => {
     const tx = db.transaction(
@@ -139,8 +170,8 @@ export async function storage(mode, value) {
     );
     const req =
       mode === "get"
-        ? tx.objectStore("vault").get("main")
-        : tx.objectStore("vault").put(value, "main");
+        ? tx.objectStore("vault").get(recordKey)
+        : tx.objectStore("vault").put(value, recordKey);
     tx.oncomplete = () => {
       db.close();
       resolve(req.result);
@@ -148,6 +179,10 @@ export async function storage(mode, value) {
     tx.onerror = () => {
       db.close();
       reject(tx.error);
+    };
+    tx.onabort = () => {
+      db.close();
+      reject(tx.error || Error("Storage transaction aborted"));
     };
   });
 }

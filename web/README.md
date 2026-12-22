@@ -4,13 +4,15 @@
 
 白色创作工作台，无广告、不强制账号、自带 API。直接复用仓库的 39 个 Skill 和 35 份参考库，保留原有 Claude Code 插件、CLI 和 Python 工具。
 
-## 创建、解锁和保存
+## 打开即写，不用密码
 
-这里没有网站账号注册或服务器登录记录。“首次使用”只创建一次本地加密空间；以后检测到同一浏览器中的保险库，会显示“用原密码解锁”。无需每次重新设置密码。新密码至少 12 个字符，两次输入须一致；解锁时使用原密码或恢复密钥。
+无需注册或设置密码，首次打开自动创建本地空间，以后自动恢复作品。作品仍用浏览器 Web Crypto 加密存储，密钥由当前浏览器保管；这不是身份验证，能使用同一浏览器配置文件的人也能打开作品。已去掉日常锁定、空闲锁定和更换工作台密码入口。
 
-密码不是邮箱登录密码，站点不保存明文密码。作品和解锁所需加密参数存放在当前浏览器的 IndexedDB。切换设备、浏览器、网址或无痕窗口不会自动带走作品；请从“保险库 → 导出加密备份”下载文件，换设备后导入并输入原密码。不要通过清理站点数据来解决密码问题。
+两个浏览器的数据互相独立，不能仅靠免密码自动共享。点击“下载作品备份”，在另一个浏览器点击“导入作品备份”即可，无需密码。导入会替换目标浏览器的版本，先确认哪份更新，必要时先给目标版本下载备份。普通备份是明文，不含应用保存的 API Key；不要公开上传。如需保护备份文件，可在“本地与备份”主动选择“可选：加密备份文件”，该密码只用于文件导入，不影响日常写作。
 
-单人本地产品也可设计成免密码，但本版本为保存作品加密保护，仍要求保险库密码；没有悄悄改为明文存储。邮箱注册、邮件找回和云端自动同步目前不提供。
+旧版已经加密的作品需原密码或恢复密钥迁移一次；迁移后自动打开。迁移前的旧库另存本地副本，也可下载。暂时不迁移时，可选择“保留旧库副本，开始空白创作”，不会尝试解密旧作品。忘记旧密码的旧作品不能绕过加密找回。
+
+固定使用同一正式网址；本地版、预览域名、不同浏览器和设备各有独立空间。不要清理站点数据来刷新网页，以免删除作品和本机密钥。没有云端账号、服务器作品库或跨浏览器自动同步。
 
 ## 本地运行
 
@@ -18,12 +20,13 @@
 
 ```sh
 cd web
+npm ci --ignore-scripts # Only needed for development tests
 npm test
 npm run build
 npm run preview
 ```
 
-创建保险库密码，离线保存恢复密钥，新建作品即可写作。写完后从“保险库”导出加密备份，浏览器数据不是永久备份。公开网站、本地网站、其他浏览器和设备是不同存储空间；用加密备份迁移。
+打开后直接新建作品即可写作。写完后从“本地与备份”下载作品备份；浏览器数据不是永久备份。
 
 ## 可用流程
 
@@ -44,7 +47,7 @@ npm run preview
 
 公开网页直连模型；服务商阻止 CORS 时，本地版会自动使用本机中转。中转只监听 `127.0.0.1:4173`，检查来源、主机名、临时会话令牌、请求大小、目标主机白名单，不保存密钥或请求日志，不部署到 Cloudflare。自定义中转目标需在启动前设置 `WN_RELAY_HOSTS` 为可信主机名（逗号分隔），默认只允许预设服务商，以及本机 11434/1234 端口。不要将本地端口映射到公网。
 
-密钥默认只在本次解锁会话使用；可主动选择加密保存在保险库中。没有开发者公共 Key、免费生成额度或自动换模型。服务商按自己的规则收费，取消请求不能保证免除已发生费用。
+API Key 默认仅留在当前打开的页面；可主动选择加密保存在此浏览器中，同一浏览器配置文件的使用者可以访问。没有开发者公共 Key、免费生成额度或自动换模型。服务商按自己的规则收费，取消请求不能保证免除已发生费用。
 
 ## 部署与后续更新
 
@@ -61,6 +64,6 @@ npx wrangler pages deploy dist --project-name webnovel-studio --branch main
 
 ## English
 
-Use the language switch to select English independently of your story language or market. The static, ad-free workspace stores an encrypted vault in your browser. Bring your own API key; review each outgoing prompt before sending. A provider receives the plaintext you select. Export encrypted backups regularly. No account or server-side manuscript library is required.
+Use the language switch to select English independently of your story language or market. The static, ad-free workspace opens without a password and stores encrypted work with a browser-held key. Anyone using the same browser profile can open it. Bring your own API key; review each outgoing prompt before sending. A provider receives the plaintext you select. Download regular story backups (plaintext, without saved API keys) to move work between browsers. Password-protected file backups are optional. No account or server-side manuscript library is required.
 
 Run the complete repository with Node 22+: `cd web && npm run build && npm run preview`, then open `http://127.0.0.1:4173`. The optional loopback connector handles supported providers that block browser CORS. Novel editing, records, genre modules, screenplay planning and exports work without a paid AI connection. Image/video rendering, automated submission and cloud synchronization are not implemented.

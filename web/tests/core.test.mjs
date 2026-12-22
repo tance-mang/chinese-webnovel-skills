@@ -11,6 +11,65 @@ import {
 } from "../public/workbench.mjs";
 import { allowedTarget, relay } from "../scripts/relay.mjs";
 import { passwordProblem } from "../public/onboarding.mjs";
+import { createDeviceVault, openDeviceVault } from "../public/vault.mjs";
+import { portableBackup, readPortableBackup } from "../public/workbench.mjs";
+
+test("passwordless local keys reopen after structured storage cloning", async () => {
+  const data = {
+    projects: [newProject("本地免密码作品")],
+    config: { provider: "custom" },
+    savedKey: "stay-on-device",
+  };
+  const local = await createDeviceVault(data);
+  assert.equal(local.key.extractable, false);
+  const stored = structuredClone(local.envelope);
+  assert.deepEqual((await openDeviceVault(stored)).state, data);
+  const changed = await encryptState(stored, stored.deviceKey, {
+    ...data,
+    reading: { size: 20 },
+  });
+  assert.equal((await openDeviceVault(changed)).state.reading.size, 20);
+  assert(!JSON.stringify(stored).includes("本地免密码作品"));
+});
+test("passwordless cross-browser backups omit stored API keys and use a new local key", async () => {
+  const data = {
+    projects: [newProject("迁移作品")],
+    config: { provider: "grok" },
+    savedKey: "never-export-this-key",
+  };
+  const first = await createDeviceVault(data);
+  const file = JSON.parse(JSON.stringify(portableBackup(data)));
+  assert(!JSON.stringify(file).includes("never-export-this-key"));
+  const second = await createDeviceVault(readPortableBackup(file));
+  assert.notEqual(first.envelope.id, second.envelope.id);
+  assert.equal(
+    (await openDeviceVault(second.envelope)).state.projects[0].title,
+    "迁移作品",
+  );
+  assert.equal((await openDeviceVault(second.envelope)).state.savedKey, "");
+  assert.throws(() =>
+    readPortableBackup({
+      format: "webnovel-local-backup",
+      version: 1,
+      state: { projects: [{}] },
+    }),
+  );
+});
+test("legacy data migrates with its correct credential and optional encrypted exports still import", async () => {
+  const data = { projects: [newProject("旧作品")], config: {}, savedKey: "" };
+  const old = await createVault("original long password", data);
+  const opened = await unlockVault(old.envelope, "original long password");
+  const local = await createDeviceVault(opened.state);
+  assert.deepEqual((await openDeviceVault(local.envelope)).state, data);
+  const backup = await createVault(
+    "backup-only-password",
+    portableBackup(data).state,
+  );
+  assert.deepEqual(
+    (await unlockVault(backup.envelope, "backup-only-password")).state,
+    data,
+  );
+});
 
 test("first-use validation differs from unlocking an existing local vault", () => {
   assert.equal(passwordProblem("", "", false), "empty");
