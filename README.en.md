@@ -1,6 +1,6 @@
 > **Web workspace: [Open WebNovel Studio](https://webnovel-studio-6js.pages.dev/)**
 >
-> Ad-free, no account required, Chinese/English, bring your own AI key. Write and plan novels or screenplays with passwordless local storage and optional encrypted file backups. AI suggestions require author approval. Other visitors cannot browse your work.
+> Ad-free, no account required, Chinese/English, bring your own AI key. Write and plan novels or screenplays with passwordless local storage and optional encrypted file backups. Choose long fiction, short stories, screenplays, comic-drama storyboards, English writing or guided lessons from the studio home. AI suggestions require author approval. Other visitors cannot browse your work.
 >
 > [Run locally and user guide](web/README.md) · [Privacy and security](web/SECURITY.md) · [Test record](web/TESTING.md) · [Research and scope](web/RESEARCH.md)
 

@@ -169,7 +169,16 @@ export function workflowInstruction(project) {
       "先生成可编辑的完整创作方案：主题、人物目标、规则代价、五层大纲、时间线、伏笔表与开篇备选；不要直接生成整本正文。Create an editable complete story plan first.",
     deep: "依次核对人物、世界、大纲、事件与伏笔；先指出缺口并提出不超过三个关键问题，等待作者确认后继续。Review gaps and ask at most three questions; await author confirmation.",
   }[project.mode];
-  return `${mode}\n以下作者约定优先于 Skill 中的通用建议和旧参考资料。锁定事实不得更改；如有冲突请明确列出。无CP和无男主按作者定义执行；女频不等于言情，男频不等于升级打脸。题材和平台不能推翻作者的感情线、节奏与文风选择。旧资料中的热度、比例、字数门槛、版权与同人签约结论都不是已核实政策；不可声称联网查到数据，除非本次另有可核验来源。原创机制、事件、人物关系，勿照搬现有作品桥段或复刻特定作者文风。教学开关 ${project.coach ? "开启：建议后解释方法，附一个小练习。" : "关闭：不附教学。"}\nThese author choices override generic skill advice. Female readership does not require romance; male readership does not require power fantasy. Never invent current platform rules or claim web research without sources.\nOutput language: ${project.language}. Separate draft prose from editorial notes. Chapter headings must be plain text, with no Markdown bullets, hashes, bold markers or decorative separators. No automatic adoption.`;
+  const formatInstruction = {
+    long: "长篇：按全书、分卷、剧情弧、章节和场景规划，维护长线伏笔。Long fiction: layered plans and long-term payoffs.",
+    short:
+      "短篇：围绕核心冲突形成完整结局，检查反转证据和情绪闭环。Short fiction: a complete conflict, earned turn and resolution.",
+    screenplay:
+      "剧本：按分集与场景组织动作、对白和视听信息，不按小说段落输出。Screenplay: episodes, scenes, action and dialogue.",
+    comic:
+      "漫剧：先分集剧本，再拆分镜、角色资产、音画提示词与字幕；不声称已渲染成片。Comic drama: scripts, assets, shots, prompts and subtitles; do not claim video rendering.",
+  }[project.format || "long"];
+  return `${formatInstruction}\n${mode}\n以下作者约定优先于 Skill 中的通用建议和旧参考资料。锁定事实不得更改；如有冲突请明确列出。无CP和无男主按作者定义执行；女频不等于言情，男频不等于升级打脸。题材和平台不能推翻作者的感情线、节奏与文风选择。旧资料中的热度、比例、字数门槛、版权与同人签约结论都不是已核实政策；不可声称联网查到数据，除非本次另有可核验来源。原创机制、事件、人物关系，勿照搬现有作品桥段或复刻特定作者文风。教学开关 ${project.coach ? "开启：建议后解释方法，附一个小练习。" : "关闭：不附教学。"}\nThese author choices override generic skill advice. Female readership does not require romance; male readership does not require power fantasy. Never invent current platform rules or claim web research without sources.\nOutput language: ${project.language}. Separate draft prose from editorial notes. Chapter headings must be plain text, with no Markdown bullets, hashes, bold markers or decorative separators. No automatic adoption.`;
 }
 export function validateState(state) {
   if (
@@ -183,6 +192,7 @@ export function validateState(state) {
     typeof id === "string" && /^[a-zA-Z0-9_-]{1,100}$/.test(id);
   const ids = new Set();
   for (const p of state.projects) {
+    if(p.format!==undefined&&!['long','short','screenplay','comic'].includes(p.format))throw Error('Invalid project format');
     if (
       !p ||
       !validId(p.id) ||

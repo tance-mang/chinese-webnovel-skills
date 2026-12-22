@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { Window } from "happy-dom";
+import { JSDOM } from "jsdom";
 import { IDBFactory } from "fake-indexeddb";
 import {
   createVault,
@@ -19,7 +19,10 @@ async function until(predicate) {
   assert.fail("Workspace action did not complete");
 }
 async function openPage(db) {
-  const page = new Window({ url: "https://workspace.test/" });
+  const page = new JSDOM("<!doctype html><html><body></body></html>",{url:"https://workspace.test/"}).window;
+  // jsdom has no modal presentation; model only the open/close event contract.
+  page.HTMLDialogElement.prototype.showModal=function(){this.open=true;};
+  page.HTMLDialogElement.prototype.close=function(){this.open=false;this.dispatchEvent(new page.Event('close'));};
   page.document.body.innerHTML = '<div id="app"></div><div id="notice"></div>';
   for (const [name, value] of Object.entries({
     document: page.document,
@@ -41,12 +44,17 @@ async function openPage(db) {
     new Response(
       JSON.stringify({
         skills: [
-          {
-            name: "expand",
-            description: "Expand",
-            content: "Write the requested passage.",
-          },
-        ],
+          "expand",
+          "outline",
+          "spark",
+          "script",
+          "english",
+          "coach",
+        ].map((name) => ({
+          name,
+          description: name,
+          content: "Work on the author-requested task.",
+        })),
         references: {},
       }),
       { headers: { "Content-Type": "application/json" } },
@@ -176,4 +184,184 @@ test("prompt preview excludes other projects and stored keys, and treats titles 
   assert(preview.includes("current-goal"));
   assert(!preview.includes("OTHER-PROJECT-SECRET"));
   assert(!preview.includes("DO-NOT-SEND-THIS-KEY"));
+});
+
+test("home entries save distinct formats, route tools and filter the project library", async () => {
+  const page = await openPage(new IDBFactory());
+  for (const id of [
+    "long",
+    "short",
+    "screenplay",
+    "comic",
+    "english",
+    "learn",
+  ]) {
+    page.document.querySelector(`[data-preset="${id}"]`).click();
+    page.document.querySelector("#story-title").value = "Entry " + id;
+    if (id === "comic") {
+      assert.equal(page.document.querySelector("#story-episodes").value, "12");
+      assert.equal(page.document.querySelector("#story-seconds").value, "60");
+    }
+    submit(page, page.document.querySelector("dialog form"));
+    await until(() => !page.document.querySelector("dialog"));
+    if (["screenplay", "comic"].includes(id))
+      assert(page.document.querySelector('[data-action="export-srt"]'));
+    const saved = (
+      await openDeviceVault(await storage("get"))
+    ).state.projects.at(-1);
+    assert.equal(
+      saved.format,
+      id === "english" ? "long" : id === "learn" ? "short" : id,
+    );
+    assert.equal(
+      saved.episodes,
+      ["screenplay", "comic"].includes(id) ? (id === "comic" ? 12 : 8) : 0,
+    );
+    if (id === "short") assert.equal(saved.target, 12000);
+    if (id === "english") {
+      assert.equal(saved.language, "English");
+      assert.equal(saved.market, "global");
+      assert.equal(page.document.querySelector("#skill").value, "english");
+    }
+    if (id === "learn") {
+      assert.equal(saved.coach, true);
+      assert.equal(saved.mode, "deep");
+      assert.equal(page.document.querySelector("#skill").value, "coach");
+    }
+    page.document.querySelector('[data-action="home"]').click();
+    await until(() => page.document.querySelector('[data-preset="long"]'));
+  }
+  page.document.querySelector('[data-home-tab="library"]').click();
+  await until(() =>
+    page.document.querySelector('[data-format-filter="short"]'),
+  );
+  page.document.querySelector('[data-format-filter="short"]').click();
+  await until(
+    () => page.document.querySelectorAll(".project-tile").length === 2,
+  );
+  const search = page.document.querySelector("#search-books");
+  search.value = "Entry learn";
+  search.dispatchEvent(new page.Event("input", { bubbles: true }));
+  assert.equal(
+    [...page.document.querySelectorAll(".project-tile")].filter(
+      (n) => !n.hidden,
+    ).length,
+    1,
+  );
+});
+
+test("genre entry preserves women ensemble and no-romance as editable independent choices", async () => {
+  const page = await openPage(new IDBFactory());
+  page.document.querySelector('[data-genre-route="women"]').click();
+  assert.equal(
+    page.document.querySelector("#story-cast").value,
+    "女性群像 / Women ensemble",
+  );
+  assert.equal(
+    page.document.querySelector("#story-romance").value,
+    "无CP / No romance",
+  );
+  page.document.querySelector("#story-format").value = "short";
+  page.document
+    .querySelector("#story-format")
+    .dispatchEvent(new page.Event("change", { bubbles: true }));
+  assert.equal(page.document.querySelector("#story-target").value, "12000");
+  submit(page, page.document.querySelector("dialog form"));
+  await until(() => !page.document.querySelector("dialog"));
+  const saved = (await openDeviceVault(await storage("get"))).state.projects[0];
+  assert.equal(saved.format, "short");
+  assert(saved.genres.includes("女性群像"));
+  assert.equal(saved.romance, "无CP / No romance");
+});
+
+test("adaptation copies only the selected chapter and confirmed records without altering the original", async () => {
+  const db = new IDBFactory();
+  Object.defineProperty(globalThis, "indexedDB", {
+    configurable: true,
+    value: db,
+    writable: true,
+  });
+  const original = newProject("Original novel");
+  original.romance = "无男主 / No male lead";
+  original.chapters[0].text = "DO NOT COPY THE FIRST CHAPTER";
+  original.chapters.push({
+    id: crypto.randomUUID(),
+    title: "第二章",
+    volume: "第一卷",
+    text: "COPY ONLY THIS CHAPTER",
+    history: [],
+  });
+  original.people = [
+    {
+      id: crypto.randomUUID(),
+      values: ["Confirmed character", "", "", "", "", "", "", "", ""],
+      status: "confirmed",
+      locked: true,
+    },
+    {
+      id: crypto.randomUUID(),
+      values: ["Unconfirmed character", "", "", "", "", "", "", "", ""],
+      status: "plan",
+      locked: false,
+    },
+  ];
+  const initial = {
+    projects: [original],
+    config: {
+      provider: "deepseek",
+      url: "https://api.deepseek.com/v1",
+      mode: "chat",
+      model: "",
+      max: 4096,
+    },
+    savedKey: "",
+  };
+  await storage("put", (await createDeviceVault(initial)).envelope);
+  const page = await openPage(db);
+  page.document.querySelector('[data-home-tab="adapt"]').click();
+  await until(() =>
+    page.document.querySelector('[data-action="adapt-project"]'),
+  );
+  page.document.querySelector('[data-action="adapt-project"]').click();
+  page.document.querySelector("#adapt-chapter").value = original.chapters[1].id;
+  submit(page, page.document.querySelector("dialog form"));
+  await until(() => !page.document.querySelector("dialog"));
+  const projects = (await openDeviceVault(await storage("get"))).state.projects;
+  assert.equal(projects.length, 2);
+  assert.deepEqual(projects[0].chapters, original.chapters);
+  assert.equal(projects[1].format, "comic");
+  assert.equal(projects[1].chapters.length, 1);
+  assert.equal(projects[1].chapters[0].text, "COPY ONLY THIS CHAPTER");
+  assert.equal(projects[1].people.length, 1);
+  assert.equal(projects[1].romance, original.romance);
+  assert.equal(page.document.querySelector("#include-chapter").checked, true);
+  assert.equal(page.document.querySelector("#skill").value, "script");
+});
+
+test("tool directory opens a chosen tool on an explicit existing project", async () => {
+  const db = new IDBFactory();
+  Object.defineProperty(globalThis, "indexedDB", {
+    configurable: true,
+    value: db,
+    writable: true,
+  });
+  await storage(
+    "put",
+    (
+      await createDeviceVault({
+        projects: [newProject("Learning project")],
+        config: {},
+        savedKey: "",
+      })
+    ).envelope,
+  );
+  const page = await openPage(db);
+  page.document.querySelector('[data-home-tab="tools"]').click();
+  await until(() => page.document.querySelector('[data-open-tool="coach"]'));
+  page.document.querySelector('[data-open-tool="coach"]').click();
+  submit(page, page.document.querySelector("dialog form"));
+  await until(() => page.document.querySelector("#skill"));
+  assert.equal(page.document.querySelector("#skill").value, "coach");
+  assert(page.document.querySelector("#manuscript"));
+  assert.equal(page.document.querySelector("dialog"), null);
 });

@@ -1,6 +1,6 @@
 {
   "name": "webnovel-studio-web",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -11,6 +11,6 @@
   },
   "devDependencies": {
     "fake-indexeddb": "6.2.4",
-    "happy-dom": "21.0.4"
+    "jsdom": "31.3.0"
   }
 }
