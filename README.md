@@ -32,6 +32,8 @@ Claude Code 插件 · 也可用于 ChatGPT / DeepSeek / Gemini / Kimi 等任意�
 
 ## 📑 目录
 
+- [网页创作工作台](web/README.md)
+
 - [为什么用它](#-为什么用它)
 - [安装](#-安装)
 - [39 个技能](#-39-个技能)
@@ -253,6 +255,11 @@ python webnovel.py          # Windows 也可直接双击 cli/启动.bat
 
 ```
 chinese-webnovel-skills/
+├── web/                     # 本地加密网页、Cloudflare 部署、使用与测试说明
+│   ├── public/              # HTML / CSS / JS / PWA
+│   ├── scripts/             # build / loopback connector
+│   ├── tests/               # offline functional tests
+│   └── start.bat            # Windows local launcher
 ├── .claude-plugin/
 │   ├── plugin.json          # 插件清单
 │   └── marketplace.json     # 插件市场清单

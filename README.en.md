@@ -32,6 +32,8 @@ Idea → Spark → Outline → Killer opening → Golden-finger → Characters �
 
 ## 📑 Table of Contents
 
+- [Web workspace](web/README.md)
+
 - [Why use it](#-why-use-it)
 - [Install](#-install)
 - [39 Skills](#-39-skills)
@@ -212,6 +214,11 @@ Start with `/webnovel:english` and choose `original`, `adapt`, or `translate`. U
 
 ```
 chinese-webnovel-skills/
+├── web/                     # local encrypted workspace, deployment, guide and tests
+│   ├── public/              # HTML / CSS / JS / PWA
+│   ├── scripts/             # build / loopback connector
+│   ├── tests/               # offline functional tests
+│   └── start.bat            # Windows local launcher
 ├── .claude-plugin/
 │   ├── plugin.json          # plugin manifest
 │   └── marketplace.json     # marketplace manifest
