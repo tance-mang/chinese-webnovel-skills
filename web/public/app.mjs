@@ -23,11 +23,17 @@ import {
   validateState,
 } from "./workbench.mjs";
 
+import { passwordProblem, onboardingMessages } from "./onboarding.mjs";
+
 const root = document.querySelector("#app");
 let lang =
   localStorage.getItem("wn-language") ||
   (navigator.language.startsWith("zh") ? "zh" : "en");
-let envelope = await storage("get").catch(() => null),
+let storageIssue = false;
+let envelope = await storage("get").catch(() => {
+    storageIssue = true;
+    return null;
+  }),
   key = null,
   state = null,
   projectId = null,
@@ -242,11 +248,23 @@ function render() {
   document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
   root.innerHTML = bar();
   if (!state) {
+    if (storageIssue) {
+      root.insertAdjacentHTML(
+        "beforeend",
+        `<main class="welcome"><h1>${t("本地空间暂时无法读取", "Local workspace unavailable")}</h1><p role="alert">${esc(t(...onboardingMessages.read))}</p>${btn("retry-storage", "重新读取", "Try again")}<p>${t("这里没有云端账号。若有加密备份，请保留文件，暂时不要清理浏览器数据。", "There is no cloud account here. Keep any encrypted backups and do not clear browser data.")}</p></main>`,
+      );
+      return;
+    }
     root.insertAdjacentHTML(
       "beforeend",
-      `<main class="welcome"><div class="intro"><div><h1>${t("给故事一张<br>安静的书桌。", "A quiet desk<br>for your next story.")}</h1><p>${t("从一个脑洞，到人物、大纲和第一章。你的作品保存在这台设备，按自己的节奏写，也可以连接自己的 AI。", "From a small idea to characters, an outline and the first chapter. Write at your pace, with your own AI if you choose.")}</p><div class="paper-note"><strong>${t("故事由你决定", "Your story, your decisions")}</strong><p>${t("免费使用 · 无广告 · 无需账号<br>中文与英文创作，共用一个私人空间。", "Free to use · No ads · No account<br>Chinese and English writing in one private workspace.")}</p><small>${t("本地存储和备份在浏览器内加密。发送给 AI 的资料由所选服务商处理。", "Local storage and backups are encrypted in your browser. Your chosen AI provider processes the material you send.")}</small></div></div><div><form id="vault-form" class="vault-form stack"><h2>${envelope ? t("回到你的故事", "Return to your stories") : t("创建创作保险库", "Create your writing vault")}</h2>${input("password", t("保险库密码", "Vault password"), "", "password")}${envelope ? `<label><input type="checkbox" id="recover">${t("使用恢复密钥", "Use recovery key")}</label>` : input("confirm-password", t("再次输入密码，至少 12 位", "Confirm password, at least 12 characters"), "", "password")}<button class="primary">${envelope ? t("解锁", "Unlock") : t("创建并开始", "Create and start")}</button><small>${t("密码不上传。忘记密码且没有恢复密钥，将无法找回作品。", "Your password stays here. Without your password or recovery key, your work cannot be recovered.")}</small>${btn("restore", "导入加密保险库", "Import encrypted vault")}</form></div></div></main>`,
+      `<main class="welcome"><div class="intro"><div><h1>${t("给故事一张<br>安静的书桌。", "A quiet desk<br>for your next story.")}</h1><p>${t("从一个脑洞，到人物、大纲和第一章。你的作品保存在这台设备，按自己的节奏写，也可以连接自己的 AI。", "From a small idea to characters, an outline and the first chapter. Write at your pace, with your own AI if you choose.")}</p><div class="paper-note"><strong>${t("故事由你决定", "Your story, your decisions")}</strong><p>${t("免费使用 · 无广告 · 无需账号<br>中文与英文创作，共用一个私人空间。", "Free to use · No ads · No account<br>Chinese and English writing in one private workspace.")}</p><small>${t("本地存储和备份在浏览器内加密。发送给 AI 的资料由所选服务商处理。", "Local storage and backups are encrypted in your browser. Your chosen AI provider processes the material you send.")}</small></div></div><div><form id="vault-form" class="vault-form stack" novalidate><small>${envelope ? t("已有本地空间", "Existing local workspace") : t("首次使用 · 仅创建一次", "First use · Create once")}</small><h2>${envelope ? t("解锁，继续创作", "Unlock and continue") : t("创建你的本地空间", "Create your local workspace")}</h2><p class="muted">${envelope ? t("此浏览器已找到加密作品。请输入原密码，不需要注册或设置新密码。", "Encrypted work was found in this browser. Use your existing password; no new password or registration is needed.") : t("这不是网站账号注册。设置一个密码，用来加密这台设备上的作品。以后用同一密码解锁。", "This is not an online account. Set one password to encrypt work on this device, then use that password to unlock it.")}</p>${input("password", envelope ? t("原保险库密码", "Existing vault password") : t("设置密码（至少 12 个字符）", "Set password (at least 12 characters)"), "", "password")}${envelope ? `<label><input type="checkbox" id="recover">${t("改用恢复密钥解锁", "Unlock with recovery key instead")}</label>` : input("confirm-password", t("确认密码", "Confirm password"), "", "password")}<p id="vault-error" role="alert" class="danger" hidden></p><button class="primary">${envelope ? t("用原密码解锁", "Unlock with existing password") : t("创建本地空间", "Create local workspace")}</button><small>${t("作品自动加密保存到当前浏览器。写完请导出加密备份，浏览器清理数据可能删除本机副本。", "Work saves encrypted in this browser. Export an encrypted backup after writing; clearing browser data can remove the local copy.")}</small>${btn("restore", envelope ? "导入其他保险库备份" : "我有旧作品：导入加密备份", envelope ? "Import another vault backup" : "I have existing work: import backup")}${btn("storage-help", "密码和作品保存在哪里？", "Where are my password and stories?")}</form></div></div></main>`,
     );
     document.querySelector("#vault-form").onsubmit = unlock;
+    document.querySelector("#password").autocomplete = envelope
+      ? "current-password"
+      : "new-password";
+    if (!envelope)
+      document.querySelector("#confirm-password").autocomplete = "new-password";
     return;
   }
   if (!p()) {
@@ -293,47 +311,60 @@ function library() {
           )),
       );
 }
+function showVaultProblem(code) {
+  const node = document.querySelector("#vault-error");
+  const message = t(...(onboardingMessages[code] || onboardingMessages.read));
+  if (node) {
+    node.hidden = false;
+    node.textContent = message;
+  } else notify(message);
+}
 async function unlock(e) {
   e.preventDefault();
-  const button = e.target.querySelector("button");
+  const password = val("password"),
+    problem = passwordProblem(
+      password,
+      val("confirm-password"),
+      Boolean(envelope),
+    );
+  if (problem) {
+    showVaultProblem(problem);
+    return;
+  }
+  const button = e.target.querySelector('button[type="submit"],button.primary');
   button.disabled = true;
+  const recovery = Boolean(document.querySelector("#recover")?.checked);
+  let phase = "unlock";
   try {
-    const password = val("password");
     if (envelope) {
-      const result = await unlockVault(
-        envelope,
-        password,
-        document.querySelector("#recover").checked,
-      );
-      if (!result.state || !Array.isArray(result.state.projects)) throw Error();
+      const result = await unlockVault(envelope, password, recovery);
+      validateState(result.state);
+      phase = "session";
       await acquireSession();
-      envelope = await storage("get");
-      const fresh = await unlockVault(
-        envelope,
-        password,
-        document.querySelector("#recover").checked,
-      );
+      phase = "read";
+      const latest = await storage("get");
+      phase = "unlock";
+      const fresh = await unlockVault(latest, password, recovery);
+      validateState(fresh.state);
+      envelope = latest;
       key = fresh.key;
-      state = validateState(fresh.state);
+      state = fresh.state;
       saveChain = Promise.resolve();
       render();
     } else {
-      if (password !== val("confirm-password")) throw Error();
+      phase = "session";
       await acquireSession();
-      if (await storage("get")) throw Error("Vault already exists. Reload.");
-      const created = await createVault(password, {
-        projects: [],
-        config: {
-          provider: "deepseek",
-          ...providers.deepseek,
-          model: "",
-          max: 4096,
-        },
-        savedKey: "",
-      });
-      envelope = created.envelope;
-      key = created.key;
-      state = {
+      phase = "read";
+      const existing = await storage("get");
+      if (existing) {
+        envelope = existing;
+        releaseSession?.();
+        releaseSession = null;
+        render();
+        showVaultProblem("existing");
+        return;
+      }
+      const initial = {
         projects: [],
         config: {
           provider: "deepseek",
@@ -343,12 +374,21 @@ async function unlock(e) {
         },
         savedKey: "",
       };
-      await storage("put", envelope);
+      phase = "write";
+      const created = await createVault(password, initial);
+      await storage("put", created.envelope);
+      envelope = created.envelope;
+      key = created.key;
+      state = initial;
+      saveChain = Promise.resolve();
       render();
       const d = dialog(
-        t("保存恢复密钥", "Save your recovery key"),
-        `<p>${t("复制到安全的离线位置，关闭后不会再次显示。", "Keep this in a safe offline location. It will not be shown again.")}</p><pre class="block">${esc(created.recoveryCode)}</pre>`,
-        t("我已保存", "I saved it"),
+        t(
+          "本地空间已创建：保存恢复密钥",
+          "Workspace created: save your recovery key",
+        ),
+        `<p>${t("下次用刚才的密码解锁，不用重新设置。恢复密钥可在忘记密码时使用，只显示这一次，请单独离线保管。", "Next time, use the password you just set. This recovery key can unlock your vault if you forget it. Keep it offline; it is shown only once.")}</p><pre class="block">${esc(created.recoveryCode)}</pre>`,
+        t("我已单独保存", "I saved it separately"),
       );
       d.querySelector("form").onsubmit = (event) => {
         event.preventDefault();
@@ -357,13 +397,22 @@ async function unlock(e) {
     }
   } catch {
     if (!state) {
+      key = null;
       releaseSession?.();
       releaseSession = null;
     }
-    error();
+    showVaultProblem(phase);
     button.disabled = false;
   }
 }
+function storageHelp() {
+  dialog(
+    t("本地空间，不是网站账号", "A local workspace, not an online account"),
+    `<p>${t("首次创建一次，以后用原密码解锁。网站没有注册用户表，也没有服务器登录记录。", "Create once, then unlock with the original password. There is no registered-user database or server-side login history.")}</p><p>${t("作品、标题和设置保存在当前浏览器的 IndexedDB 中，已经加密；不保存明文密码。其他设备、不同浏览器、本地版和公开网站各有独立空间。", "Stories, titles and settings are encrypted in this browser’s IndexedDB. Plaintext passwords are not stored. Other devices, browsers, and local versus hosted versions have separate storage.")}</p><p>${t("写作后进入“保险库 → 导出加密备份”，把文件保存在自己选择的目录；换设备时导入该文件并输入原密码。恢复密钥请与备份分开保管。", "After writing, use Vault → Export encrypted backup and keep the file in a folder you choose. Import it on another device using the original password. Keep the recovery key separately.")}</p><p>${t("仅自己使用的设备可以选择不加密的产品设计，但当前版本为保护作品仍要求保险库密码。邮箱注册、云端找回和跨设备自动同步尚未提供。", "A private-device product could offer unencrypted storage, but this version requires a vault password to protect your work. Email registration, online password recovery and automatic cross-device sync are not provided.")}</p>`,
+    null,
+  );
+}
+
 function renderCenter() {
   const center = document.querySelector("#center"),
     project = p();
@@ -1024,6 +1073,18 @@ root.onclick = async (e) => {
       return;
     }
     switch (button.dataset.action) {
+      case "retry-storage":
+        try {
+          envelope = await storage("get");
+          storageIssue = false;
+          render();
+        } catch {
+          notify(t(...onboardingMessages.read));
+        }
+        break;
+      case "storage-help":
+        storageHelp();
+        break;
       case "language":
         await flush();
         lang = lang === "zh" ? "en" : "zh";

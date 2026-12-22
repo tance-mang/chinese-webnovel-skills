@@ -10,6 +10,27 @@ import {
   validateState,
 } from "../public/workbench.mjs";
 import { allowedTarget, relay } from "../scripts/relay.mjs";
+import { passwordProblem } from "../public/onboarding.mjs";
+
+test("first-use validation differs from unlocking an existing local vault", () => {
+  assert.equal(passwordProblem("", "", false), "empty");
+  assert.equal(passwordProblem("123456", "123456", false), "short");
+  assert.equal(
+    passwordProblem("a sufficiently long password", "different", false),
+    "mismatch",
+  );
+  assert.equal(
+    passwordProblem(
+      "a sufficiently long password",
+      "a sufficiently long password",
+      false,
+    ),
+    "",
+  );
+  // Unlocking must test the original credential, never impose new-password rules.
+  assert.equal(passwordProblem("original password", "", true), "");
+  assert.equal(passwordProblem("legacy", "", true), "");
+});
 
 test("vault encrypts metadata, recovers, rejects wrong passwords and tampering", async () => {
   const data = {
