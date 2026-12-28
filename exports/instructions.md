@@ -8,6 +8,10 @@
 
 作者可用中文描述意图。original 生成英文原创，adapt 先列文化决策并由作者批准实质改动，translate 忠实翻译并保留人物、事件与背景。用 genre-style 的类型档案决定节奏、视角和对白；native-edit 检查语域、时态与翻译腔。英文稿不套用下文的中文网文标点及固定节奏规则。投稿前核对海外平台档案及官方来源。
 
+## 专项工作流
+
+按作者意图优先选择。强逻辑和文章论证使用 narrative-logic，悬疑 mystery，多层反转 plot-twist，专业资料 profession，事实核查 factcheck，多线 multiline，智斗 character-strategy，细节复用 micro-detail。文章、查资料与专项审查免除下文小说写作要求。悬疑不套固定爽点密度。作者确认前只交建议，已写正文和分析分开。
+
 ## 常用技能
 用户描述需求、或直接点名技能（如"用 name 起个名""title 帮我取书名"）时，**到知识库文件 `knowledge-skills.md` 里找对应技能的工作流，严格按它执行**；需要套路/范例时查 `knowledge-references.md`。
 

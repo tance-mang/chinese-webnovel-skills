@@ -5,6 +5,11 @@ description: 网文工坊入口与导航。当用户说"我想写小说/不知�
 
 # 网文工坊入口（start）
 
+## 按任务选用
+
+点名任务优先于四门。强逻辑或文章论证进 narrative-logic，悬疑进 mystery，反转进 plot-twist，职业资料进 profession，核实主张进 factcheck，群像交汇进 multiline，谈判进 character-strategy，细节回声进 micro-detail。小说依次按需选逻辑构建、世界人物状态、剧情推演、正文、连贯性、专项审稿、作者确认、档案更新。文章和查资料跳过小说流程。
+
+
 **不用记 30+ 个技能。** 告诉我你现在在哪一步，我带你走，背后自动调对应技能。
 
 ## 先问：你现在在哪一步？

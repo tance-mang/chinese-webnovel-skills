@@ -1,0 +1,119 @@
+# WebNovel Studio v1.0.0
+
+47 skills · 63 references
+
+## Skills
+
+- [aidetect](../skills/aidetect/SKILL.md) · 中文网文 AI 味量化检测与评分。当用户要给正文"打个 AI 味分/量化看看有多像 AI"、要知道"问题具体在第几句"、要查比喻密度/连续同句式/句长波动/段落分布/高频情绪词重复/极端词堆砌，或要在改稿前先定位 AI 味重灾区时使用。产出 AI 味指数(0–10)+八项指标实测+扣分定位清单。
+- [annotate](../skills/annotate/SKILL.md) · 中文网文正文标注与节奏可视化。当用户要在正文里标出钩子/爽点/高潮/打脸/伏笔的位置、看一章的节奏分布、检查爽点密度、或标记和建议修饰词（短平快爽文爱加的强化词）时使用。产出带标签的正文 + 节奏数据表，方便作者直观看数据。
+- [character](../skills/character/SKILL.md) · 中文网文人物设定。当用户要设计主角、反派、配角、CP，做人设卡、人物小传、角色弧光、人物关系网，或人物"立不住/脸谱化/前后不一"时使用。产出有记忆点、有成长弧、服务爽感的人设卡。
+- [character-strategy](../skills/character-strategy/SKILL.md) · 人物决策与智斗。谈判、利益冲突、心理博弈、推演对手选择。单纯人设卡交 character。
+- [coach](../skills/coach/SKILL.md) · 中文网文写作教学与陪练（新手友好，选择性开启）。当用户想学怎么写网文、问写作技巧、要拆解某个套路为什么有效、要带教学点评的改稿、或说"教我写""我是新手"时使用。只在用户主动调用时出现，不会自动插入其他写作技能。
+- [continuity](../skills/continuity/SKILL.md) · 检查中文小说章节、卷或全书的前后连贯性，核对人物动机、因果、资源、知情范围、伤势、战力、情绪关系及时间线与世界状态。用于查设定矛盾和续写漂移；一般文风润色或读者留存评价不属于本技能。
+- [cowrite](../skills/cowrite/SKILL.md) · 中文网文共写模式（Co-Write）。当用户想"人机一起写"而不是整章甩给AI、卡在"下一句/下一段写什么"、要AI接着自己写的往下续、要一次给几个方向的版本(推荐+备选)挑一个、或想只定目标/冲突/情绪让AI出正文时使用。默认辅助写，支持导演模式、明确授权的自动起草，以及与 coach 联动的持续边学边写。
+- [deconstruct](../skills/deconstruct/SKILL.md) · 拆解对标平台爆火网文，学结构不抄字。当用户想拆书、分析爆款小说为什么火、对标某本热门书、提炼爆文的开篇/爽点/金手指/节奏套路、或要"照着这本爆款的写法写我自己的"时使用。输出可复用的结构模板，严守不抄袭原创底线。
+- [deslop](../skills/deslop/SKILL.md) · 去除中文网文里的 AI 味。当用户说正文"太像AI写的/有翻译腔/太工整/没人味/排比堆砌/读起来假"、嫌"无缘无故的修辞""引用奇怪跨度大/语域不一致"、嫌"重复的修辞句式""同义反复(他非常生气他怒了)""极端词太多(非常/极大)""莫名其妙的陈述句""句号当顿号""段落太对仗工整行数雷同"，或要把 AI 稿改得像真人时使用。产出更口语、更有网感、风格统一的网文文字。
+- [dialogue](../skills/dialogue/SKILL.md) · 中文网文对话与台词。当用户要写/改对话、设计金句名场面台词、写打脸装13台词、虐心或甜宠台词、抱怨"对话太生硬/太书面/像AI/每个角色一个腔"、或要让人物说话有区分度时使用。产出口语化、有潜台词、符合人设声音的台词。
+- [draft](../skills/draft/SKILL.md) · 把小说写成"供修改的 Word 草稿"。当用户要把稿子导成 Word/docx、要分章节带目录、章标题左对齐、要标出可以改的地方让自己修改、或说"先写个大概我来筛选修改"时使用。产出便于作者修改和复制的 Word 草稿，章标题左对齐，修改建议默认独立保存，命名《书名》修改N，绝不覆盖原文。
+- [emotion](../skills/emotion/SKILL.md) · 中文网文情绪描写（show don't tell）。当用户要把"我很心疼/我好痛苦/他很愤怒"这类直白喊情绪的句子改成可感的描写、要让读者自己感受到情绪、嫌情绪写得太直白/太空/没代入、或要写虐点/感动/紧张等情绪场景时使用。用神态/动作/生理反应/潜台词把情绪演出来，而不是说出来。
+- [english](../skills/english/SKILL.md) · 英文小说原创、中文小说海外改编和忠实翻译。适用于用中文表达创作意图并交付英文正文、译稿或英文投稿材料。
+- [expand](../skills/expand/SKILL.md) · 中文网文正文扩写。当用户要把大纲/章纲写成正文、扩写某一章、续写下一章、把简介扩成场景、或要"按这个细纲写 3000 字"时使用。按平台字数和节奏产出可直接发布的网文正文，保持人设与伏笔连贯。
+- [factcheck](../skills/factcheck/SKILL.md) · 事实核查。核实小说或文章中的外部事实、日期、地理、职业、历史、法律、医学、科学、技术、价格和单位。架空规则自洽交 world。
+- [fanfic](../skills/fanfic/SKILL.md) · 中文同人文创作与版权合规检测。当用户要写同人文（影视/动漫/小说/游戏 IP 衍生）、问某个同人能不能商用签约、做同人版权风险检测、或需要安全改写规避侵权时使用。结合各平台同人政策给创作方案和合规校验。
+- [genre-style](../skills/genre-style/SKILL.md) · 为英文类型小说选定或调整叙事风格。适用于比较言情、悬疑、LitRPG、成长奇幻等题材，或为写作、审稿和改编建立可复用的类型卡。
+- [globalize](../skills/globalize/SKILL.md) · 将中文小说本地化为英文稿，保留故事因果和人物动机。适用于作者要保留中国背景、做中西混合设定，或迁移到指定海外背景的改编任务。
+- [goldfinger](../skills/goldfinger/SKILL.md) · 中文网文金手指（外挂/系统）设计。当用户要设计系统流、签到流、空间流、模拟器、重生先知、扮猪吃老虎等核心设定，或要给主角一个变强机制时使用。产出有门槛、有成长曲线、有代价、与主线绑定的金手指方案。
+- [grok-write](../skills/grok-write/SKILL.md) · 使用 Grok API 写小说、续写、翻译或改稿。适用于作者要接入 xAI、查看可用模型、用指定本地资料写作，或把结果另存为待改草稿。
+- [hook](../skills/hook/SKILL.md) · 中文网文钩子设计。当用户要写开篇/开头、第一句、黄金三章钩子、章节结尾断章、付费节点悬念、或抱怨开头留不住读者时使用。产出多个可选钩子方案并说明钩点原理。
+- [human](../skills/human/SKILL.md) · 给中文网文加"人味/失控感"，治深层AI味。当用户嫌稿子"读着像AI/像说明书/太工整太顺/情绪太平均/人物太正常/没人味/太中立"、或想让文字更像真人写的（不是改修辞，而是加失控感）时使用。用非理性行为、情绪不完整表达、逻辑不完全闭环、私货感，把"说明书"改成"情绪记录"。
+- [idea](../skills/idea/SKILL.md) · 中文网文选题立意。当用户想确定写什么题材、找爆款选题、提炼一句话卖点、设计黄金三章、或验证一个小说点子是否有市场时使用。产出可直接开写的选题方案（频道+类型+金手指+卖点+开篇策略）。
+- [intimacy](../skills/intimacy/SKILL.md) · 为成年角色设计言情中的暧昧、情感亲密、感官氛围、留白转场和事后关系变化。用于慢热、暗黑言情或亲密场景的构思和改稿。
+- [memory](../skills/memory/SKILL.md) · 中文网文创作档案与记忆系统。当用户要记录/保存大纲人设设定、跨会话继续写之前的书、问"我写到哪了/这个伏笔回收了吗"、给书做版本快照(像git)、或管理多本书的创作进度时使用。在书的文件夹里维护持久化档案，所有写作技能共享读写。
+- [micro-detail](../skills/micro-detail/SKILL.md) · 细节叙事与隐藏线索。设计有复用价值的生活细节、潜台词与线索回声。泛修辞润色交 human。
+- [model-router](../skills/model-router/SKILL.md) · 为小说写作、翻译、编辑或研究选择已配置的模型，或者制作跨模型任务交接包。适用于 CLI 模型选择、人工盲比和 Grok Bot 交接。
+- [multiline](../skills/multiline/SKILL.md) · 多线叙事与群像。群像、多阵营、平行时间线、跨卷交汇。单人行为动机交 character-strategy。
+- [mystery](../skills/mystery/SKILL.md) · 悬疑推理。设计谜面、证据链、嫌疑人排除或解谜公平性。单次观点翻转交 plot-twist。
+- [name](../skills/name/SKILL.md) · 中文网文角色起名/人名。当用户要给主角、女主、反派、配角、长辈起名字、改名字，嫌角色名太大众/太AI/烂大街（如叶辰苏念林婉儿）、或说"我不会起名字"时使用。按题材/时代/身份/性别产出贴合且有记忆点的角色名，规避网文流水线烂大街姓名。
+- [narrative-logic](../skills/narrative-logic/SKILL.md) · 强逻辑叙事与文章论证。写前推演、写中校验、逆向大纲、反事实或论证审查。已成稿逐句矛盾交 continuity。
+- [native-edit](../skills/native-edit/SKILL.md) · 对英文小说做母语化编辑，识别翻译腔、对白语域、时态视角、节奏、情感连续性和文化语境问题。
+- [outline](../skills/outline/SKILL.md) · 中文网文大纲设计。当用户要写小说大纲、卷纲、章节细纲、规划主线支线、设计伏笔、或安排剧情节奏时使用。从整本书架构到单章细纲分层产出，保证长线连贯与爽点节奏。
+- [plot-twist](../skills/plot-twist/SKILL.md) · 多层反转。设计或诊断单次、连续、嵌套、跨卷反转。普通章尾留问无需反转。
+- [profession](../skills/profession/SKILL.md) · 职业与专业知识。查职业资料、写职业场景、专业审稿。核查单条外部主张用 factcheck。
+- [proofread](../skills/proofread/SKILL.md) · 中文网文错别字校对与敏感词/违禁内容过审检查。当用户要查错别字(的地得/在再/做作等)、查敏感词违禁词、投稿前过审自检、问"这段会不会被屏蔽/被标红/过不了审"、或要"像番茄那样标出错字并给一键替换建议"时使用。逐句扫描，给出"原词→建议词"对照供作者一键替换。
+- [review](../skills/review/SKILL.md) · 中文网文审稿与追读诊断。当用户要审稿、检查剧情漏洞、查伏笔有没有回收、人设是否前后一致、爽点密度够不够、或想知道"读者为什么追读会掉/这章为什么留不住人"时使用。产出数据化诊断报告和可执行的修改建议。
+- [script](../skills/script/SKILL.md) · 写剧本（竖屏短剧/影视/广播剧），按正规剧本格式。当用户要写剧本、短剧、分集剧本、把小说改成剧本、写台词本、或问剧本怎么写/格式怎么排时使用。默认竖屏短剧写法，只写镜头能拍到的（动作/对白/音效），不写心理描写，每集强卡点。
+- [shuangdian](../skills/shuangdian/SKILL.md) · 中文网文爽点与打脸桥段设计。当用户要设计打脸、扮猪吃老虎、装13、逆袭、复仇、碾压反派、或抱怨剧情"不够爽/太平淡/读者说没爽点"时使用。产出三段式爽点闭环和打脸四拍，并保证爽点升级不重复。
+- [slang](../skills/slang/SKILL.md) · 中文网络热梗/流行语，实时查 + 用得不突兀。当用户想给现代向小说加网感、想知道当下抖音/小红书(RedNote)/微博/B站流行什么梗、问某个梗还火不火、或担心"加梗会不会突兀/过气"时使用。联网搜当前热梗，并按题材/人物/平台给"该不该用、用哪个、放哪"的判断，避免突兀和廉价。
+- [spark](../skills/spark/SKILL.md) · 中文网文灵感记录与一键成稿。当用户冒出一个灵感/点子想随手记下来、想把灵感本里的某个点子孵化成大纲或初稿、或说"就这一个想法帮我写出来"时使用。支持灵感速记、一个灵感→大纲→初稿全流程，可设定总字数/单章字数并自动分章节。
+- [start](../skills/start/SKILL.md) · 网文工坊入口与导航。当用户说"我想写小说/不知道从哪开始/该用哪个技能/带我走流程/帮我开始"、第一次用不知所措、或想要一个总入口而不是记一堆命令时使用。把30+技能收进4个入口(新建/继续/优化/投稿)，按用户所在阶段自动走流程、自动调背后的技能。
+- [submission](../skills/submission/SKILL.md) · 中文网文投稿与过稿诊断。当用户要投稿/签约、想知道稿子能不能过编辑审核、写书名简介标签、做黄金三章过稿自检、记录某次投稿没过的原因、或问"为什么没签约/怎么提高过稿率"时使用。按平台签约标准体检、读写投稿记录、按历史拒因避免重犯。
+- [title](../skills/title/SKILL.md) · 中文网文起名/取书名。当用户要起书名、取名、改名、嫌书名太普通/太AI/太文艺/没记忆点、或要一批可选书名时使用。产出带题材关键词、爽点和钩子的网文书名，专门规避"抽象文艺、烂大街、没关键词"的AI味通病。
+- [trends](../skills/trends/SKILL.md) · 中文网文平台趋势与喜好实时调研。当用户想知道当下番茄/晋江/起点/UC/知乎盐选/Webnovel 平台流行什么题材、热门标签、上榜套路、读者偏好，或要做选题前的市场调研、追风口时使用。优先用联网搜索拉取最新数据，给可执行的选题/标签建议。
+- [warmth](../skills/warmth/SKILL.md) · 写温暖现实向短篇/治愈系小说。当用户要写有温度、有现实意义、不狗血不煽情不说教的故事，写普通人的小困境/小成长/治愈系，或嫌稿子"太爽文/太空/想要点意义但别灌鸡汤"时使用。用小冲突+生活细节+温暖收束，让读者看到现实、带走余味。
+- [world](../skills/world/SKILL.md) · 中文网文世界观先行搭建。当用户写玄幻/仙侠/历史/战争/末世/电竞等强设定题材、要先把世界规则/力量体系/势力/地理/政治/经济/历史搭好再写、怕"设定崩/前后世界不一致/主角飞天走壁无视规则"、或要让世界随剧情变化(世界状态)时使用。产出可存档的世界设定 + 世界状态追踪 + 写章前世界核对清单。
+
+## References
+
+- [ai-detector](../references/ai-detector.md) · AI 味量化检测库（AI-Slop Detector）
+- [anti-ai-checklist](../references/anti-ai-checklist.md) · 去 AI 味深度清单（Anti-AI Checklist）
+- [author-led-workflow](../references/author-led-workflow.md) · 作者主导的共写与学习
+- [bilingual-adaptation](../references/bilingual-adaptation.md) · 双语改编决策与长篇档案
+- [case-studies](../references/case-studies.md) · 爆款拆解案例库（Case Studies）
+- [channel-guide](../references/channel-guide.md) · 男频、女频与跨市场创作选择
+- [continuity-check](../references/continuity-check.md) · 连贯性与逻辑检查库（Continuity & Logic）
+- [dark-style](../references/dark-style.md) · 暗黑/灰度风格 + 双版本输出（Dark Style）
+- [decision-lab](../references/decision-lab.md) · 看不见对方底牌的排练
+- [detail-ledger](../references/detail-ledger.md) · 细节的两次阅读
+- [dialogue-library](../references/dialogue-library.md) · 台词与对话库（Dialogue Library）
+- [english-genre-profiles](../references/english-genre-profiles.md) · 英文类型档案
+- [english-webfic](../references/english-webfic.md) · 英文小说写作准则
+- [fact-review](../references/fact-review.md) · 可复核主张单
+- [fanfic-guide](../references/fanfic-guide.md) · 同人文合规指南（Fan-fiction Compliance）
+- [genre-library](../references/genre-library.md) · 全品类题材库（Genre Library）
+- [goldfinger-types](../references/goldfinger-types.md) · 金手指流派库（Golden Finger Types）
+- [hook-library](../references/hook-library.md) · 钩子库（Hook Library）
+- [human-texture](../references/human-texture.md) · 人味 / 失控感库（Human Texture）
+- [job-accounting](../references/job-accounting.md) · 会计 / accounting
+- [job-architecture](../references/job-architecture.md) · 建筑 / architecture
+- [job-astronomy](../references/job-astronomy.md) · 天文学 / astronomy
+- [job-aviation](../references/job-aviation.md) · 航空 / aviation
+- [job-business](../references/job-business.md) · 企业商业 / business
+- [job-chemistry](../references/job-chemistry.md) · 化学 / chemistry
+- [job-education](../references/job-education.md) · 教育 / education
+- [job-film](../references/job-film.md) · 娱乐行业 / film
+- [job-finance](../references/job-finance.md) · 金融 / finance
+- [job-forensics](../references/job-forensics.md) · 法医学 / forensics
+- [job-history](../references/job-history.md) · 历史 / history
+- [job-journalism](../references/job-journalism.md) · 新闻传媒 / journalism
+- [job-law](../references/job-law.md) · 法律 / law
+- [job-medicine](../references/job-medicine.md) · 医学 / medicine
+- [job-military](../references/job-military.md) · 军事公开知识 / military
+- [job-police](../references/job-police.md) · 警务 / police
+- [job-psychiatry](../references/job-psychiatry.md) · 精神医学 / psychiatry
+- [job-psychology](../references/job-psychology.md) · 心理学 / psychology
+- [job-security](../references/job-security.md) · 网络安全 / security
+- [job-software](../references/job-software.md) · 计算机 / software
+- [length-standards](../references/length-standards.md) · 篇幅字数标准库（Length Standards）
+- [logic-chains](../references/logic-chains.md) · 十二链工作表
+- [manuscript-format](../references/manuscript-format.md) · 稿件排版与修改规范（Manuscript Format）
+- [mystery-contracts](../references/mystery-contracts.md) · 读者能在何时判断
+- [name-library](../references/name-library.md) · 角色起名库（Character Name Library）
+- [overseas-platforms](../references/overseas-platforms.md) · 海外平台核验档案
+- [platform-profiles](../references/platform-profiles.md) · 平台创作与投稿档案
+- [pov-guide](../references/pov-guide.md) · 人称 / 视角指南（POV Guide）
+- [profession-index](../references/profession-index.md) · 职业资料索引
+- [project-memory](../references/project-memory.md) · 创作档案规范（Project Memory）
+- [script-format](../references/script-format.md) · 剧本格式与写法库（Script Format）
+- [sensitive-words](../references/sensitive-words.md) · 错别字 + 敏感/违禁内容库（Proofread & Censor）
+- [sentence-rhythm](../references/sentence-rhythm.md) · 句式节奏库（Sentence Rhythm）
+- [show-emotion](../references/show-emotion.md) · 情绪外显库（Show, Don't Tell）
+- [slang-guide](../references/slang-guide.md) · 网络热梗使用指南（Slang Guide）
+- [submission-guide](../references/submission-guide.md) · 投稿与过稿经验库
+- [title-library](../references/title-library.md) · 网文起名库（Title Library）
+- [trope-library](../references/trope-library.md) · 套路元素库（Trope Library）
+- [turn-design](../references/turn-design.md) · 反转回读卡
+- [warm-realism](../references/warm-realism.md) · 温暖现实短篇库（Warm Realism）
+- [weaving](../references/weaving.md) · 交汇排程
+- [worldbuilding](../references/worldbuilding.md) · 世界观先行库（World Engine）
+- [writing-craft](../references/writing-craft.md) · 网文写作基本功（教学库）
+- [xiushi-ci](../references/xiushi-ci.md) · 修饰词库（爽文短平快"味儿"词）

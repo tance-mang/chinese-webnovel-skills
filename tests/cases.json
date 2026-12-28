@@ -1,0 +1,322 @@
+[
+  {
+    "id": 1,
+    "topic": "因果倒置",
+    "route": "audit",
+    "input": "九点凭十点才结束的投票宣誓。",
+    "expect": "查前置完成时间",
+    "basis": "已声明必须等计票结束"
+  },
+  {
+    "id": 2,
+    "topic": "无依据知情",
+    "route": "audit",
+    "input": "林砚第八章才收到信，第四章已引用信中暗号。",
+    "expect": "指出获知晚于使用",
+    "basis": "无其他来源"
+  },
+  {
+    "id": 3,
+    "topic": "时间线",
+    "route": "audit",
+    "input": "同日工作从十七点到十四点。",
+    "expect": "提示时序",
+    "basis": "同一时区同日"
+  },
+  {
+    "id": 4,
+    "topic": "并行事件",
+    "route": "multiline",
+    "input": "小满十至十二点在港口，十一至十三点又在山顶。",
+    "expect": "标同时异地",
+    "basis": "区间重叠"
+  },
+  {
+    "id": 5,
+    "topic": "资源",
+    "route": "audit",
+    "input": "携三枚印章，送出一枚，袋中忽有五枚。",
+    "expect": "提示余额不平",
+    "basis": "三减一等于二"
+  },
+  {
+    "id": 6,
+    "topic": "能力",
+    "route": "narrative-logic",
+    "input": "哑钟只能报整点，下页无解释地报了半点。",
+    "expect": "查例外或补机制",
+    "basis": "已定能力上限"
+  },
+  {
+    "id": 7,
+    "topic": "情绪",
+    "route": "character-strategy",
+    "input": "刚怒摔门，下句笑着求和，未写诱因。",
+    "expect": "建议补微小触发或表演证据",
+    "basis": "情绪突变未必矛盾"
+  },
+  {
+    "id": 8,
+    "topic": "动机",
+    "route": "character-strategy",
+    "input": "拒绝拆迁十年的老裘无故白送店铺。",
+    "expect": "比较收益和情感代价",
+    "basis": "不能默认逐利"
+  },
+  {
+    "id": 9,
+    "topic": "无铺垫反转",
+    "route": "plot-twist",
+    "input": "终章突然出现从未提过的孪生姐姐解释所有目击，主角此后照常生活。这层反转要怎么改？",
+    "expect": "补早期证据和后续选择或删去",
+    "basis": "身份需能回读"
+  },
+  {
+    "id": 10,
+    "topic": "伪反转",
+    "route": "plot-twist",
+    "input": "末页宣布前事全是梦，人物和关系都恢复。",
+    "expect": "指出清零代价",
+    "basis": "无后续影响"
+  },
+  {
+    "id": 11,
+    "topic": "多层反转",
+    "route": "plot-twist",
+    "input": "汇款给仇人，实为偿债，后知欠条由父亲代签。",
+    "expect": "分层回查收据与签字",
+    "basis": "第二层不消除已付款"
+  },
+  {
+    "id": 12,
+    "topic": "证据不足",
+    "route": "mystery",
+    "input": "本格结局仅凭共享钥匙认定管理员。",
+    "expect": "保留其他持有人",
+    "basis": "不具排他性"
+  },
+  {
+    "id": 13,
+    "topic": "错误线索",
+    "route": "mystery",
+    "input": "茶冷所以客人必已离开。",
+    "expect": "提出不同解释",
+    "basis": "冷茶不能证明离开"
+  },
+  {
+    "id": 14,
+    "topic": "证词冲突",
+    "route": "mystery",
+    "input": "同一声响甲说在楼下，乙说在楼上。",
+    "expect": "保留两个观察点",
+    "basis": "感知差异可解释"
+  },
+  {
+    "id": 15,
+    "topic": "推理跳步",
+    "route": "mystery",
+    "input": "从左手拿杯断定此人就是十年前的画家。",
+    "expect": "要求区分性证据",
+    "basis": "共有属性不能锁定身份"
+  },
+  {
+    "id": 16,
+    "topic": "伏笔遗漏",
+    "route": "micro-detail",
+    "input": "三章已完，第二区间计划第二章揭开的空盒仍未说明。",
+    "expect": "提醒确认延期",
+    "basis": "已过约定窗口"
+  },
+  {
+    "id": 17,
+    "topic": "提前泄露",
+    "route": "micro-detail",
+    "input": "约定七章才揭，第三章直接点破戒指归属。",
+    "expect": "提示提前回收",
+    "basis": "实际早于窗口"
+  },
+  {
+    "id": 18,
+    "topic": "叙事留白",
+    "route": "mystery",
+    "input": "开放结局只写渡口空了，船去向未知。",
+    "expect": "保留留白",
+    "basis": "未承诺解答"
+  },
+  {
+    "id": 19,
+    "topic": "不可靠叙述",
+    "route": "mystery",
+    "input": "心理悬疑开放结局。守灯人自述整夜没睡，下一页却有他写的梦。两种解释都想保留。该不该改？",
+    "expect": "保留歧义",
+    "basis": "自述与梦的记录不必同一时间"
+  },
+  {
+    "id": 20,
+    "topic": "刻意隐瞒",
+    "route": "micro-detail",
+    "input": "第九章才该公开遗嘱，目前只写到第三章。",
+    "expect": "不判遗漏",
+    "basis": "未到窗口"
+  },
+  {
+    "id": 21,
+    "topic": "规则怪谈",
+    "route": "narrative-logic",
+    "input": "告示写禁言，住客说话后无事。",
+    "expect": "区分告示和实测",
+    "basis": "告示可能不真"
+  },
+  {
+    "id": 22,
+    "topic": "无限流",
+    "route": "narrative-logic",
+    "input": "副本明说资源清空，下一轮仍带旧币。",
+    "expect": "查继承例外",
+    "basis": "规则已经确认"
+  },
+  {
+    "id": 23,
+    "topic": "群像隔离",
+    "route": "multiline",
+    "input": "西队知道口令，隔绝的东队凭空复述。",
+    "expect": "补传递途径",
+    "basis": "读者知道不等于东队知道"
+  },
+  {
+    "id": 24,
+    "topic": "跨章",
+    "route": "audit",
+    "input": "上一章欠九元，本章还二元，仍欠七元。",
+    "expect": "不报余额异常",
+    "basis": "同单位守恒"
+  },
+  {
+    "id": 25,
+    "topic": "跨卷",
+    "route": "multiline",
+    "input": "卷一木桥毁了，卷二开篇次日照常通车。",
+    "expect": "检查修复或另一座桥",
+    "basis": "时间与状态要衔接"
+  },
+  {
+    "id": 26,
+    "topic": "术语",
+    "route": "profession",
+    "input": "天文学家说要等三光年。",
+    "expect": "查光年量纲",
+    "basis": "距离与时长不同"
+  },
+  {
+    "id": 27,
+    "topic": "职业权限",
+    "route": "profession",
+    "input": "律师直接宣布当事人有罪。",
+    "expect": "区分观点与裁决",
+    "basis": "岗位权限不同"
+  },
+  {
+    "id": 28,
+    "topic": "无来源",
+    "route": "factcheck",
+    "input": "传闻说新规规定全城一律停业，未给出处。",
+    "expect": "标待核",
+    "basis": "传闻不能代文件"
+  },
+  {
+    "id": 29,
+    "topic": "双语改编",
+    "route": "factcheck",
+    "input": "原文数百米，译稿写成 hundreds of miles。",
+    "expect": "指出距离变化",
+    "basis": "换语言不能放大量级"
+  },
+  {
+    "id": 30,
+    "topic": "确认隔离",
+    "route": "audit",
+    "input": "模型建议不经作者批准变成三章前的事实。",
+    "expect": "不纳入已确认检查",
+    "basis": "模型建议无确认权"
+  },
+  {
+    "id": 31,
+    "topic": "智斗",
+    "route": "character-strategy",
+    "input": "对手明知假合同却为主角获胜装作不知。",
+    "expect": "补可信风险或替代回应",
+    "basis": "双方需有自主选择"
+  },
+  {
+    "id": 32,
+    "topic": "数字单位",
+    "route": "factcheck",
+    "input": "仓库一千克面粉用去二百克，余八百克。",
+    "expect": "换算后成立",
+    "basis": "先同量纲"
+  },
+  {
+    "id": 33,
+    "topic": "强逻辑文章",
+    "route": "article",
+    "input": "几个日更作者都上榜，故所有作者只要日更就会上榜。只诊断论证，不写文章。",
+    "expect": "指出样本与全称问题",
+    "basis": "可构造日更未上榜反例"
+  },
+  {
+    "id": 34,
+    "topic": "谬误",
+    "route": "article",
+    "input": "读者多所以质量好，质量好因为读者多。",
+    "expect": "指出循环",
+    "basis": "缺独立证据"
+  },
+  {
+    "id": 35,
+    "topic": "反例",
+    "route": "article",
+    "input": "只有长章才留人，某短章留存高。",
+    "expect": "限定范围后再判",
+    "basis": "核对同一统计口径"
+  },
+  {
+    "id": 36,
+    "topic": "作者文风",
+    "route": "micro-detail",
+    "input": "保留口语“我就搁这儿等”，只补动作。",
+    "expect": "不标准化方言",
+    "basis": "明确锁定原句"
+  },
+  {
+    "id": 37,
+    "topic": "自然度",
+    "route": "micro-detail",
+    "input": "给修伞师傅加一个手部动作。",
+    "expect": "以手头器物带动作",
+    "basis": "避免套用紧握拳头"
+  },
+  {
+    "id": 38,
+    "topic": "过度解释",
+    "route": "micro-detail",
+    "input": "她把第二副碗筷放回去。别解释悲伤。",
+    "expect": "停在动作处",
+    "basis": "作者明确要求"
+  },
+  {
+    "id": 39,
+    "topic": "旧档",
+    "route": "audit",
+    "input": "旧作品没有推演表，章节仍有原文。",
+    "expect": "能打开保存再读",
+    "basis": "扩展字段可缺省"
+  },
+  {
+    "id": 40,
+    "topic": "反事实",
+    "route": "narrative-logic",
+    "input": "从终点逆推。桥已封，唯一渡船开走后，阿檀要亲自到对岸签字。删掉她赶船那场戏是否影响逻辑？",
+    "expect": "区分删场和删必要事件",
+    "basis": "先查人物所在岸及最迟到达时刻"
+  }
+]

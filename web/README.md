@@ -1,8 +1,19 @@
 # 网文工坊网页版 / WebNovel Studio Web
 
+## v1.0.0 · 专项写作 / Specialist workflows
+
+[完整目录](../exports/catalog.md) · [独立安装](../docs/AGENTS-SETUP.md) · [原创案例](../docs/BENCHMARK.md)
+
+网页在创作工具箱筛选悬疑与强逻辑、专业与核查，或打开文章论证和剧情逻辑审查。选择作品后填写任务，例如“天文学，检查角色说的三光年”。专项会附对应方法和匹配的职业卡，预览可检查。附章节需主动勾选。推演档案可按表录入、下载明文 JSON 或 Markdown。导入结构化建议会把记录降为计划，核准后才进入上下文。写作建议历史与正文独立。
+
+在仓库根目录用 Python 运行 `python cli/webnovel.py --list` 查看技能，`--version` 查看版本。配置服务后，可用 `python cli/webnovel.py --workflow mystery "列出两种解释"` 发送一次请求。交互时可明确用 /narrative-logic、/mystery、/plot-twist、/profession、/factcheck、/multiline、/character-strategy、/micro-detail、/article、/audit。自然语言按关键词匹配，歧义时优先指定命令。通用聊天模型按平台能力导入 instructions.md 与两份 knowledge 文件，超出上下文时只提供需要的技能与资料。
+
+Choose a tool, review the request, then send it to your provider or copy the prompt. Select a field by name, for example astronomy. Use /article for argument analysis or /audit for plot diagnostics. Ledger downloads contain plain text. Model proposals require explicit confirmation.
+
+
 [打开创作网页](https://webnovel-studio-6js.pages.dev/) · [隐私与安全说明](SECURITY.md) · [实测记录](TESTING.md) · [调研与范围](RESEARCH.md)
 
-白色创作工作台，无广告、不强制账号、自带 API。直接复用仓库的 39 个 Skill 和 35 份参考库，保留原有 Claude Code 插件、CLI 和 Python 工具。
+白色创作工作台，无广告、不强制账号、自带 API。直接复用仓库的 47 个 Skill 和 63 份参考库，保留原有 Claude Code 插件、CLI 和 Python 工具。
 
 ## 创作首页与类型入口
 

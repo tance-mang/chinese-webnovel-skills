@@ -1,5 +1,6 @@
 """Focused prompts for one-shot writing. Source files are treated as manuscript data."""
 from pathlib import Path
+from logic import ROUTES, route_prompt
 
 
 WORKFLOWS = {
@@ -16,7 +17,12 @@ WORKFLOWS = {
 }
 
 
-def workflow_prompt(root, workflow):
+WORKFLOWS.update({key: (value["goal"], ()) for key, value in ROUTES.items()})
+
+
+def workflow_prompt(root, workflow, task=""):
+    if workflow in ROUTES:
+        return route_prompt(workflow, task)
     goal, files = WORKFLOWS[workflow]
     references = [(Path(root) / path).read_text(encoding='utf-8') for path in files]
     return '\n\n'.join([

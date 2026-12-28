@@ -5,18 +5,24 @@
   },
   "metadata": {
     "description": "中文网文写作 Claude Code 插件市场",
-    "version": "0.29.1"
+    "version": "1.0.0"
   },
   "plugins": [
     {
       "name": "webnovel",
       "source": "./",
-      "description": "中文网络小说全流程写作：灵感成稿/选题/大纲/钩子/金手指/世界观先行/人设/扩写/爽点/标注/审稿诊断/长篇连贯性时间线情绪世界状态检查/AI味量化评分/去AI味/错别字敏感词校对/投稿过稿/平台趋势/写作教学",
-      "version": "0.29.1",
+      "description": "中英文小说、剧本、漫剧分镜与文章写作。支持强逻辑推演、悬疑反转、群像、职业资料、长篇档案、教学及投稿。",
+      "version": "1.0.0",
       "author": {
         "name": "tance-mang"
       },
-      "keywords": ["网文", "小说", "爽文", "webnovel", "fiction"]
+      "keywords": [
+        "网文",
+        "小说",
+        "爽文",
+        "webnovel",
+        "fiction"
+      ]
     }
   ]
 }

@@ -321,3 +321,100 @@ test("all text protocols parse Unicode SSE chunks and withhold truncated output"
     globalThis.fetch = original;
   }
 });
+
+import { checkLedger, ledgerExport, bundle } from "../public/logic.mjs";
+import { readFileSync } from "node:fs";
+const workflows = JSON.parse(
+  readFileSync(new URL("../../workflows.json", import.meta.url)),
+);
+const row = (...values) => ({ status: "confirmed", values });
+const ledgerCases = [
+  [
+    1,
+    {
+      events: [
+        { id: "a", ...row("投票", "8", "10") },
+        { id: "b", ...row("就职", "9", "11", "", "", "a") },
+      ],
+    },
+    "Predecessor",
+  ],
+  [2, { knowledge: [row("暗号", "", "", "8", "4")] }, "discovery"],
+  [3, { events: [{ id: "a", ...row("工作", "17", "14") }] }, "End precedes"],
+  [
+    4,
+    {
+      events: [
+        { id: "a", ...row("港", "10", "12", "小满", "港口") },
+        { id: "b", ...row("山", "11", "13", "小满", "山顶") },
+      ],
+    },
+    "Location conflict",
+  ],
+  [5, { numbers: [row("印章", "", "3", "-1", "5", "枚")] }, "Balance mismatch"],
+  [
+    16,
+    {
+      seeds: [row("盒", "", "", "", "2", "")],
+      chapters: Array(3).fill({ text: "" }),
+    },
+    "overdue",
+  ],
+  [17, { seeds: [row("戒指", "", "", "7", "", "3")] }, "Early reveal"],
+  [
+    20,
+    {
+      seeds: [row("遗嘱", "", "", "9", "9", "")],
+      chapters: Array(3).fill({ text: "" }),
+    },
+    "",
+  ],
+  [24, { numbers: [row("欠款", "", "9", "-2", "7", "元")] }, ""],
+  [
+    30,
+    {
+      numbers: [
+        { status: "suggestion", values: ["旧账", "", "3", "0", "17", "元"] },
+      ],
+    },
+    "",
+  ],
+  [32, { numbers: [row("面粉", "", "1000", "-200", "800", "克")] }, ""],
+];
+for (const [id, patch, expected] of ledgerCases)
+  test("benchmark structured case " + id, () => {
+    const issues = diagnose({ ...newProject(), ...patch });
+    if (expected)
+      assert(
+        issues.some((x) => x.includes(expected)),
+        JSON.stringify(issues),
+      );
+    else assert.deepEqual(issues, []);
+  });
+test("ledger files, cyclic dependencies and article routing", () => {
+  const p = newProject();
+  p.turns = [row("旧雨伞", "真相")];
+  assert.match(ledgerExport(p, workflows.tables, true), /旧雨伞/);
+  assert.deepEqual(
+    JSON.parse(ledgerExport(p, workflows.tables)).turns,
+    p.turns,
+  );
+  p.events = ["a", "b"].map((id, i) => ({
+    id,
+    ...row(id, "", "", "", "", i ? "a" : "b"),
+  }));
+  assert.match(checkLedger(p).join(" "), /cycle/);
+  assert.match(
+    bundle(
+      {
+        workflows,
+        skills: [{ name: "narrative-logic", content: "logic-body" }],
+        references: {},
+      },
+      "article",
+      "",
+      false,
+    ),
+    /logic-body/,
+  );
+});

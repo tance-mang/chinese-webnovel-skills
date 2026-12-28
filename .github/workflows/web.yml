@@ -1,10 +1,9 @@
-name: Web workspace checks
+name: Studio regression
 on:
   push:
-    branches: [main]
-    paths: ['web/**', 'skills/**', 'references/**', '.github/workflows/web.yml']
+    branches: ['**']
+    tags: ['v*']
   pull_request:
-    paths: ['web/**', 'skills/**', 'references/**', '.github/workflows/web.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,13 +15,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install openai==1.106.1 PyYAML==6.0.3
+      - run: |
+          python -X utf8 tools/build_exports.py
+          git diff --exit-code -- exports/
+          test -z "$(git ls-files --others --exclude-standard exports/)"
+          python -X utf8 -m unittest discover -s tests -v
+          python -X utf8 cli/webnovel.py --list
+          python -X utf8 tools/package_skills.py
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: npm ci --ignore-scripts
         working-directory: web
-      - run: npm test && npm run build
+      - run: npm run build && npm test
         working-directory: web
+      - run: python -X utf8 tools/check_release.py
+      - name: Match tag and application
+        if: startsWith(github.ref, 'refs/tags/')
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./web/package.json').version")"
       - uses: actions/upload-artifact@v4
         with:
           name: webnovel-static

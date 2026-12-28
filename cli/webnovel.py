@@ -28,6 +28,7 @@ from getpass import getpass
 from pathlib import Path
 from providers import ProviderError, ProviderRouter, error_message
 from writing import WORKFLOWS, workflow_prompt
+from logic import ROUTES, detect, route_prompt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 EXPORTS = os.path.join(HERE, "..", "exports")
@@ -280,12 +281,16 @@ def show_history(cfg):
             print(f"  {ts} | {act} | {wc}字 | {os.path.basename(path)}")
 
 
-def _ask(client, cfg, messages, state, prompt):
+def _ask(client, cfg, messages, state, prompt, route=None):
     """发一条 user 消息、流式取回复、记进历史与 last_reply。"""
     messages.append({"role": "user", "content": prompt})
     print("工坊 > ", end="", flush=True)
     try:
-        reply = chat_stream(client, cfg["model"], messages)
+        context = messages
+        if route:
+            system = messages[0]["content"] + "\n" + route_prompt(route, prompt)
+            context = [dict(messages[0], content=system), *messages[1:]]
+        reply = chat_stream(client, cfg["model"], context)
         messages.append({"role": "assistant", "content": reply})
         state["last_reply"] = reply
         append_session_log(cfg, "工坊", reply)
@@ -302,6 +307,7 @@ COWRITE_FMT = ("给：推荐版本★(评分0-100 + 推荐原因 + 风险)，再
 
 # 模式化入口：把 30+ 技能收进 4 个门，背后自动调技能（LLM 已加载全部技能工作流）
 MODE_MENU = """你现在在哪一步？(输下面命令进入；也可直接说人话)
+  /audit 剧情逻辑审查   /mystery 悬疑   /profession 职业资料   /article 论证
   /new        新建小说  选题→(强设定搭世界)→金手指→人设→大纲→开篇钩→第一章
   /continue   继续写    读档回顾→写下一章/共写→查一致→更新档案
   /optimize   优化修改  追读体检→去AI味/打分→情绪演出来→错别字敏感词校对
@@ -379,7 +385,9 @@ def handle_command(line, cfg, client, messages, state):
     cmd = parts[0].lower()
     arg = line[len(parts[0]):].strip()
 
-    if cmd == "/help":
+    if cmd[1:] in ROUTES:
+        _ask(client, cfg, messages, state, arg or ROUTES[cmd[1:]]["goal"], cmd[1:])
+    elif cmd == "/help":
         print(HELP)
     elif cmd in ('/provider', '/model', '/health', '/route', '/compare'):
         provider_command(cmd, arg, cfg, client, messages)
@@ -498,6 +506,8 @@ def main(argv=None):
     ap.add_argument("--source-file", type=Path, help="明确发送给选中模型的 UTF-8 原稿或设定")
     ap.add_argument("--output", type=Path, help="把完整的一次性回复写到新建 .txt 或 .md 文件")
     ap.add_argument("--max-output-tokens", type=int, help="本次 --grok 请求的输出上限，包含推理 token")
+    version = json.loads(read(os.path.join(HERE, "..", ".claude-plugin", "plugin.json")))["version"]
+    ap.add_argument("--version", action="version", version="WebNovel Studio v" + version)
     ap.add_argument("--list", action="store_true", help="列出所有技能")
     args = ap.parse_args(argv)
 
@@ -545,11 +555,12 @@ def main(argv=None):
         if args.grok and not client.spec(client.active)['api_key']:
             raise ProviderError('缺少 XAI_API_KEY。请在本机环境变量配置 xAI API Key。')
         system = build_system_prompt(full=args.full)
-        if args.workflow:
-            system += '\n\n' + workflow_prompt(os.path.dirname(EXPORTS), args.workflow)
         task = ' '.join(args.prompt)
         if args.prompt_file:
             task = '\n\n'.join(part for part in (task, args.prompt_file.read_text(encoding='utf-8-sig')) if part)
+        selected = args.workflow or detect(task)
+        if selected:
+            system += "\n\n" + workflow_prompt(os.path.dirname(EXPORTS), selected, task)
         if one_shot and not task.strip():
             raise ProviderError('写作要求为空。')
         if args.source_file:
@@ -601,6 +612,10 @@ def main(argv=None):
             continue
         if user.startswith("/"):
             handle_command(user, cfg, client, messages, state)
+            continue
+        if detect(user):
+            append_session_log(cfg, "你", user)
+            _ask(client, cfg, messages, state, user, detect(user))
             continue
         messages.append({"role": "user", "content": user})
         append_session_log(cfg, "你", user)

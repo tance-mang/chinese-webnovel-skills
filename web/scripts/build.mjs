@@ -4,6 +4,12 @@ import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const repo = path.dirname(root);
+const workflows = JSON.parse(
+  await readFile(path.join(repo, "workflows.json"), "utf8"),
+);
+const { version } = JSON.parse(
+  await readFile(path.join(root, "package.json"), "utf8"),
+);
 const skills = [];
 for (const name of (await readdir(path.join(repo, "skills"))).sort()) {
   const content = await readFile(
@@ -24,7 +30,7 @@ for (const name of await readdir(path.join(repo, "references"))) {
 await mkdir(path.join(root, "public"), { recursive: true });
 await writeFile(
   path.join(root, "public", "skills.json"),
-  JSON.stringify({ skills, references }),
+  JSON.stringify({ skills, references, workflows, version }),
 );
 await mkdir(path.join(root, "dist"), { recursive: true });
 await cp(path.join(root, "public"), path.join(root, "dist"), {

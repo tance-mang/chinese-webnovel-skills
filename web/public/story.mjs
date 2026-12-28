@@ -1,3 +1,4 @@
+import { checkLedger } from "./logic.mjs";
 export const uid = () => crypto.randomUUID();
 export const genres = [
   ["公路求生", "Road survival"],
@@ -197,16 +198,19 @@ export function newProject(title = "未命名作品") {
   };
 }
 export function diagnose(p) {
-  const issues = [];
-  const ids = new Set(p.events.map((e) => e.id));
-  for (const e of p.events) {
+  const issues = checkLedger(p);
+  const events = p.events.filter(
+    (e) => !["discarded", "suggestion", "pending"].includes(e.status),
+  );
+  const ids = new Set(events.map((e) => e.id));
+  for (const e of events) {
     const [name, start, end, person, place, cause] = e.values;
     if (start !== "" && end !== "" && Number(end) < Number(start))
       issues.push(`${name}: 时间结束早于开始 / End precedes start`);
     if (cause && !ids.has(cause))
       issues.push(`${name}: 前置事件 ID 未找到 / Cause not found`);
     if (cause === e.id) issues.push(`${name}: 自身因果循环 / Self cycle`);
-    for (const other of p.events) {
+    for (const other of events) {
       if (e.id >= other.id) continue;
       const v = other.values;
       if (
@@ -228,7 +232,9 @@ export function diagnose(p) {
     }
   }
   const totals = new Map();
-  for (const r of p.resources) {
+  for (const r of p.resources.filter(
+    (r) => !["discarded", "suggestion", "pending"].includes(r.status),
+  )) {
     const [name, initial, delta, owner] = r.values;
     const k = `${name}|${owner}`;
     if (!totals.has(k)) totals.set(k, Number(initial) || 0);
@@ -236,7 +242,9 @@ export function diagnose(p) {
   }
   for (const [k, n] of totals)
     if (n < 0) issues.push(`${k}: 资源余额 ${n} / Negative balance`);
-  for (const h of p.hooks)
+  for (const h of p.hooks.filter(
+    (r) => !["discarded", "suggestion", "pending"].includes(r.status),
+  ))
     if (
       h.values[3] !== "已回收" &&
       h.values[3] !== "resolved" &&

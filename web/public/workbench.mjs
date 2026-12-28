@@ -1,3 +1,5 @@
+import { sections } from "./story.mjs";
+const baseSections = new Set(Object.keys(sections));
 export const genreModules = {
   road: [
     "公路与求生 / Road & survival",
@@ -192,7 +194,11 @@ export function validateState(state) {
     typeof id === "string" && /^[a-zA-Z0-9_-]{1,100}$/.test(id);
   const ids = new Set();
   for (const p of state.projects) {
-    if(p.format!==undefined&&!['long','short','screenplay','comic'].includes(p.format))throw Error('Invalid project format');
+    if (
+      p.format !== undefined &&
+      !["long", "short", "screenplay", "comic"].includes(p.format)
+    )
+      throw Error("Invalid project format");
     if (
       !p ||
       !validId(p.id) ||
@@ -219,25 +225,17 @@ export function validateState(state) {
         )
           throw Error("Invalid version");
     }
-    for (const k of [
-      "people",
-      "outline",
-      "events",
-      "hooks",
-      "world",
-      "resources",
-      "genre",
-      "shots",
-      "submissions",
-      "custom",
-    ]) {
+    for (const k of Object.keys(sections)) {
+      if (p[k] === undefined && !baseSections.has(k)) p[k] = [];
       if (!Array.isArray(p[k])) throw Error("Invalid records");
       for (const r of p[k])
         if (
           !validId(r.id) ||
           !Array.isArray(r.values) ||
           r.values.some((v) => typeof v !== "string") ||
-          !["plan", "confirmed", "discarded"].includes(r.status)
+          !["plan", "suggestion", "pending", "confirmed", "discarded"].includes(
+            r.status,
+          )
         )
           throw Error("Invalid record");
     }

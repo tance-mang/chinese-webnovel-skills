@@ -42,8 +42,12 @@ def strip_frontmatter(text):
             desc.group(1).strip() if desc else None,
             m.group(2).strip())
 
+def version():
+    return json.loads(read(os.path.join(ROOT, '.claude-plugin', 'plugin.json')))['version']
+
+
 def build_skills():
-    out = ["# 网文工坊 · 技能工作流合集（知识库）\n",
+    out = [f"# 网文工坊 v{version()} · 技能工作流合集（知识库）\n",
            "> 本文件由 tools/build_exports.py 自动生成。每个技能=一段写作工作流。\n",
            "> 用户描述需求或点名技能时，按对应技能的工作流执行。\n"]
     files = sorted(glob.glob(os.path.join(ROOT, 'skills', '*', 'SKILL.md')))
@@ -53,7 +57,7 @@ def build_skills():
     return '\n'.join(out), len(files)
 
 def build_references():
-    out = ["# 网文工坊 · 知识库合集\n",
+    out = [f"# 网文工坊 v{version()} · 知识库合集\n",
            "> 本文件由 tools/build_exports.py 自动生成。供各技能调用的网文 know-how。\n"]
     files = sorted(glob.glob(os.path.join(ROOT, 'references', '*.md')))
     for f in files:
@@ -69,6 +73,19 @@ def main():
         f.write(skills_md)
     with open(os.path.join(outdir, 'knowledge-references.md'), 'w', encoding='utf-8') as f:
         f.write(refs_md)
+    from pathlib import Path
+    root = Path(ROOT)
+    refs = sorted((root / 'references').glob('*.md'))
+    skills = sorted((root / 'skills').glob('*/SKILL.md'))
+    lines = [f"# WebNovel Studio v{version()}\n", f"{nskills} skills · {nrefs} references\n", "## Skills\n"]
+    for path in skills:
+        name, desc, _ = strip_frontmatter(read(path))
+        lines.append(f"- [{name}](../skills/{name}/SKILL.md) · {desc}")
+    lines.append("\n## References\n")
+    for path in refs:
+        title = next((l[2:] for l in read(path).splitlines() if l.startswith('# ')), path.stem)
+        lines.append(f"- [{path.stem}](../references/{path.name}) · {title}")
+    (root / 'exports' / 'catalog.md').write_text('\n'.join(lines)+'\n', encoding='utf-8')
     # 版本号
     try:
         ver = json.load(open(os.path.join(ROOT, '.claude-plugin', 'plugin.json'), encoding='utf-8')).get('version', '?')

@@ -1,0 +1,333 @@
+{
+  "routes": {
+    "article": {
+      "goal": "论证地图、术语和反例。忽略小说节奏与项目类型，只做文章论证。",
+      "en": "Argument review",
+      "skills": [
+        "narrative-logic"
+      ],
+      "keywords": [
+        "文章论证",
+        "议论文",
+        "反例分析",
+        "逻辑谬误",
+        "论证地图",
+        "argument review"
+      ],
+      "refs": [
+        "logic-chains"
+      ]
+    },
+    "audit": {
+      "goal": "审查已写章节的时间、知情与因果，标明证据和最小修复。",
+      "en": "Plot audit",
+      "skills": [
+        "continuity",
+        "narrative-logic"
+      ],
+      "keywords": [
+        "剧情逻辑审查",
+        "逻辑体检",
+        "剧情体检",
+        "因果检查",
+        "plot audit"
+      ],
+      "refs": [
+        "logic-chains"
+      ]
+    },
+    "mystery": {
+      "goal": "先列真相线，再列读者线与竞争解释，按契约检查公平性。",
+      "en": "Mystery",
+      "skills": [
+        "mystery",
+        "narrative-logic"
+      ],
+      "keywords": [
+        "谜面",
+        "悬疑推理",
+        "解谜",
+        "证据链",
+        "本格",
+        "mystery"
+      ],
+      "refs": [
+        "mystery-contracts",
+        "logic-chains"
+      ]
+    },
+    "plot-twist": {
+      "goal": "检查反转前置线索和嵌套代价，逐层给出分类与补笔位置。",
+      "en": "Plot twists",
+      "skills": [
+        "plot-twist"
+      ],
+      "keywords": [
+        "反转设计",
+        "反转诊断",
+        "多层反转",
+        "设计反转",
+        "plot twist"
+      ],
+      "refs": [
+        "turn-design"
+      ]
+    },
+    "profession": {
+      "goal": "按地区与岗位查询职业资料，列未核实项。",
+      "en": "Professional research",
+      "skills": [
+        "profession"
+      ],
+      "keywords": [
+        "职业资料",
+        "职业场景",
+        "职业知识",
+        "专业知识",
+        "专业审稿",
+        "查职业",
+        "professional research"
+      ],
+      "refs": [
+        "profession-index"
+      ]
+    },
+    "factcheck": {
+      "goal": "逐条核对主张、来源、适用日期及数量级。",
+      "en": "Fact checking",
+      "skills": [
+        "factcheck"
+      ],
+      "keywords": [
+        "事实核查",
+        "核实事实",
+        "核对单位",
+        "fact check"
+      ],
+      "refs": [
+        "fact-review"
+      ]
+    },
+    "multiline": {
+      "goal": "排出每条线的真实时间、叙述顺序与最早交汇点。",
+      "en": "Parallel storylines",
+      "skills": [
+        "multiline"
+      ],
+      "keywords": [
+        "多线叙事",
+        "平行叙事",
+        "多阵营",
+        "群像交汇",
+        "parallel story"
+      ],
+      "refs": [
+        "weaving"
+      ]
+    },
+    "character-strategy": {
+      "goal": "逐方隔离信息，比较动机、合理反应和代价。",
+      "en": "Character strategy",
+      "skills": [
+        "character-strategy"
+      ],
+      "keywords": [
+        "人物决策",
+        "智斗",
+        "心理博弈",
+        "对手推演",
+        "character strategy"
+      ],
+      "refs": [
+        "decision-lab"
+      ]
+    },
+    "micro-detail": {
+      "goal": "设计有表面用途的细节，对照首次出现与复用。",
+      "en": "Narrative details",
+      "skills": [
+        "micro-detail"
+      ],
+      "keywords": [
+        "隐藏线索",
+        "细节叙事",
+        "细节回收",
+        "微动作",
+        "narrative detail"
+      ],
+      "refs": [
+        "detail-ledger"
+      ]
+    },
+    "narrative-logic": {
+      "goal": "按需要选择构建、诊断、修复或逆推。预检十二链与角色信息。",
+      "en": "Narrative logic",
+      "skills": [
+        "narrative-logic"
+      ],
+      "keywords": [
+        "强逻辑",
+        "逻辑推演",
+        "逆向大纲",
+        "反事实",
+        "写前预检",
+        "narrative logic"
+      ],
+      "refs": [
+        "logic-chains"
+      ]
+    }
+  },
+  "jobs": {
+    "medicine": "医学",
+    "law": "法律",
+    "police": "警务",
+    "psychology": "心理学",
+    "forensics": "法医学",
+    "software": "计算机",
+    "finance": "金融",
+    "business": "企业商业",
+    "accounting": "会计",
+    "security": "网络安全",
+    "education": "教育",
+    "journalism": "新闻传媒",
+    "film": "娱乐行业",
+    "architecture": "建筑",
+    "history": "历史",
+    "aviation": "航空",
+    "military": "军事公开知识",
+    "chemistry": "化学",
+    "astronomy": "天文学",
+    "psychiatry": "精神医学"
+  },
+  "tables": {
+    "dependencies": [
+      "事件依赖",
+      "Dependencies",
+      [
+        "事件与卷章 Event",
+        "前置与触发 AND或OR",
+        "决策与代价 Choice",
+        "结果与下游 Effects"
+      ]
+    ],
+    "knowledge": [
+      "知情矩阵",
+      "Knowledge",
+      [
+        "信息 Fact",
+        "作者与读者 Author and reader",
+        "人物与状态 Character and belief",
+        "获知章 Discovery chapter",
+        "最早可用章 First use"
+      ]
+    ],
+    "evidence": [
+      "线索与证据",
+      "Evidence",
+      [
+        "线索 Clue",
+        "首现与发现者 Seen by",
+        "表义与真义 Readings",
+        "来源可信度 Reliability",
+        "支持与排除 Alternatives",
+        "可拼出章 Solvable by"
+      ]
+    ],
+    "turns": [
+      "反转登记",
+      "Twists",
+      [
+        "原认知 Belief",
+        "真相 Truth",
+        "前置伏笔 Seeds",
+        "误导 Misdirection",
+        "揭露 Reveal",
+        "因果 Cause",
+        "后果 Cost",
+        "历史影响 Impact"
+      ]
+    ],
+    "threads": [
+      "多线时间表",
+      "Timelines",
+      [
+        "线与卷章 Thread",
+        "真实起止 Interval",
+        "视角与阵营 POV",
+        "信息与情绪 State",
+        "依赖与交汇 Join"
+      ]
+    ],
+    "seeds": [
+      "伏笔周期",
+      "Payoffs",
+      [
+        "伏笔 Seed",
+        "埋设 Plant",
+        "复现 Echo",
+        "最早揭晓章 Earliest",
+        "计划回收 Due",
+        "实际回收 Paid",
+        "未解与影响 Open"
+      ]
+    ],
+    "decisions": [
+      "人物决策",
+      "Decisions",
+      [
+        "人物与卷章 Actor",
+        "目标利益 Goal",
+        "认知与情绪 Belief",
+        "能力与资源 Limits",
+        "选择代价 Choice",
+        "关系变化 Relationship"
+      ]
+    ],
+    "rules": [
+      "规则例外",
+      "Rules",
+      [
+        "规则 Rule",
+        "适用范围 Scope",
+        "触发 Trigger",
+        "代价 Cost",
+        "例外与证据 Exceptions",
+        "生效卷章 Since"
+      ]
+    ],
+    "numbers": [
+      "数值记录",
+      "Quantities",
+      [
+        "项目 Metric",
+        "卷章 Time",
+        "原值 Before",
+        "增减 Change",
+        "现值 After",
+        "单位 Unit"
+      ]
+    ],
+    "checks": [
+      "事实核查",
+      "Checks",
+      [
+        "原句 Claim",
+        "适用地区年代 Scope",
+        "来源与核实日 Source",
+        "结论与置信度 Finding",
+        "待核事项 Unknown"
+      ]
+    ],
+    "voice": [
+      "作者偏好",
+      "Voice",
+      [
+        "偏好 Preference",
+        "原文例子 Example",
+        "适用范围 Scope",
+        "禁用 Avoid"
+      ]
+    ]
+  }
+}

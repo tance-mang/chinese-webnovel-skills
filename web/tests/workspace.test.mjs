@@ -18,11 +18,18 @@ async function until(predicate) {
   }
   assert.fail("Workspace action did not complete");
 }
-async function openPage(db) {
-  const page = new JSDOM("<!doctype html><html><body></body></html>",{url:"https://workspace.test/"}).window;
+async function openPage(db, registry) {
+  const page = new JSDOM("<!doctype html><html><body></body></html>", {
+    url: "https://workspace.test/",
+  }).window;
   // jsdom has no modal presentation; model only the open/close event contract.
-  page.HTMLDialogElement.prototype.showModal=function(){this.open=true;};
-  page.HTMLDialogElement.prototype.close=function(){this.open=false;this.dispatchEvent(new page.Event('close'));};
+  page.HTMLDialogElement.prototype.showModal = function () {
+    this.open = true;
+  };
+  page.HTMLDialogElement.prototype.close = function () {
+    this.open = false;
+    this.dispatchEvent(new page.Event("close"));
+  };
   page.document.body.innerHTML = '<div id="app"></div><div id="notice"></div>';
   for (const [name, value] of Object.entries({
     document: page.document,
@@ -42,21 +49,23 @@ async function openPage(db) {
     });
   globalThis.fetch = async () =>
     new Response(
-      JSON.stringify({
-        skills: [
-          "expand",
-          "outline",
-          "spark",
-          "script",
-          "english",
-          "coach",
-        ].map((name) => ({
-          name,
-          description: name,
-          content: "Work on the author-requested task.",
-        })),
-        references: {},
-      }),
+      JSON.stringify(
+        registry || {
+          skills: [
+            "expand",
+            "outline",
+            "spark",
+            "script",
+            "english",
+            "coach",
+          ].map((name) => ({
+            name,
+            description: name,
+            content: "Work on the author-requested task.",
+          })),
+          references: {},
+        },
+      ),
       { headers: { "Content-Type": "application/json" } },
     );
   await import(`../public/app.mjs?visit=${++visit}`);
@@ -364,4 +373,98 @@ test("tool directory opens a chosen tool on an explicit existing project", async
   assert.equal(page.document.querySelector("#skill").value, "coach");
   assert(page.document.querySelector("#manuscript"));
   assert.equal(page.document.querySelector("dialog"), null);
+});
+
+import { readFileSync } from "node:fs";
+const realRegistry = () => {
+  const read = (path) =>
+    readFileSync(new URL("../../" + path, import.meta.url), "utf8");
+  const workflows = JSON.parse(read("workflows.json"));
+  return {
+    workflows,
+    skills: [
+      ...new Set([
+        "expand",
+        "coach",
+        ...Object.values(workflows.routes).flatMap((r) => r.skills),
+      ]),
+    ].map((name) => ({
+      name,
+      description: name,
+      content: read("skills/" + name + "/SKILL.md"),
+    })),
+    references: {
+      "logic-chains.md": read("references/logic-chains.md"),
+      "job-astronomy.md": read("references/job-astronomy.md"),
+    },
+  };
+};
+
+test("English toolkit filters, routes and loads scoped reference text", async () => {
+  const page = await openPage(new IDBFactory(), realRegistry());
+  const q = (s) => page.document.querySelector(s);
+  q('[data-action="language"]').click();
+  await until(() => page.document.documentElement.lang === "en");
+  q('[data-home-tab="tools"]').click();
+  await until(() => q("#tool-search"));
+  q('[data-category="research"]').click();
+  assert(q('[data-open-tool="mystery"]').hidden);
+  q("#tool-search").value = "professional";
+  q("#tool-search").dispatchEvent(new page.Event("input"));
+  assert(!q('[data-open-tool="profession"]').hidden);
+  q('[data-open-tool="profession"]').click();
+  q("#story-title").value = "Research";
+  submit(page, q("dialog form"));
+  await until(() => q("#skill"));
+  assert.equal(q("#skill").value, "profession");
+  q("#task").value = "astronomy";
+  q("#task").dispatchEvent(new page.Event("input"));
+  q('[data-action="preview"]').click();
+  await until(() => q("#prompt-preview"));
+  assert.match(q("#prompt-preview").textContent, /光年是距离/);
+});
+
+test("old work can add an unconfirmed ledger row, confirm, reopen, and preview", async () => {
+  const db = new IDBFactory(),
+    reg = realRegistry();
+  const page = await openPage(db, reg);
+  const project = newProject("旧作品");
+  for (const k in reg.workflows.tables) delete project[k];
+  project.chapters[0].text = "旧正文";
+  await storage(
+    "put",
+    (await createDeviceVault({ projects: [project], config: {}, savedKey: "" }))
+      .envelope,
+  );
+  const open = await openPage(db, reg),
+    q = (s) => open.document.querySelector(s);
+  q("[data-project]").click();
+  await until(() => q("#manuscript"));
+  assert.equal(q("#manuscript").value, "旧正文");
+  q('[data-view="ledger"]').click();
+  await until(() => q('[data-view="turns"]'));
+  q('[data-view="turns"]').click();
+  await until(() => q('[data-action="add-record"]'));
+  q('[data-action="add-record"]').click();
+  q("#field-0").value = "暗渡旧桥";
+  q("#record-status").value = "suggestion";
+  submit(open, q("dialog form"));
+  await until(() => q("[data-edit]"));
+  q('[data-action="preview"]').click();
+  await until(() => q("#prompt-preview"));
+  assert(!q("#prompt-preview").textContent.includes("暗渡旧桥"));
+  q("dialog").close();
+  q("[data-edit]").click();
+  q("#record-status").value = "confirmed";
+  submit(open, q("dialog form"));
+  await until(() => !q("dialog"));
+  const back = await openPage(db, reg);
+  back.document.querySelector("[data-project]").click();
+  await until(() => back.document.querySelector("#manuscript"));
+  back.document.querySelector('[data-action="preview"]').click();
+  await until(() => back.document.querySelector("#prompt-preview"));
+  assert.match(
+    back.document.querySelector("#prompt-preview").textContent,
+    /暗渡旧桥/,
+  );
 });

@@ -1,27 +1,28 @@
-> **Web workspace: [Open WebNovel Studio](https://webnovel-studio-6js.pages.dev/)**
->
-> Ad-free, no account required, Chinese/English, bring your own AI key. Write and plan novels or screenplays with passwordless local storage and optional encrypted file backups. Choose long fiction, short stories, screenplays, comic-drama storyboards, English writing or guided lessons from the studio home. AI suggestions require author approval. Other visitors cannot browse your work.
->
-> [Run locally and user guide](web/README.md) · [Privacy and security](web/SECURITY.md) · [Test record](web/TESTING.md) · [Research and scope](web/RESEARCH.md)
-
 <div align="center">
 
 # WebNovel Studio · 网文工坊
 
-**A full-workflow toolkit for writing Chinese web fiction**
-Claude Code plugin · also works with ChatGPT / DeepSeek / Gemini / Kimi and any LLM
+**[v1.0.0 · First stable release](https://github.com/tance-mang/chinese-webnovel-skills/releases/tag/v1.0.0)** · [Web Studio](https://webnovel-studio-6js.pages.dev/) · [Tests](docs/RELEASE-1.md) · [Codex / Antigravity / Qoder](docs/AGENTS-SETUP.md)
+
+**Chinese and English fiction, screenplays and logical storytelling**
+Claude Code plugin · also works with ChatGPT / DeepSeek / Gemini / Kimi and compatible models
 
 Idea → Spark → Outline → Killer opening → Golden-finger → Characters → Prose → Face-slap beats → Rhythm annotation → Retention diagnosis → De-slop → Submission → Platform trends
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code Plugin](https://img.shields.io/badge/Claude%20Code-Plugin-blueviolet)](https://code.claude.com)
-[![Skills](https://img.shields.io/badge/skills-39-brightgreen)](#-39-skills)
-[![Version](https://img.shields.io/badge/version-0.29.1-blue)](CHANGELOG.md)
+[![Skills](https://img.shields.io/badge/skills-47-brightgreen)](#-47-skills)
+[![Version](https://img.shields.io/badge/version-1.0.0-blue)](https://github.com/tance-mang/chinese-webnovel-skills/releases/tag/v1.0.0)
+[![References](https://img.shields.io/badge/references-63-blue)](exports/catalog.md#references)
+[![CI](https://github.com/tance-mang/chinese-webnovel-skills/actions/workflows/web.yml/badge.svg?branch=main)](https://github.com/tance-mang/chinese-webnovel-skills/actions/workflows/web.yml)
+[![Awesome LLM Projects](https://awesome-llm.su/badge/tance-mang/chinese-webnovel-skills.svg)](https://awesome-llm.su/en/projects/tance-mang/chinese-webnovel-skills)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-success)](#-contributing)
 
 [简体中文](README.md) | **English**
 
 </div>
+
+**New in v1.0.0** · Eight specialist skills for reverse outlines, mystery, twists, decisions, parallel plots, details, professions and fact checking. Review arguments without a fiction template. Keep evidence, reveals and character knowledge in 11 optional tables.
 
 ---
 
@@ -36,7 +37,7 @@ Idea → Spark → Outline → Killer opening → Golden-finger → Characters �
 
 - [Why use it](#-why-use-it)
 - [Install](#-install)
-- [39 Skills](#-39-skills)
+- [47 Skills](#-47-skills)
 - [Typical workflows](#-typical-workflows)
 - [Knowledge base](#-knowledge-base)
 - [Project structure](#-project-structure)
@@ -48,8 +49,8 @@ Idea → Spark → Outline → Killer opening → Golden-finger → Characters �
 ## ✨ Why use it
 
 - **Built for Chinese web fiction**: not a generic writing wrapper — it follows the "爽点" (payoff) logic, the four-beat face-slap, and the retention pacing of Qidian/Fanqie.
-- **Leverages Claude's long context**: 200K tokens hold a whole-book outline plus all character sheets, so settings and foreshadowing stay consistent across hundreds of thousands of words.
-- **End-to-end**: 14 skills from "a single spark" to "passing editorial review."
+- **Long projects** use explicit records for people, evidence, time and resources. Review proposed changes before adoption.
+- **End-to-end**: 47 skills from "a single spark" to "passing editorial review."
 - **Data-minded**: visual annotation of hooks/payoffs/modifiers, retention diagnosis, live platform trends — see the data, not just type.
 - **Beginner-friendly**: an optional writing coach you can switch on to learn, off to just write.
 - **Bilingual docs**: Chinese for non-English speakers, English for international users.
@@ -58,6 +59,12 @@ Idea → Spark → Outline → Killer opening → Golden-finger → Characters �
 > For: overseas Chinese web-novel authors, mainland authors publishing abroad, anyone writing in Claude Code / VSCode, and newcomers learning the craft.
 
 ## 🚀 Install
+
+### Three ways to start
+
+**A. Local CLI** · Clone the repository and run `python -m pip install openai` followed by `python cli/webnovel.py` at its root. Windows users can launch `cli/启动.bat`. Configure your own provider in the [CLI guide](cli/README.md). Run `python cli/webnovel.py --workflow mystery "Compare two readings of this clue"` with a configured provider.
+
+**B. Claude Code plugin**
 
 > Prerequisite: [Claude Code](https://code.claude.com) installed (CLI or the VSCode / JetBrains extension).
 
@@ -76,6 +83,8 @@ Restart the session. Verify by typing `/webnovel:idea`.
 /plugin install webnovel@webnovel-studio
 ```
 
+**C. [Web Studio](https://webnovel-studio-6js.pages.dev/)** · No installation or account. Manage projects and write long or short fiction, scripts, comic storyboards and English prose. Select specialist workflows from the writing toolkit. Use your own key or export a prompt. Your browser profile holds local work and its key. There is no cloud sync. Back up before clearing data. Ordinary backups are plaintext and omit saved API keys. Your chosen provider receives the approved text and may charge fees. [Local setup](web/README.md) · [Privacy](web/SECURITY.md).
+
 ## 🌐 Supported AIs (not Claude-only)
 
 The methodology is model-agnostic — any AI with a system prompt or custom-agent feature works. This repo ships exports (`exports/`):
@@ -85,7 +94,7 @@ The methodology is model-agnostic — any AI with a system prompt or custom-agen
 
 See **[exports/SETUP.md](exports/SETUP.md)**. One methodology, works across Claude / ChatGPT / Chinese models.
 
-## 📖 39 Skills
+## 📖 47 Skills
 
 Start with `/webnovel:english` and choose `original`, `adapt`, or `translate`. Use `genre-style`, `globalize`, `native-edit`, and `intimacy` for focused tasks. See the [writing examples](references/english-genre-profiles.md), [adaptation example](references/bilingual-adaptation.md), [CLI model profiles](cli/README.md), and [Grok Bot handoff](integrations/grokbot/README.md). [Write a chapter with Grok](cli/README.md#grok-快速开始).
 
@@ -93,6 +102,14 @@ Start with `/webnovel:english` and choose `original`, `adapt`, or `translate`. U
 
 | Skill | Command | What it does |
 |---|---|---|
+| Narrative logic | `/webnovel:narrative-logic` | Plan dependencies, reverse outlines and review arguments |
+| Mystery | `/webnovel:mystery` | Separate truth from reveal order and test competing explanations |
+| Plot twists | `/webnovel:plot-twist` | Check setup, misdirection and consequences for each turn |
+| Professional research | `/webnovel:profession` | Look up a role or review workplace scenes in 20 fields |
+| Fact checking | `/webnovel:factcheck` | Trace claims to sources, dates and units |
+| Parallel storylines | `/webnovel:multiline` | Coordinate competing timelines and viewpoints |
+| Character strategy | `/webnovel:character-strategy` | Compare decisions with limited information |
+| Narrative details | `/webnovel:micro-detail` | Plant and reuse purposeful details |
 | 🚪 Start / Router | `/webnovel:start` | Not sure which to use? Start here: four doors (new / continue / optimize / submit), auto-walks the flow and calls the right skills |
 | 💡 Spark → Draft | `/webnovel:spark` | Jot down inspirations; grow one spark into outline → draft with target word count & chapter split |
 | 🎯 Premise | `/webnovel:idea` | Pick channel/genre, hit premises + one-line selling point + golden three chapters |
@@ -174,41 +191,15 @@ Start with `/webnovel:english` and choose `original`, `adapt`, or `translate`. U
 
 ## 📚 Knowledge base
 
-35 shared reference libraries (`references/`) — the web-novel know-how:
+[Full linked index](exports/catalog.md#references) · 63 references
 
-| File | Content |
+|Topic|Resources|
 |---|---|
-| `hook-library.md` | Hooks: opening/chapter-end/paywall, 6 real examples each for 男频/女频 |
-| `trope-library.md` | 23 payoff tropes + trigger mechanics + deployment |
-| `goldfinger-types.md` | 10 golden-finger schools + four elements + anti-flop |
-| `title-library.md` | Title craft: male/female naming formulas + keyword pools + anti-AI checklist |
-| `name-library.md` | Character naming: surname pools + naming by genre/role + villain/sect names + pitfalls |
-| `genre-library.md` | Full genre taxonomy: 9 blocks (mystery/psych/urban/system/xianxia/female/history-ancient-althist/horror/niche) |
-| `fanfic-guide.md` | Fan-fiction compliance: per-platform policy + copyright lines + public-domain IP |
-| `xiushi-ci.md` | Modifier-word library for punchy fast-paced prose |
-| `dialogue-library.md` | Dialogue: de-AI speech + face-slap/flex/villain/angst-sweet lines + punchlines + character voices |
-| `anti-ai-checklist.md` | Deep de-AI checklist: gratuitous rhetoric + incongruous allusions + register consistency + show-don't-tell |
-| `human-texture.md` | Human texture (deep): 5 "feels like AI" symptoms + irrational acts / unfinished emotion / loose ends + manual vs emotion-log |
-| `ai-detector.md` | Quantified AI-slop: 12 metrics (metaphor density / repeated sentence patterns / length variance / paragraph spread / emotion-word repetition / summary-sentence (show-tell) / action-dialogue-thought ratio / scenery audit / reading friction …) + thresholds + scoring + located output |
-| `sentence-rhythm.md` | Sentence rhythm: mix short/long, occasional long sentence, ellipsis/dash/line-breaks for breathing, unfinished emotion (cures "too smooth") |
-| `dark-style.md` | Dark/grayscale style + dual output (crowd-pleaser vs elevated-dark) |
-| `english-webfic.md` | English web-fic: Wattpad/RoyalRoad/Webnovel + EN-vs-CN logic + English hooks/formatting/emotion/AI tells |
-| `script-format.md` | Screenplay format: vertical short-drama/film, only what's filmable, scene headings/lines/cliffhangers + novel-to-script |
-| `show-emotion.md` | Show-emotion library: 11 emotions → expression/action/physiology/subtext, show don't tell |
-| `pov-guide.md` | POV: defaults to first person (immersive, like a personal account); switchable to third person |
-| `manuscript-format.md` | Manuscript/revision format: Word output / non-overwriting naming / TOC / left-aligned chapters / 【修改】 marks / word counts |
-| `warm-realism.md` | Warm realism: warmth in restraint / cold-then-warm / aftertaste / anti-cliché + character/plot/ending templates |
-| `slang-guide.md` | Internet slang usage: 6 rules to avoid feeling forced + evergreen vs short-lived + by platform/genre (memes fetched live) |
-| `case-studies.md` | Hit-novel breakdowns: structure/hooks/angst/payoff/technique (learn structure, don't copy) |
-| `submission-guide.md` | Submission/signing standards per platform |
-| `sensitive-words.md` | Proofread/censor: common Chinese typo pairs + 9 sensitive/banned categories + replacement strategy (heuristic, not a platform wordlist) |
-| `platform-profiles.md` | Fanqie/Jinjiang/Qidian/UC/Zhihu/Webnovel profiles + channel prefs + fanfic policy |
-| `length-standards.md` | Length standards: Fanqie-official / industry-wide / literary, signing & distribution thresholds + how to pick a length |
-| `channel-guide.md` | Male- vs female-channel split |
-| `writing-craft.md` | Web-novel fundamentals (for teaching) |
-| `project-memory.md` | Project memory spec: file layout + foreshadowing/progress/timeline/power-level/speech-fingerprint formats + git snapshots |
-| `continuity-check.md` | Continuity/logic: 7 logic chains (behavior/causality/resources/identity/injury/power/emotion) + timeline & world-state check + 3 long-form amnesia thresholds |
-| `worldbuilding.md` | World-first (World Engine): world modules (power/factions/politics/economy/geography/history) + per-chapter world-state + character-world coupling + pre-chapter "four world questions" |
+|Planning|[Genre library](references/genre-library.md) · [Outline & world](references/worldbuilding.md) · [Hooks](references/hook-library.md)|
+|Story logic|[Logic](references/logic-chains.md) · [Mystery](references/mystery-contracts.md) · [Twists](references/turn-design.md) · [Decisions](references/decision-lab.md) · [Timelines](references/weaving.md) · [Details](references/detail-ledger.md)|
+|Research|[20 fields](references/profession-index.md) · [Fact review](references/fact-review.md)|
+|Records|[Memory](references/project-memory.md) · [Markdown](templates/logic.md) · [JSON](templates/logic.json)|
+|Writing & publishing|[Voice](references/human-texture.md) · [Screenplays](references/script-format.md) · [Localization](references/bilingual-adaptation.md) · [Platforms](references/overseas-platforms.md)|
 
 ## 📂 Project structure
 
@@ -222,8 +213,8 @@ chinese-webnovel-skills/
 ├── .claude-plugin/
 │   ├── plugin.json          # plugin manifest
 │   └── marketplace.json     # marketplace manifest
-├── skills/                  # 39 skills (draft bundles build_docx.py for Word)
-├── references/              # 35 knowledge libraries
+├── skills/                  # 47 skills (draft bundles build_docx.py for Word)
+├── references/              # 63 knowledge libraries
 ├── templates/               # book bible / submission log / progress
 │   ├── book-bible-template.md
 │   ├── submission-log-template.md
@@ -231,7 +222,7 @@ chinese-webnovel-skills/
 ├── README.md                # Chinese (primary)
 ├── README.en.md             # English (this file)
 ├── CHANGELOG.md
-├── PUBLISHING.md
+├── workflows.json
 ├── LICENSE                  # MIT
 └── .gitignore
 ```
@@ -250,6 +241,8 @@ chinese-webnovel-skills/
 
 See [CHANGELOG.md](CHANGELOG.md).
 
+- **v1.0.0** — Eight specialist skills, structured records, web studio, CLI routing and standalone packages.
+- **v0.29.1** — Punctuation cleanup.
 - **v0.29.0** — mode-based entry (start): 33 skills collapsed into 4 doors (new / continue / optimize / submit) that auto-walk the flow and call skills — no need to memorize commands; CLI adds `/mode /new /continue /optimize /submit` + a startup menu
 - **v0.28.0** — Co-Write mode (cowrite): write with the AI in three levels — Auto / Assist (you write a bit, AI continues + options) / Director (you set goal/conflict/emotion, AI drafts versions); multi-version "recommended★ + score + alternatives" format cures "what's the next line". CLI adds `/co` `/director` `/write`; README gets a "3-minute start" path.
 - **v0.27.1** — conventions fix: ① punctuation — simplified-Chinese web novels use only standard marks; dialogue uses curly quotes ""''，**no corner brackets「」『』**, em-dash —— used very rarely, no decorative symbols; ② Fanqie serialized long-form **best at 2000–2200 chars/chapter**; ③ added Fanqie's 5 publish rules (off-plot notes → "author's note", no pinyin-substitution/garbled/unsegmented text, no contact info / follow-baiting, no illegal content, no religion/superstition violations)
@@ -291,7 +284,7 @@ PRs and issues welcome:
 - Improve bilingual docs and translations
 
 To edit a skill, change `skills/<name>/SKILL.md`; the frontmatter `description` controls when Claude auto-triggers it.
-Validate locally with `claude plugin validate .`. See [PUBLISHING.md](PUBLISHING.md).
+Validate locally with `claude plugin validate .`. See [release checks](docs/RELEASE-1.md).
 
 ## 📜 License
 
