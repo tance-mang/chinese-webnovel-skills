@@ -5,7 +5,7 @@ description: 写剧本（竖屏短剧/影视/广播剧），按正规剧本格�
 
 # 剧本写作（script）
 
-剧本和小说是两套语言。铁律：只写镜头能拍到的，看得见、听得见。不写心理活动、不写"他想起三年前"，情绪靠动作、表情、台词演出来。一切格式调 `references/script-format.md`。
+剧本和小说是两套语言。铁律：只写镜头能拍到的，看得见、听得见。不写心理活动、不写"他想起三年前"，情绪靠动作、表情、台词演出来。一切格式调 `references/script-format.md`；涉及职业/行业现场或 AI 漫剧分镜时，配合 `profession`、`micro-detail` 按 [可见道具与空间转化](../../references/creative-knowledge/sources/media/screen-and-props.md) 和 [AI 漫剧可视化矩阵](../../references/creative-knowledge/sources/media/comic-drama-visualization.md) 将术语转成画面、工具、屏幕字与交接动作，不写成科普讲座（不声称已渲染成片）。
 
 ## 何时用
 - 写剧本 / 短剧 / 分集剧本 / 台词本

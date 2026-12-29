@@ -1,0 +1,773 @@
+schema_version: 1
+updated_at: "2026-12-29"
+sources:
+  # ── China (CN) ──────────────────────────────────────────────
+  - source_id: cn-mohrss
+    name: 中华人民共和国人力资源和社会保障部
+    country: CN
+    language: zh-CN
+    domains: [occupation, policy, qualification, new-occupations]
+    authority: A
+    access:
+      type: web
+      url: https://www.mohrss.gov.cn/
+      auth_required: false
+      formats: [html]
+      license_notes: 官方公开政府门户，引用须注明发布日期与文件标题
+    freshness:
+      check_frequency: annual
+      last_checked: "2026-12-29"
+    query_template: 'site:mohrss.gov.cn "职业分类大典" OR "新职业" {term}'
+    fallback:
+      - https://www.osta.org.cn/
+    notes: 新职业征集与公示、职业资格目录权威源
+
+  - source_id: cn-osta-fenlei
+    name: 技能人才评价工作网 · 国家职业分类系统
+    country: CN
+    language: zh-CN
+    domains: [occupation, classification]
+    authority: A
+    access:
+      type: web
+      url: http://osta.mohrss.gov.cn/fenlei.html
+      auth_required: false
+      formats: [html]
+      license_notes: 官方公开查询入口，勿批量抓取
+    freshness:
+      check_frequency: biennial
+      last_checked: "2026-12-29"
+    query_template: 'site:osta.mohrss.gov.cn {term}'
+    fallback:
+      - https://www.osta.org.cn/
+    notes: 《中华人民共和国职业分类大典（2022年版）》在线检索入口
+
+  - source_id: cn-osta-biaozhun
+    name: 技能人才评价工作网 · 国家职业技能标准系统
+    country: CN
+    language: zh-CN
+    domains: [occupation, standards, workflow, niche-occupations]
+    authority: A
+    access:
+      type: web
+      url: http://osta.mohrss.gov.cn/biaozhun.html
+      auth_required: false
+      formats: [html, pdf]
+      license_notes: 官方公开标准查询，写作应转述而非整段照抄
+    freshness:
+      check_frequency: annual
+      last_checked: "2026-12-29"
+    query_template: 'site:osta.mohrss.gov.cn {term} 国家职业技能标准'
+    fallback:
+      - https://px.class.com.cn/search/index/index
+      - https://www.osta.org.cn/
+    notes: 每个标准写明职业功能、工作内容、技能要求与相关知识
+
+  - source_id: cn-moe-undergrad
+    name: 教育部 · 普通高等学校本科专业目录
+    country: CN
+    language: zh-CN
+    domains: [education, major, discipline]
+    authority: A
+    access:
+      type: web
+      url: http://www.moe.gov.cn/jyb_xxgk/xxgk/neirong/fenlei/sxml_gdjy/gdjy_bkzysz/bkzysz_bkzyml/
+      auth_required: false
+      formats: [html, pdf]
+      license_notes: 官方公开政府信息；每年 4-5 月核对年度新版本（已见 2026 年目录通知）
+    freshness:
+      check_frequency: annual
+      last_checked: "2026-12-29"
+    query_template: 'site:moe.gov.cn 普通高等学校本科专业目录 {term}'
+    fallback:
+      - http://www.moe.gov.cn/
+    notes: 涵盖本科专业目录及年度增补；同时关注研究生学科目录与职教专业目录
+
+  - source_id: cn-termonline
+    name: 全国科学技术名词审定委员会 · 术语在线
+    country: CN
+    language: zh-CN
+    domains: [terminology, science, discipline, academic]
+    authority: A
+    access:
+      type: web
+      url: https://www.termonline.cn/
+      auth_required: false
+      formats: [html]
+      license_notes: 公益性国家审定术语查询平台，引用须注明学科与审定年份
+    freshness:
+      check_frequency: annual
+      last_checked: "2026-12-29"
+    query_template: 'site:termonline.cn {term}'
+    fallback:
+      - https://www.zgbk.com/
+    notes: 解决中文学科标准译名与定义的核心入口
+
+  - source_id: cn-samr-std
+    name: 国家标准全文公开系统（含 GB/T 4754-2017）
+    country: CN
+    language: zh-CN
+    domains: [standards, industry, engineering]
+    authority: A
+    access:
+      type: web
+      url: https://openstd.samr.gov.cn/
+      auth_required: false
+      formats: [html]
+      license_notes: 版权所有侵权必究；仅核对标准号、分类与关键规范摘要
+    freshness:
+      check_frequency: annual
+      last_checked: "2026-12-29"
+    query_template: 'site:openstd.samr.gov.cn GB/T 4754 {term}'
+    fallback:
+      - https://www.stats.gov.cn/
+    notes: 国民经济行业分类与各行业国家标准官方入口
+
+  - source_id: cn-stats
+    name: 国家统计局
+    country: CN
+    language: zh-CN
+    domains: [statistics, salary, industry, demographics]
+    authority: A
+    access:
+      type: web
+      url: https://www.stats.gov.cn/
+      auth_required: false
+      formats: [html]
+      license_notes: 引用数据须标明统计年份、口径与地区范围
+    freshness:
+      check_frequency: annual
+      last_checked: "2026-12-29"
+    query_template: 'site:stats.gov.cn {term}'
+    notes: 工资、人口、行业规模统计口径来源
+
+  - source_id: cn-zgbk
+    name: 中国大百科全书第三版网络版
+    country: CN
+    language: zh-CN
+    domains: [encyclopedia, discipline, history, culture]
+    authority: B
+    access:
+      type: web
+      url: https://www.zgbk.com/
+      auth_required: false
+      formats: [html]
+      license_notes: 版权受保护，仅提取概念核对并改写，不得整段复制
+    freshness:
+      check_frequency: annual
+      last_checked: "2026-12-29"
+    query_template: 'site:zgbk.com {term}'
+    notes: 学科、历史与传统文化条目核对（含道教等公版文化结构参考）
+
+  - source_id: cn-flk-npc
+    name: 国家法律法规数据库
+    country: CN
+    language: zh-CN
+    domains: [law, policy, public-service]
+    authority: A
+    access:
+      type: web
+      url: https://flk.npc.gov.cn/
+      auth_required: false
+      formats: [html, docx]
+      license_notes: 官方现行有效法律法规库；写作须核对生效日期与条款版本
+    freshness:
+      check_frequency: quarterly
+      last_checked: "2026-12-29"
+    query_template: 'site:flk.npc.gov.cn {term}'
+    notes: 核查中国现行法律与程序边界的最高权威入口
+
+  - source_id: cn-nhc
+    name: 国家卫生健康委员会
+    country: CN
+    language: zh-CN
+    domains: [medicine, healthcare, policy]
+    authority: A
+    access:
+      type: web
+      url: https://www.nhc.gov.cn/
+      auth_required: false
+      formats: [html]
+      license_notes: 官方卫健政策门户；小说素材不构成医疗建议
+    freshness:
+      check_frequency: quarterly
+      last_checked: "2026-12-29"
+    query_template: 'site:nhc.gov.cn {term}'
+    notes: 医疗制度、科室规范与卫健政策权威入口
+
+  - source_id: cn-court
+    name: 最高人民法院（含裁判文书网备用）
+    country: CN
+    language: zh-CN
+    domains: [law, judiciary, procedure]
+    authority: A
+    access:
+      type: web
+      url: https://www.court.gov.cn/
+      auth_required: false
+      formats: [html]
+      license_notes: 司法公开内容，不得编造案号或裁判文书
+    freshness:
+      check_frequency: quarterly
+      last_checked: "2026-12-29"
+    query_template: 'site:court.gov.cn {term}'
+    fallback:
+      - https://wenshu.court.gov.cn/
+    notes: 司法解释、诉讼程序与公开案例入口
+
+  - source_id: cn-icourse163
+    name: 中国大学 MOOC
+    country: CN
+    language: zh-CN
+    domains: [education, course, major]
+    authority: B
+    access:
+      type: web
+      url: https://www.icourse163.org/
+      auth_required: false
+      formats: [html]
+      license_notes: 仅参考公开课程章节骨架，不复制讲义正文
+    freshness:
+      check_frequency: annual
+      last_checked: "2026-12-29"
+    query_template: 'site:icourse163.org {term}'
+    notes: 快速了解某专业的入门与核心课程目录
+
+  - source_id: cn-ncpssd
+    name: 国家哲学社会科学文献中心
+    country: CN
+    language: zh-CN
+    domains: [academic, history, humanities, social-science]
+    authority: B
+    access:
+      type: web
+      url: https://www.ncpssd.cn/
+      auth_required: true
+      formats: [html, pdf]
+      license_notes: 免费注册后查阅，遵守平台版权与引用规范
+    freshness:
+      check_frequency: annual
+      last_checked: "2026-12-29"
+    notes: 历史、人文、社科开放文献检索入口
+
+  - source_id: cn-zhongguoyuyan
+    name: 中国语言资源保护工程采录展示平台
+    country: CN
+    language: zh-CN
+    domains: [dialect, language, culture]
+    authority: A
+    access:
+      type: web
+      url: https://zhongguoyuyan.cn/
+      auth_required: true
+      formats: [html]
+      license_notes: 官方学术语言保护平台，部分数据需注册访问
+    freshness:
+      check_frequency: biennial
+      last_checked: "2026-12-29"
+    query_template: 'site:zhongguoyuyan.cn {term}'
+    fallback:
+      - https://service.zhongguoyuyan.cn/
+    notes: 汉语方言分区与少数民族语言权威采录平台（含广西多方言区）
+
+  # ── Global & International (INTL) ───────────────────────────
+  - source_id: ilo-isco08
+    name: ILOSTAT ISCO-08 国际标准职业分类
+    country: INTL
+    language: en
+    domains: [occupation, classification, cross-country]
+    authority: A
+    access:
+      type: web
+      url: https://ilostat.ilo.org/methods/concepts-and-definitions/classification-occupation/
+      auth_required: false
+      formats: [html, pdf]
+      license_notes: ILO 官方公开标准，官方页面注明 ISCO-08 正在推进修订
+    freshness:
+      check_frequency: biennial
+      last_checked: "2026-12-29"
+    notes: 跨国职业映射公共坐标（用于检索定位，不可取代各国资格制度）
+
+  - source_id: us-onet-online
+    name: O*NET OnLine
+    country: US
+    language: en
+    domains: [occupation, tasks, skills, work-context]
+    authority: A
+    access:
+      type: web
+      url: https://www.onetonline.org/
+      auth_required: false
+      formats: [html]
+      license_notes: 美国劳工部赞助项目，引用请标注 O*NET 版本与核对日
+    freshness:
+      check_frequency: annual
+      last_checked: "2026-12-29"
+    query_template: 'site:onetonline.org {term} tasks skills'
+    fallback:
+      - https://www.bls.gov/ooh/
+    notes: 美国职业任务、工具技术、技能与工作环境最细入口
+
+  - source_id: us-onet-api
+    name: O*NET Web Services API (v2.0)
+    country: US
+    language: en
+    domains: [occupation, tasks, skills, api]
+    authority: A
+    access:
+      type: api
+      url: https://services.onetcenter.org/
+      api_url: https://services.onetcenter.org/ws/
+      auth_required: true
+      env_var: ONET_API_KEY
+      formats: [json]
+      license_notes: 接入前核实 https://services.onetcenter.org/help/license_data 条款；须使用开发者个人密钥，严禁入库
+    freshness:
+      check_frequency: quarterly
+      last_checked: "2026-12-29"
+    fallback:
+      - https://www.onetonline.org/
+      - https://www.bls.gov/ooh/
+    notes: 已推出 v2.0 JSON API，需注册账号配置环境变量 ONET_API_KEY
+
+  - source_id: us-bls-ooh
+    name: US BLS Occupational Outlook Handbook
+    country: US
+    language: en
+    domains: [occupation, salary, outlook, qualification]
+    authority: A
+    access:
+      type: web
+      url: https://www.bls.gov/ooh/
+      auth_required: false
+      formats: [html]
+      license_notes: 美国劳工统计局公开数据；薪资为美国全国口径中位数，须标年份
+    freshness:
+      check_frequency: annual
+      last_checked: "2026-12-29"
+    query_template: 'site:bls.gov/ooh {term}'
+    notes: 美国职业概述、入行门槛、薪资中位数与就业展望
+
+  - source_id: eu-esco
+    name: European Commission ESCO (v1.2)
+    country: EU
+    language: en
+    domains: [occupation, skills, qualification, cross-country, api]
+    authority: A
+    access:
+      type: hybrid
+      url: https://esco.ec.europa.eu/en
+      api_url: https://ec.europa.eu/esco/api/search
+      download_url: https://esco.ec.europa.eu/en/use-esco/download
+      auth_required: false
+      formats: [json, csv, rdf]
+      license_notes: 欧盟开放免费下载及 API，覆盖 28 种语言；复用须保留版本与来源署名
+    freshness:
+      check_frequency: annual
+      last_checked: "2026-12-29"
+    query_template: 'site:esco.ec.europa.eu {term}'
+    notes: 欧洲多语言职业、技能与资格映射，支持公开 JSON 搜索 API
+
+  - source_id: jp-jobtag
+    name: 日本厚生労働省 職業情報提供サイト（job tag）
+    country: JP
+    language: ja
+    domains: [occupation, skills, work-context, salary]
+    authority: A
+    access:
+      type: hybrid
+      url: https://shigoto.mhlw.go.jp/User/
+      download_url: https://shigoto.mhlw.go.jp/User/download
+      auth_required: false
+      formats: [html, csv]
+      license_notes: 下载数据库版权归 JILPT 所有，公开引用须标明文件名与版本号（2026-03 更新 v7.00）
+    freshness:
+      check_frequency: annual
+      last_checked: "2026-12-29"
+    query_template: 'site:shigoto.mhlw.go.jp {term}'
+    notes: 日本版 O*NET，含任务、技能、劳动条件与入行路径
+
+  - source_id: kr-work24
+    name: 韩国 고용24（Work24，整合原 Work.go.kr）
+    country: KR
+    language: ko
+    domains: [occupation, employment, salary]
+    authority: A
+    access:
+      type: web
+      url: https://www.work24.go.kr/
+      auth_required: false
+      formats: [html]
+      license_notes: 韩国政府雇佣信息门户；注意职级因企业类型而异
+    freshness:
+      check_frequency: biennial
+      last_checked: "2026-12-29"
+    query_template: 'site:work24.go.kr {term}'
+    fallback:
+      - https://www.work.go.kr/
+    notes: 韩国本土职业名称、用语辞典与招聘分类入口
+
+  - source_id: kr-kssc
+    name: 韩国统计分类门户（KSCO 8차 / KECO）
+    country: KR
+    language: ko
+    domains: [occupation, classification, industry]
+    authority: A
+    access:
+      type: web
+      url: http://kssc.kostat.go.kr/
+      auth_required: false
+      formats: [html]
+      license_notes: 韩国官方统计分类门户，提供 KSCO-8 与 ISCO-08 对照表
+    freshness:
+      check_frequency: biennial
+      last_checked: "2026-12-29"
+    query_template: 'site:kssc.kostat.go.kr {term}'
+    notes: 韩国标准职业分类（KSCO）与雇佣职业分类（KECO）官方入口
+
+  - source_id: uk-ncs
+    name: UK National Careers Service
+    country: UK
+    language: en-GB
+    domains: [occupation, qualification, salary]
+    authority: A
+    access:
+      type: web
+      url: https://nationalcareers.service.gov.uk/
+      auth_required: false
+      formats: [html]
+      license_notes: 英国政府职业信息，主要覆盖英格兰地区差异
+    freshness:
+      check_frequency: annual
+      last_checked: "2026-12-29"
+    query_template: 'site:nationalcareers.service.gov.uk {term}'
+    notes: 英国职业简介、日常任务、资格与晋升路径
+
+  - source_id: ca-noc
+    name: Canada National Occupational Classification (NOC 2021)
+    country: CA
+    language: en-CA
+    domains: [occupation, classification, qualification]
+    authority: A
+    access:
+      type: web
+      url: https://noc.esdc.gc.ca/
+      auth_required: false
+      formats: [html]
+      license_notes: 加拿大联邦政府开放职业分类（5 位码 + TEER 0-5）
+    freshness:
+      check_frequency: annual
+      last_checked: "2026-12-29"
+    query_template: 'site:noc.esdc.gc.ca {term}'
+    notes: 含主要职责与就业要求；执业资格须另核各省规定
+
+  - source_id: au-jsa
+    name: Jobs and Skills Australia
+    country: AU
+    language: en-AU
+    domains: [occupation, labour-market]
+    authority: A
+    access:
+      type: web
+      url: https://www.jobsandskills.gov.au/
+      auth_required: false
+      formats: [html]
+      license_notes: 澳大利亚官方劳动力与紧缺职业信息
+    freshness:
+      check_frequency: annual
+      last_checked: "2026-12-29"
+    notes: 澳洲职业与劳动力市场数据
+
+  - source_id: de-berufenet
+    name: Germany BERUFENET (Bundesagentur für Arbeit)
+    country: DE
+    language: de
+    domains: [occupation, training, qualification]
+    authority: A
+    access:
+      type: web
+      url: https://berufenet.arbeitsagentur.de/
+      auth_required: false
+      formats: [html]
+      license_notes: 德国联邦劳动局官方职业描述与双元制培训路径
+    freshness:
+      check_frequency: annual
+      last_checked: "2026-12-29"
+    notes: 德语区职业、Ausbildung 学徒路径与资格要求
+
+  - source_id: fr-travail
+    name: France Travail
+    country: FR
+    language: fr
+    domains: [occupation, employment]
+    authority: A
+    access:
+      type: web
+      url: https://www.francetravail.fr/accueil/
+      auth_required: false
+      formats: [html]
+      license_notes: 法国公共就业服务门户
+    freshness:
+      check_frequency: annual
+      last_checked: "2026-12-29"
+    notes: 法国职业与就业参考入口
+
+  - source_id: sg-skillsfuture
+    name: SkillsFuture Singapore
+    country: SG
+    language: en-SG
+    domains: [occupation, skills, qualification]
+    authority: A
+    access:
+      type: web
+      url: https://www.skillsfuture.gov.sg/
+      auth_required: false
+      formats: [html]
+      license_notes: 新加坡官方技能框架与职业培训入口
+    freshness:
+      check_frequency: annual
+      last_checked: "2026-12-29"
+    notes: 新加坡行业技能框架入口
+
+  - source_id: hk-hkqf
+    name: Hong Kong Qualifications Framework (HKQF)
+    country: HK
+    language: zh-HK
+    domains: [occupation, qualification, standards]
+    authority: A
+    access:
+      type: web
+      url: https://www.hkqf.gov.hk/
+      auth_required: false
+      formats: [html]
+      license_notes: 香港特别行政区资历架构官方门户
+    freshness:
+      check_frequency: annual
+      last_checked: "2026-12-29"
+    notes: 香港资历架构与行业能力标准
+
+  - source_id: tw-taiwanjobs
+    name: 台湾就业通
+    country: TW
+    language: zh-TW
+    domains: [occupation, employment]
+    authority: A
+    access:
+      type: web
+      url: https://www.taiwanjobs.gov.tw/
+      auth_required: false
+      formats: [html]
+      license_notes: 官方就业与职业资料入口
+    freshness:
+      check_frequency: annual
+      last_checked: "2026-12-29"
+    notes: 台湾地区职业与就业资讯入口
+
+  # ── Academic & Scientific (ACADEMIC) ────────────────────────
+  - source_id: unesco-uis
+    name: UNESCO UIS / ISCED-F
+    country: INTL
+    language: en
+    domains: [education, discipline, classification]
+    authority: A
+    access:
+      type: web
+      url: https://uis.unesco.org/
+      auth_required: false
+      formats: [html, pdf]
+      license_notes: 联合国教科文组织统计所公开教育与学科分类
+    freshness:
+      check_frequency: biennial
+      last_checked: "2026-12-29"
+    notes: 国际教育与学科分类坐标
+
+  - source_id: us-nces-cip
+    name: NCES Classification of Instructional Programs (CIP 2020)
+    country: US
+    language: en
+    domains: [education, major, discipline]
+    authority: A
+    access:
+      type: web
+      url: https://nces.ed.gov/ipeds/cipcode/
+      auth_required: false
+      formats: [html, csv]
+      license_notes: 美国教育部国家教育统计中心公有领域分类
+    freshness:
+      check_frequency: biennial
+      last_checked: "2026-12-29"
+    notes: 美国高校专业分类与代码体系（最新为 CIP 2020）
+
+  - source_id: mit-ocw
+    name: MIT OpenCourseWare
+    country: US
+    language: en
+    domains: [education, course, science, engineering]
+    authority: B
+    access:
+      type: web
+      url: https://ocw.mit.edu/
+      auth_required: false
+      formats: [html, pdf]
+      license_notes: CC BY-NC-SA 4.0（请核实具体课程许可）
+    freshness:
+      check_frequency: annual
+      last_checked: "2026-12-29"
+    notes: 核对理工科课程大纲、实验安排与教材结构
+
+  - source_id: openstax
+    name: OpenStax
+    country: US
+    language: en
+    domains: [education, textbook, science]
+    authority: B
+    access:
+      type: web
+      url: https://openstax.org/
+      auth_required: false
+      formats: [html, pdf]
+      license_notes: 开放许可同行评审教材（多为 CC BY 4.0）
+    freshness:
+      check_frequency: annual
+      last_checked: "2026-12-29"
+    notes: 核对基础科学概念与定义
+
+  - source_id: nih-pubmed
+    name: PubMed (NCBI/NLM)
+    country: US
+    language: en
+    domains: [medicine, biology, academic, research]
+    authority: B
+    access:
+      type: web
+      url: https://pubmed.ncbi.nlm.nih.gov/
+      auth_required: false
+      formats: [html, xml]
+      license_notes: 检索元数据公开；单篇论文全文版权归出版方
+    freshness:
+      check_frequency: monthly
+      last_checked: "2026-12-29"
+    notes: 生物医学文献核验，区分综述、随机试验与个案报告
+
+  - source_id: nih-mesh
+    name: NLM MeSH (Medical Subject Headings)
+    country: US
+    language: en
+    domains: [medicine, terminology, academic]
+    authority: A
+    access:
+      type: web
+      url: https://www.nlm.nih.gov/mesh/meshhome.html
+      auth_required: false
+      formats: [html, xml]
+      license_notes: 美国国立医学图书馆受控词表，公开使用
+    freshness:
+      check_frequency: annual
+      last_checked: "2026-12-29"
+    notes: 国际标准医学主题词体系
+
+  - source_id: iupac-goldbook
+    name: IUPAC Gold Book (5th Edition, 2025)
+    country: INTL
+    language: en
+    domains: [chemistry, terminology, science, api]
+    authority: A
+    access:
+      type: hybrid
+      url: https://goldbook.iupac.org/
+      api_url: https://goldbook.iupac.org/pages/api
+      auth_required: false
+      formats: [html, json, xml]
+      license_notes: 单个词条为 CC BY-SA 4.0；整库商业复用需联系 IUPAC
+    freshness:
+      check_frequency: annual
+      last_checked: "2026-12-29"
+    notes: 化学术语与定义国际权威源（v5.0 含 14,588 条术语）
+
+  - source_id: acm-dl
+    name: ACM Digital Library
+    country: INTL
+    language: en
+    domains: [computer-science, academic, research]
+    authority: B
+    access:
+      type: web
+      url: https://dl.acm.org/
+      auth_required: false
+      formats: [html, pdf]
+      license_notes: 摘要与书目多公开，部分全文需机构订阅
+    freshness:
+      check_frequency: monthly
+      last_checked: "2026-12-29"
+    notes: 计算机领域学术论文与 ACM 主题分类入口
+
+  - source_id: us-nist
+    name: NIST (National Institute of Standards and Technology)
+    country: US
+    language: en
+    domains: [standards, physics, measurement, engineering, security]
+    authority: A
+    access:
+      type: web
+      url: https://www.nist.gov/
+      auth_required: false
+      formats: [html]
+      license_notes: 美国国家标准与技术研究院公开资料
+    freshness:
+      check_frequency: annual
+      last_checked: "2026-12-29"
+    notes: 物理单位、测量标准与网络安全框架术语源
+
+  - source_id: crossref
+    name: Crossref REST API
+    country: INTL
+    language: en
+    domains: [academic, research, metadata, api]
+    authority: B
+    access:
+      type: api
+      url: https://www.crossref.org/
+      api_url: https://api.crossref.org/works
+      auth_required: false
+      formats: [json]
+      license_notes: 公开书目元数据 API，请合理限频
+    freshness:
+      check_frequency: monthly
+      last_checked: "2026-12-29"
+    notes: 校验论文 DOI、作者、刊名与出版日期，防止编造文献
+
+  - source_id: openalex
+    name: OpenAlex
+    country: INTL
+    language: en
+    domains: [academic, research, metadata, api]
+    authority: B
+    access:
+      type: api
+      url: https://openalex.org/
+      api_url: https://api.openalex.org/works
+      auth_required: false
+      formats: [json]
+      license_notes: 开放学术图谱（CC0 元数据），适合查学科、机构与代表综述
+    freshness:
+      check_frequency: monthly
+      last_checked: "2026-12-29"
+    notes: 支持免密钥 HTTPS JSON 检索
+
+  - source_id: arxiv
+    name: arXiv
+    country: INTL
+    language: en
+    domains: [physics, math, computer-science, preprint, api]
+    authority: B
+    access:
+      type: api
+      url: https://arxiv.org/
+      api_url: https://export.arxiv.org/api/query
+      auth_required: false
+      formats: [xml, pdf]
+      license_notes: 预印本未必然经同行评审，引用时必须显式标注“预印本”
+    freshness:
+      check_frequency: monthly
+      last_checked: "2026-12-29"
+    notes: 了解数学、物理、CS 最新技术边界（区分预印本与已发表定论）

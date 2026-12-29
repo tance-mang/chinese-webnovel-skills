@@ -65,7 +65,8 @@ def main():
     check('v'+version in read('web/dist/index.html') and version in read('web/dist/sw.js'), 'Web version')
     check(web['workflows'] == catalog, 'Web workflow registry')
     skills = {p.parent.name: read(p) for p in root.glob('skills/*/SKILL.md')}
-    refs = {p.name: read(p) for p in root.glob('references/*.md')}
+    refs_dir = root / 'references'
+    refs = {p.relative_to(refs_dir).as_posix(): read(p) for p in refs_dir.rglob('*.md')}
     check(refs == web['references'], 'Web reference content')
     check(skills == {s['name']: s['content'] for s in web['skills']}, 'Web skills')
     for name, content in skills.items():
@@ -83,8 +84,28 @@ def main():
     for route in catalog['routes'].values():
         check(all(s in skills for s in route['skills']), str(route))
         check(all(r+'.md' in refs for r in route['refs']), str(route))
+    for topic, meta in catalog.get('knowledge_topics', {}).items():
+        check(all(r+'.md' in refs for r in meta['refs']), f'knowledge_topics.{topic}: {meta}')
     for key in catalog['jobs']:
         check('job-'+key+'.md' in refs, key)
+    # Validate creative-knowledge schemas and sources.yaml
+    ck_dir = refs_dir / 'creative-knowledge'
+    if ck_dir.is_dir():
+        for schema_path in (ck_dir / 'schemas').glob('*.json'):
+            try:
+                json.loads(schema_path.read_text(encoding='utf-8'))
+            except Exception as exc:
+                errors.append(f'Invalid JSON schema {schema_path.name}: {exc}')
+        sources_data = yaml.safe_load((ck_dir / 'sources' / 'sources.yaml').read_text(encoding='utf-8'))
+        check(isinstance(sources_data, dict) and isinstance(sources_data.get('sources'), list), 'Invalid sources.yaml')
+        sids = set()
+        for src in (sources_data or {}).get('sources', []):
+            sid = src.get('source_id', '')
+            check(bool(re.fullmatch(r'[a-z0-9-]+', sid)) and sid not in sids, f'Bad/duplicate source_id: {sid}')
+            sids.add(sid)
+            check(src.get('authority') in ('A', 'B', 'C'), f'{sid}: invalid authority')
+            check(bool(re.match(r'^https?://', (src.get('access') or {}).get('url', ''))), f'{sid}: invalid url')
+            check(bool(re.fullmatch(r'\d{4}-\d{2}-\d{2}', str((src.get('freshness') or {}).get('last_checked', '')))), f'{sid}: invalid last_checked')
     for k, (_, _, fields) in catalog['tables'].items():
         check(data('templates/logic.json')[k][0]['values'] == fields, k)
     files = subprocess.check_output(['git', 'ls-files', '-co', '--exclude-standard', '-z'], cwd=root)

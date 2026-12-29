@@ -15,4 +15,4 @@ description: 细节叙事与隐藏线索。设计有复用价值的生活细节�
 
 父亲每次都把伞晾在门外。搬走那天，门外的地砖是干的。若只想表现天气，不必增加失踪阴谋。
 
-按需查阅[工作表](../../references/detail-ledger.md)。分析、候选改动与正文分开，只有作者确认后才能并入正式档案。
+按需查阅[工作表](../../references/detail-ledger.md)、[可见道具与空间转化](../../references/creative-knowledge/sources/media/screen-and-props.md)与[AI 漫剧可视化矩阵](../../references/creative-knowledge/sources/media/comic-drama-visualization.md)。分析、候选改动与正文分开，只有作者确认后才能并入正式档案。

@@ -1,4 +1,4 @@
-# 网文工坊 v1.0.0 · 知识库合集
+# 网文工坊 v1.1.0 · 知识库合集
 
 > 本文件由 tools/build_exports.py 自动生成。供各技能调用的网文 know-how。
 
@@ -596,6 +596,1318 @@ AI 写"三天后""五分钟后""两个月后""第二天"全凭手感，写到后
 - 伏笔回收 → `03_伏笔追踪.md`、`skills/review` 第3维
 - 人设一致/OOC → `skills/character`
 - "不闭环"哪些可留 → `human-texture.md`
+
+
+
+============================================================
+# 全球创作知识与专业术语索引（Creative Knowledge Index）
+
+- **适用范围**：`tance-mang/chinese-webnovel-skills` 全项目共享知识底座，服务 `profession`、`factcheck`、`world`、`globalize`、`dialogue`、`character`、`memory`、`continuity`、`micro-detail`、`script`、`narrative-logic`
+- **何时读**：需要查询现实职业/冷门职业、大学专业/课程/学科术语、跨国制度与职级、修仙/魔法/科幻/系统架空规则、方言与社会语层、或将专业信息转化为剧本/AI漫剧画面时，**先读本页再按需打开对应分片**
+- **数据时效**：入口与规则核对日 `2026-12-29`；具体法规、薪资、标准与专业目录需在写作时按 [retrieval/freshness.md](../references/creative-knowledge/retrieval/freshness.md) 动态核验
+- **权威源列表**：见机器可读注册表 [sources/sources.yaml](../references/creative-knowledge/sources/sources.yaml)
+
+> 本目录是共享知识库，**不新增重复的 `occupation` 技能**。技能职责边界：
+> `profession` 管“查与转化”，`factcheck` 管“核验外部主张”，`world` 管“构造虚构规则”，`continuity` 管“检查作品内一致性”。
+
+## 一、十二大一级知识领域总入口
+
+| 领域 | 入口文件 | 一句话说明 | 触发信号 | 时效与维护 | 默认权威源 |
+| --- | --- | --- | --- | --- | --- |
+| 现实职业 | [sources/cn/occupation.md](../references/creative-knowledge/sources/cn/occupation.md)、[sources/intl/global-classifications.md](../references/creative-knowledge/sources/intl/global-classifications.md) | 常见、冷门、新兴职业的职责、权限、标准与跨国定位 | 职业设定、岗位日常、冷门职业、职称职级 | 每年查新职业公示 | 人社部、OSTA、O*NET、BLS、ESCO |
+| 学科专业 | [sources/cn/education-and-disciplines.md](../references/creative-knowledge/sources/cn/education-and-disciplines.md)、[sources/academic/open-courses.md](../references/creative-knowledge/sources/academic/open-courses.md) | 学科→专业→课程→概念→研究方法五层拆解 | 大学专业、大三课表、硕博培养、校园文 | 每年 4–5 月查目录 | 教育部目录、UNESCO ISCED-F、NCES CIP |
+| 行业产业 | [sources/cn/standards-and-industry.md](../references/creative-knowledge/sources/cn/standards-and-industry.md) | 行业分类、上下游、监管机构与十类行业分流 | 商战、产业链、企业架构、统计口径 | 随标准/年鉴更新 | GB/T 4754、国家统计局、行业主管部门 |
+| 科学技术 | [sources/academic/terminology.md](../references/creative-knowledge/sources/academic/terminology.md)、[sources/academic/research-databases.md](../references/creative-knowledge/sources/academic/research-databases.md) | 审定术语、公式适用条件、预印本与同行评审区分 | 物理、化学、生物、计算机、航天、科研论文 | 按版本与发布日期 | 术语在线、IUPAC、MeSH、NIST、OpenAlex、arXiv |
+| 历史制度 | [sources/cn/law-and-public-service.md](../references/creative-knowledge/sources/cn/law-and-public-service.md)、[sources/cn/medicine-and-health.md](../references/creative-knowledge/sources/cn/medicine-and-health.md) | 中国法律、司法、卫健与公共服务制度边界（历史与当代分开） | 刑侦程序、诉讼流程、医院分级、古代官制 | 当代法规写前必查 | 国家法律法规数据库、最高法、卫健委 |
+| 修仙玄幻 | [sources/fiction/cultivation.md](../references/creative-knowledge/sources/fiction/cultivation.md) | 八维建模、市场共识参考阶梯、公版道教资源与防抄名红线 | 修仙、仙侠、玄幻、宗门、修仙工业化 | 规则模板稳定 | 公版文化资料与作者确认设定 |
+| 西幻魔法 | [sources/fiction/fantasy-magic.md](../references/creative-knowledge/sources/fiction/fantasy-magic.md) | 硬/软/混合魔法、代价限制反制、组织与货币 | 西幻、魔法学院、教会、骑士团 | 规则模板稳定 | 作者确认设定（标注 `fictional`） |
+| 科幻未来 | [sources/fiction/science-fiction.md](../references/creative-knowledge/sources/fiction/science-fiction.md) | 真实工程约束 vs 虚构参数、技术成熟度四档 | 硬科幻、月球基地、轨道延迟、脑机、AI | 查最新技术基线 | NASA/ESA、术语在线、NIST、arXiv |
+| 系统与异能 | [sources/fiction/system-and-infinite-flow.md](../references/creative-knowledge/sources/fiction/system-and-infinite-flow.md)、[sources/fiction/original-world-modeling.md](../references/creative-knowledge/sources/fiction/original-world-modeling.md) | 规则表、重置与继承、非线性原创体系与造词词根 | 系统流、无限流、规则怪谈、异能、原创体系 | 确认后冻结 | 作者确认设定（`project_only`） |
+| 跨国文化 | [sources/intl/us.md](../references/creative-knowledge/sources/intl/us.md)、[korea.md](../references/creative-knowledge/sources/intl/korea.md)、[japan.md](../references/creative-knowledge/sources/intl/japan.md)、[eu.md](../references/creative-knowledge/sources/intl/eu.md)、[uk.md](../references/creative-knowledge/sources/intl/uk.md)、[canada.md](../references/creative-knowledge/sources/intl/canada.md)、[other-regions.md](../references/creative-knowledge/sources/intl/other-regions.md) | 分国别职场、教育、医疗、司法、称谓与敬语 | 美国、韩国、日本、英国、加拿大、欧洲、新加坡、港澳台 | 每 2–3 年复查分类 | 各国官方劳工与教育机构 |
+| 语言方言 | [sources/cn/language-and-dialect.md](../references/creative-knowledge/sources/cn/language-and-dialect.md) | 四层语层模型、三点式方言法、语保工程与广西分区 | 方言、桂柳话、粤语、敬语、行业黑话、年代语 | 随词库复核 | 语保工程、地方志、高校语言学 |
+| 影视与漫剧 | [sources/media/screen-and-props.md](../references/creative-knowledge/sources/media/screen-and-props.md)、[sources/media/comic-drama-visualization.md](../references/creative-knowledge/sources/media/comic-drama-visualization.md) | 把抽象职业知识转成镜头、道具、屏幕UI、动作与短对白 | AI漫剧、短剧、分镜、服化道、可视化 | 写法模板稳定 | 剧组公开资料与现场流程 |
+
+## 二、规范与检索协议
+
+| 类别 | 文件 | 用途 |
+| --- | --- | --- |
+| 卡片规范 | [schemas/term-card.md](../references/creative-knowledge/schemas/term-card.md) · [term-card.schema.json](../references/creative-knowledge/schemas/term-card.schema.json) | 公共基础字段 + 九项方法论修正规则 |
+| 扩展卡 | [schemas/occupation-card.md](../references/creative-knowledge/schemas/occupation-card.md) · [discipline-card.md](../references/creative-knowledge/schemas/discipline-card.md) · [country-system-card.md](../references/creative-knowledge/schemas/country-system-card.md) · [fictional-rule-card.md](../references/creative-knowledge/schemas/fictional-rule-card.md) | 按类型扩展，避免硬套无关字段 |
+| 来源 Schema | [schemas/source-record.schema.json](../references/creative-knowledge/schemas/source-record.schema.json) | 校验 `sources/sources.yaml` |
+| 检索协议 | [retrieval/protocol.md](../references/creative-knowledge/retrieval/protocol.md) · [source-tiers.md](../references/creative-knowledge/retrieval/source-tiers.md) · [query-templates.md](../references/creative-knowledge/retrieval/query-templates.md) | 五步流程、L0–L3 深度、A/B/C/D 分级、检索式模板 |
+| 异常处理 | [retrieval/conflict-resolution.md](../references/creative-knowledge/retrieval/conflict-resolution.md) · [fallback.md](../references/creative-knowledge/retrieval/fallback.md) · [freshness.md](../references/creative-knowledge/retrieval/freshness.md) | 口径冲突处理、查不到六步降级、时效与复核 |
+
+## 三、一句话回答：我该去哪查
+
+| 我要写…… | 第一入口 | 配合工具 |
+| --- | --- | --- |
+| 某个中国职业到底干嘛 | [技能人才评价工作网（OSTA）](http://osta.mohrss.gov.cn/biaozhun.html) 查国家职业技能标准 | `python3 tools/knowledge_lookup.py --query "职业名" --country CN` |
+| 某个冷门/新兴中国职业 | 人社部《职业分类大典》+ 新职业公示 + 拆解组合 | [sources/cn/occupation.md](../references/creative-knowledge/sources/cn/occupation.md) |
+| 某个中国大学专业学什么 | 教育部最新本科专业目录 → 高校培养方案/MOOC 课程骨架 | [sources/cn/education-and-disciplines.md](../references/creative-knowledge/sources/cn/education-and-disciplines.md) |
+| 某个学科的标准中文名词 | [术语在线](https://www.termonline.cn/) | [sources/academic/terminology.md](../references/creative-knowledge/sources/academic/terminology.md) |
+| 美国的某个职业与薪资 | [O*NET OnLine](https://www.onetonline.org/) → [BLS OOH](https://www.bls.gov/ooh/) | [sources/intl/us.md](../references/creative-knowledge/sources/intl/us.md) |
+| 韩国职场与岗位说明 | [고용24 Work24](https://www.work24.go.kr/) + [KSCO/KECO](http://kssc.kostat.go.kr/) | [sources/intl/korea.md](../references/creative-knowledge/sources/intl/korea.md) |
+| 日本职场与岗位说明 | [job tag](https://shigoto.mhlw.go.jp/User/)（标注 JILPT 出处） | [sources/intl/japan.md](../references/creative-knowledge/sources/intl/japan.md) |
+| 欧洲/英/加/澳/新/港澳台 | [ESCO](https://esco.ec.europa.eu/en) / [ISCO-08](https://ilostat.ilo.org/methods/concepts-and-definitions/classification-occupation/) 及对应国家页 | [sources/intl/eu.md](../references/creative-knowledge/sources/intl/eu.md) 等 |
+| 修仙/西幻/科幻/系统规则 | 建模模板 + `status: fictional` + 内部一致性账本 | [sources/fiction/original-world-modeling.md](../references/creative-knowledge/sources/fiction/original-world-modeling.md) |
+| 某地地方方言 | [语保工程采录展示平台](https://zhongguoyuyan.cn/) + 地方志，三点式落笔 | [sources/cn/language-and-dialect.md](../references/creative-knowledge/sources/cn/language-and-dialect.md) |
+| AI 漫剧/短剧职业场景 | 镜头可见道具、屏幕 UI、流程交接与短对白 | [sources/media/comic-drama-visualization.md](../references/creative-knowledge/sources/media/comic-drama-visualization.md) |
+
+## 四、示例知识卡（区分通用卡与作品专属卡）
+
+- [cards/cn/cn-occ-0001-pet-funeral.md](../references/creative-knowledge/cards/cn/cn-occ-0001-pet-funeral.md)（`general` · 中国冷门职业）
+- [cards/intl/intl-occ-0001-us-forensic-roles.md](../references/creative-knowledge/cards/intl/intl-occ-0001-us-forensic-roles.md)（`general` · 美国法医岗位区分）
+- [cards/academic/acad-term-0001-biomedical-engineering.md](../references/creative-knowledge/cards/academic/acad-term-0001-biomedical-engineering.md)（`general` · 大学专业五层拆解）
+- [cards/fiction/fiction-rule-0001-industrial-cultivation.md](../references/creative-knowledge/cards/fiction/fiction-rule-0001-industrial-cultivation.md)（`project_only` · 修仙工业化虚构规则）
+- [cards/language/lang-cn-0001-guangxi-dialect-layers.md](../references/creative-knowledge/cards/language/lang-cn-0001-guangxi-dialect-layers.md)（`general` · 广西多方言区核对与三点式）
+
+## 五、维护节奏
+
+| 频率 | 检查项 |
+| --- | --- |
+| 每年 4–5 月 | 教育部《普通高等学校本科专业目录》年度增补与版本号 |
+| 每年 1–2 次 | 人社部新职业征集/公示及国家职业技能标准更新 |
+| 每年 | O*NET 数据库/API、BLS OOH、ESCO 增量版本 |
+| 每 2–3 年 | 韩国 KSCO/KECO、日本厚生劳动省职业分类与 job tag 改版 |
+| 每季度 | 抽查 `cards/` 中 10% 卡片的 `valid_to` 与来源可用性 |
+
+
+
+============================================================
+---
+id: acad-term-0001
+card_type: discipline
+term: 中国本科生物医学工程专业（大三能力分层框架）
+aliases: [Biomedical Engineering, BME, 082601]
+language: zh-CN
+country_region: CN
+domain: 学科专业
+subdomain: 工学 · 生物医学工程类
+status: real
+definition: 结合工程学原理与生命科学/医学需求的交叉本科专业；写作须区分学科门类、本科目录、单校培养方案、具体课程与专业概念五层，不可让大三学生天然精通临床执业或前沿博士课题。
+level: L2
+sources:
+  - title: 教育部 · 普通高等学校本科专业目录
+    authority: A
+    url: http://www.moe.gov.cn/jyb_xxgk/xxgk/neirong/fenlei/sxml_gdjy/gdjy_bkzysz/bkzysz_bkzyml/
+    checked_at: "2026-12-29"
+    supports: 确认生物医学工程属于工学门类本科专业（具体年度代码与增补以当年目录 PDF 为准）
+  - title: 全国科学技术名词审定委员会 · 术语在线
+    authority: A
+    url: https://www.termonline.cn/
+    checked_at: "2026-12-29"
+    supports: 查证医学影像、生物信号、传感器等规范中文术语
+  - title: 中国大学 MOOC
+    authority: B
+    url: https://www.icourse163.org/
+    checked_at: "2026-12-29"
+    supports: 参考常见核心课程骨架（单校培养方案仍需另查该校公开页面）
+confidence: medium
+confidence_reason: 分层框架与专业方向可靠，但未针对某一具体高校或某一入学年份核验官方培养方案与学分；具体课程表标为通用参考。
+valid_from: "2024-01-01"
+valid_to: "2027-12-31"
+misuse_risk: 把某校偏医疗器械方向的课表套用到偏生物材料院校；或让本科生直接具备执业医师临床处方/诊断权限。
+related_terms: [医学信号处理, 医学影像, 生物力学, 生物材料, NCES-CIP]
+author_approval: draft
+archive_scope: general
+discipline:
+  discipline_group: 工学（与医学、理学交叉）
+  major_catalog: 中国教育部《普通高等学校本科专业目录》（生物医学工程类）
+  courses: [通用参考：高等数学/大学物理/电路基础（低年级）, 通用参考：信号与系统/传感器与检测/解剖与生理基础（中高年级）, 方向差异：医学影像/生物材料/医疗仪器等按院校区分]
+  concepts: [采样频率与噪声, 信噪比, 生物相容性, 传感器标定]
+  research_methods: [对照实验, 误差分析, 文献综述, 合规伦理认知（涉及人体/动物实验须审批）]
+  units_or_formulas: [电压 V / 频率 Hz / 采样率 SPS（具体阈值须查教材或标准）]
+  applicability_conditions: 仅用于说明中国大陆普通本科大三学生的合理知识边界；不构成具体院校官方课表，也不授予临床诊疗资格。
+---
+
+# 中国本科生物医学工程（大三五层拆解示范）
+
+- **适用范围**：校园文、科研起步线、医工交叉背景人物（`archive_scope: general`）
+- **何时读**：描写生物医学工程或同类交叉学科大学生能做什么、在学什么课程时
+- **数据时效**：核对日 `2026-12-29`；落笔指定学校时必须复核该校教务处公开培养方案
+- **权威源列表**：[教育部本科专业目录](http://www.moe.gov.cn/jyb_xxgk/xxgk/neirong/fenlei/sxml_gdjy/gdjy_bkzysz/bkzysz_bkzyml/) · [术语在线](https://www.termonline.cn/) · [中国大学 MOOC](https://www.icourse163.org/)
+
+
+
+============================================================
+---
+id: cn-occ-0001
+card_type: occupation
+term: 宠物殡葬师（宠物无害化/告别服务从业者）
+aliases: [宠物善终师, 宠物火化服务人员]
+language: zh-CN
+country_region: CN（各省市环保与动物防疫监管差异较大）
+domain: 现实职业
+subdomain: 冷门与新兴生活服务
+status: disputed
+definition: 为离世伴侣动物提供遗体接运、清洁告别与合规无害化火化对接等服务的人员；具体标准称谓、环保审批与资质要求须按故事所在城市与年份逐地核实。
+level: L2
+sources:
+  - title: 人力资源和社会保障部（职业分类与新职业公示总入口）
+    authority: A
+    url: https://www.mohrss.gov.cn/
+    checked_at: "2026-12-29"
+    supports: 需在最新大典及年度新职业公示中核对该称谓是否已正式单列
+  - title: 技能人才评价工作网 · 国家职业技能标准系统
+    authority: A
+    url: http://osta.mohrss.gov.cn/biaozhun.html
+    checked_at: "2026-12-29"
+    supports: 核查是否已发布独立国家职业技能标准（目前示例未查证具体标准号，标待核）
+confidence: medium
+confidence_reason: 常见行业称谓真实存在，但全国统一职业标准编号、地方环保与动物无害化处置细则尚未逐城核对原文，故 status 标 disputed/待核。
+valid_from: "2022-01-01"
+valid_to: "2027-12-31"
+misuse_risk: 容易虚构不存在的“国家级统一宠物殡葬师执业证号”，或忽视各地环保、选址与无害化处理监管差异。
+related_terms: [动物无害化处理, 宠物医院交接, 环保审批]
+author_approval: draft
+archive_scope: general
+occupation:
+  duties: [遗体接运与信息核对, 清洁整理与告别仪式协助, 对接具备合规条件的无害化处置设施或记录留存]
+  authority_limits: [不能出具人类或法定动物疫病强制检测结论, 不能替代环保或农业农村部门发放场地许可]
+  workflow: [预约登记 → 上门或门店交接 → 遗体状态与主人确认 → 告别流程 → 合规无害化火化或转运记录 → 骨灰/纪念物交还]
+  tools: [冷藏转运箱, 一次性手套与消毒用品, 交接确认单, 温控与记录台账]
+  environment: 需注意安静隔音、气味控制与居民区距离等现实限制（具体距离标准待当地法规核实）
+  qualifications: 各地监管口径不一，落笔前须核实当地是否要求营业执照经营范围、环评或无害化资质对接，勿编造全国统一证书编号
+  ranks: 多为小微门店或连锁品牌内部岗位分工（接待/礼仪/操作/店长），无统一法定职称序列
+  risks_taboos: [私自土葬或违规露天焚烧风险, 混淆个体户代烧与合规无害化设施, 遗体/骨灰错配纠纷]
+  handoffs: [宠物医院急诊/住院部交接单, 合作无害化处置中心转运签收]
+  shop_talk: [“先把芯片号和登记单对一遍。”, “单炉还是拼炉，签字栏写清。”]
+  role_frictions: [家属情感节奏慢、门店排期与设备周转快、社区居民对气味与选址的担忧]
+  misconceptions: [× 随意租个车库就能挂牌点火, × 有统一国家资格证号（未核实不得硬写）]
+---
+
+# 宠物殡葬师（示范卡 · 待当地细则复核）
+
+- **适用范围**：当代中国城市生活服务/冷门职业题材参考（`archive_scope: general`）
+- **何时读**：描写伴侣动物善终、冷门服务业创业或医院—门店交接冲突时
+- **数据时效**：核对日 `2026-12-29`；写作前须复核故事所在省市的环保、市场监管与动物无害化规定
+- **权威源列表**：[人社部](https://www.mohrss.gov.cn/) · [OSTA 标准查询](http://osta.mohrss.gov.cn/biaozhun.html)
+
+> 本卡按 [../../schemas/term-card.md](../references/creative-knowledge/schemas/term-card.md) 示范“查冷门职业时区分已证实工作流程与待核地方监管”，未编造任何标准编号、距离米数或统一证书。
+
+
+
+============================================================
+---
+id: fiction-rule-0001
+card_type: fictional_rule
+term: 灵脉工坊“炉压配额制”（修仙工业化示例规则）
+aliases: [灵压配额, 炉压法则]
+language: zh-CN
+country_region: fictional-realm
+domain: 修仙玄幻
+subdomain: 修仙工业化规则示例
+status: fictional
+definition: 【仅作示例的作品虚构规则】将炼气期至筑基期弟子视为灵压供能节点，按工坊日产配额分配精炼灵液；超负荷提取会留下不可逆经脉脆化，从而将修仙境界冲突转化为产能、工伤与配额垄断冲突。
+level: L2
+sources:
+  - title: 原创架空建模示例（非现实来源）
+    authority: A
+    url: ""
+    checked_at: "2026-12-29"
+    supports: 作者虚构世界观演示，遵循 fictional-rule-card 12 字段结构
+confidence: high
+confidence_reason: 该规则为示例作品的内部虚构设定，不声称任何现实存在或行业标准。
+valid_from: "story-canon-v1"
+valid_to: "story-canon-v1"
+misuse_risk: 绝不可混入通用现实职业库（archive_scope 必须为 project_only）；一旦确认，后续章节不能无代价超负荷产灵液。
+related_terms: [cultivation, 灵脉枯竭, 反制装置]
+author_approval: draft
+archive_scope: project_only
+fictional_rule:
+  setting_id: W-IND-01
+  scope: 示范作品《炉潮》东区灵工坊（炼气期至金丹期监管范围）
+  rule: 工坊主炉每日最多稳定输出定额灵液；每名值守者需按班次录入炉压读数，连续超限两次即触发强制降压停炉。
+  trigger: 炉压表越过警戒线并持续超过一炷香时间
+  cost: 超额提取导致值守者经脉脆化（短期不可逆，需昂贵温和丹剂调养）及灵石损耗翻倍
+  limit: 低阶工坊无法跳过冷却周期连续炼制高阶丹药，且不能凭口头命令绕过物理泄压阀
+  counter: 篡改读数纸可暂时欺骗监工，但无法欺骗物理阀口；泄压雾气凝霜会留下可被查验的外部痕迹
+  exception: 若接入双倍冷却阵槽，可临时延长一次峰压窗口，但须提前在工坊维修单上留痕
+  evidence_in_story: 示例第1章：值守员宁可扣薪也要拉下泄压闸，随后发现邻炉的记录纸被人改过时间
+  first_used: 示例第1章
+---
+
+# 修仙工业化示例卡（`project_only`）
+
+- **适用范围**：仅作 `fictional_rule` 12 字段示范，不属于通用现实知识（`archive_scope: project_only`）
+- **何时读**：设计修仙工业化、魔法工厂或规则型架空经济冲突时参考结构
+- **数据时效**：示范卡 `2026-12-29`
+- **权威源列表**：无外部现实权威源（`status: fictional`）
+
+> 提示：正式写书时请复制为你的作品档案条目，经作者确认后再标 `author_approval: confirmed`。
+
+
+
+============================================================
+---
+id: intl-occ-0001
+card_type: occupation
+term: 美国法医病理学家 vs 法医科学技师 vs 验尸官
+aliases: [Forensic Pathologist, Medical Examiner, Coroner, Forensic Science Technician]
+language: en-US
+country_region: US（各州与各县司法制度差异显著）
+domain: 跨国文化
+subdomain: 法医学与司法协作
+status: real
+definition: 美国死亡调查与物证分析涉及多类不同岗位：法医病理学家属执业医师，医学验尸官与验尸官制度随州县而异，法医科学技师负责现场与实验室检材分析而非作出医师诊断。
+level: L2
+sources:
+  - title: US BLS Occupational Outlook Handbook - Forensic Science Technicians
+    authority: A
+    url: https://www.bls.gov/ooh/life-physical-and-social-science/forensic-science-technicians.htm
+    checked_at: "2026-12-28"
+    supports: 法医科学技师负责证据采集、记录与实验室分析的美国全国职业概述
+  - title: O*NET OnLine
+    authority: A
+    url: https://www.onetonline.org/
+    checked_at: "2026-12-29"
+    supports: 按具体岗位检索任务、工具与教育背景的入口
+confidence: high
+confidence_reason: 岗位置换与州县区分依据美国劳工统计局公开框架及常见制度边界；写到具体州法或任免程序时须补查该州法典。
+valid_from: "2025-01-01"
+valid_to: "2027-12-31"
+misuse_risk: 容易受美剧影响，让物证技师直接宣布死因与案情定性，或忽视 Medical Examiner 与选举产生 Coroner 的州县区别。
+related_terms: [ISCO-08, chain-of-custody, state-jurisdiction]
+author_approval: draft
+archive_scope: general
+occupation:
+  duties: [技师：勘查、拍照、封存与实验室分析, 法医病理学家：尸检与医学死因评估]
+  authority_limits: [物证技师无权单独签发死亡证明或宣布犯罪定性, Coroner 是否须具备医学学位取决于所在州/县制度]
+  workflow: [现场保护与封条登记 → 证据链交接（chain of custody）→ 实验室检测或尸检 → 书面报告供检控/法院评估]
+  tools: [物证袋与编号封条, 交接登记表, 现场比例尺与拍摄记录]
+  environment: 犯罪现场与实验室/解剖室物理隔离，严格记录接触人员
+  qualifications: 按具体州、县与实验室认证要求核实，勿把一州制度推广至全美
+  ranks: 属于不同雇佣与资格系统（警局技术岗 / 郡县办公机构 / 执业医师），不是同一条升职阶梯
+  risks_taboos: [证据链中断导致可采性争议, 跨州误写管辖权限]
+  handoffs: [警探/现场警员 → 技师/验尸机构 → 检察官办公室]
+  shop_talk: [“封条号对不上，这份检材我不能入库。”, “我只能告诉你检测到了什么，怎么定性归那边。”]
+  role_frictions: [警探追时效破案，实验室守质控与排期，检方关心证据能否在法庭站稳]
+  misconceptions: [× 技师同时干完抓捕、审讯与尸检, × 全美国所有郡都叫 Medical Examiner 且都是医生]
+---
+
+# 美国法医相关岗位区分（示范卡）
+
+- **适用范围**：当代美国悬疑/刑侦/跨国对比写作（`archive_scope: general`）
+- **何时读**：角色涉及美国法医、验尸官、物证技师或中美法医权限对比时
+- **数据时效**：核对日 `2026-12-29`；具体州法与薪资须查对应州官方网站与当年 BLS OOH
+- **权威源列表**：[BLS OOH](https://www.bls.gov/ooh/life-physical-and-social-science/forensic-science-technicians.htm) · [O*NET OnLine](https://www.onetonline.org/)
+
+
+
+============================================================
+---
+id: lang-cn-0001
+card_type: dialect_language
+term: 广西多方言区核对与三点式对白规范
+aliases: [桂柳话, 白话, 壮语, 平话, 方言语层]
+language: zh-CN
+country_region: CN-GX（必须落实到具体市县与家庭语言背景）
+domain: 语言方言
+subdomain: 西南官话 / 粤语 / 少数民族语言区分
+status: real
+definition: 广西省内存在多种不同语系与方言片区，写广西角色前必须先确认具体城市、片区、年龄与家庭语境，严禁混用；对白仅取称呼词、语气词、1 个句式三点点染，旁白保持通用书面语。
+level: L2
+sources:
+  - title: 中国语言资源保护工程采录展示平台
+    authority: A
+    url: https://zhongguoyuyan.cn/
+    checked_at: "2026-12-29"
+    supports: 核对具体县市调查点的方言归属、语音与词汇记录（部分数据需注册）
+confidence: medium
+confidence_reason: 多方言并存与三点式写作方法可靠；具体某市县某个词的读音与普遍性须在写前于语保平台或地方志复核，不得凭网络段子概括全区。
+valid_from: "2020-01-01"
+valid_to: "2028-12-31"
+misuse_risk: 把桂柳话、南宁/梧州白话与壮语混写在同一角色身上，或写成整段难读且带笑料刻板印象的方言。
+related_terms: [叙述语层, 人物语层, 地域语层, 社会语层]
+author_approval: draft
+archive_scope: general
+dialect_language:
+  variety: 多片区核对模板（西南官话桂柳片 / 粤语白话 / 壮语 / 平话等，不可混用）
+  subregion: 写前必填：具体城市/县区 + 城乡 + 家庭语言
+  phonology_notes: 若涉及调值或入声差异，写作仅以可读汉字微调语感，禁止在小说正文堆砌国际音标或脚注
+  lexical_examples: [核对提示：桂柳话常见语气词如“咯”“咧”“啵”与疑问简收“没”；具体词形须按当地县志与受访年龄核实]
+  pragmatics: 仅作为角色生活坐标与亲疏转换标识，禁止用于制造“土/笨”的刻板笑料
+  speaker_constraints: 区分年龄（老一辈/年轻人普通话混用）、教育与对外沟通场景（对客户与对家人不同）
+---
+
+# 广西具体城市方言核对示范卡
+
+- **适用范围**：涉及广西城市或双语/多方言区背景的小说、剧本与对白（`archive_scope: general`）
+- **何时读**：给广西或华南/西南多方言区角色配置说话指纹时
+- **数据时效**：核对日 `2026-12-29`
+- **权威源列表**：[中国语言资源保护工程采录展示平台](https://zhongguoyuyan.cn/)（备用 [service.zhongguoyuyan.cn](https://service.zhongguoyuyan.cn/)）
+
+> **写法自检**：拿掉方言词后句子仍要通顺；整段对话每 3–4 句出现 1–2 个经核实的地域点染词即可，旁白保持干净书面汉语，对话统一使用弯引号 `“”`。
+
+
+
+============================================================
+# 资料冲突处理协议
+
+- **适用范围**：多个来源对同一职业、薪资、标准、法规、学术概念或历史年代给出不同答案时
+- **何时读**：交叉核对发现数字不一致、称谓冲突或地区制度打架时
+- **数据时效**：规范核对日 `2026-12-29`
+- **权威源列表**：[source-tiers.md](../references/creative-knowledge/retrieval/source-tiers.md)
+
+## 一、先查口径差异，再下判断
+
+遇到两个来源结论不同，禁止简单取平均值或静默选其中一个。依次比对六项口径：
+
+1. **国家/地区与司法辖区**：如美国各州法医（Medical Examiner vs Coroner）制度不同；中国不同省市对宠物殡葬的环保与无害化监管口径不同。
+2. **年份与版本**：如教育部 2024/2025/2026 本科专业目录差异、新旧法规修订前后。
+3. **统计口径**：薪资是**税前还是税后、月薪还是年包、基本工资还是含绩效奖金、中位数还是均值、样本来源是官方统计还是招聘挂牌价**。
+4. **组织类型与规模**：如韩国财阀/传统大厂与 IT 初创公司的职级体系差异。
+5. **证据等级**：A 级标准与 C 级个人帖冲突时，先标明“规定要求”与“一线执行体验”的区别，而非直接否定其中一方。
+6. **学术状态**：教科书共识、同行评审新研究与尚未复核的 arXiv 预印本分别标明。
+
+## 二、冲突输出模板
+
+- **冲突项**：简述哪两个数值/说法不一致。
+- **来源 A（等级 / 地区 / 日期 / 口径）**：结论摘要 + URL。
+- **来源 B（等级 / 地区 / 日期 / 口径）**：结论摘要 + URL。
+- **差异原因判断**：口径差异 / 地区差异 / 版本更替 / 真实学术争议 / 来源存疑。
+- **写作采用建议**：说明当前故事地区与年代更适合哪一项；若仍无法裁决，标为 `disputed` / `待核实`，交由作者拍板。
+
+
+
+============================================================
+# 查不到时的六步降级协议与防编造红线
+
+- **适用范围**：冷门职业、新兴岗位、不存在的证书、无联网环境或目标网站访问失败时
+- **何时读**：检索返回为空、接口超时、缺少 API Key 或找不到可靠出处时
+- **数据时效**：规范核对日 `2026-12-29`
+- **权威源列表**：[../sources/sources.yaml](../references/creative-knowledge/sources/sources.yaml)
+
+## 一、六步降级链
+
+1. **换关键词**：尝试官方标准名、旧称、英文/日文/韩文原名、缩写、上位分类和相邻岗位。
+2. **换来源**：从综合职业目录转向行业标准、国家法规库、大学课程大纲、专业协会或官方新闻稿。
+3. **拆分复合问题**：把罕见复合岗位拆为已知职责模块分别检索（例如“深海采矿工程师” → “采矿工程” + “潜水器/海洋工程作业”），并注明是**组合推导**。
+4. **降低确定性**：只保留已证实部分，其余明确标注“待核实”，在正文中使用留白或模糊表述，**不编精确数值和证书编号**。
+5. **经作者确认转为虚构建模**：若剧情需要现实不存在的职业、机构或资格，经作者同意后按 [../schemas/fictional-rule-card.md](../references/creative-knowledge/schemas/fictional-rule-card.md) 建卡，标记 `status: fictional`、`archive_scope: project_only`。
+6. **记录失败**：保存检索词、失败原因（无结果 / 超时 / 需鉴权 / 地区限制）、缺失信息与替代入口，方便下次复查。
+
+## 二、绝对红线
+
+- **严禁编造**网址、机构名称、职业技能标准编号、法规条文号、论文标题/DOI、薪资数字、真实证书或不存在的 API。
+- 未核实或 `confidence: low` 的信息**不得写入正文充当客观事实**，也不得以“借角色传闻说出”绕开核查。
+- 遇到诸如“帮我查某不存在证书的报考流程”时，**必须明确回答未在官方渠道查到该证书**，不得顺着用户预设编造发证机构或编号。
+
+
+
+============================================================
+# 资料时效与复核机制
+
+- **适用范围**：`references/creative-knowledge/sources/sources.yaml` 及 `cards/` 下的全部卡片
+- **何时读**：引用法规、薪资、行业政策、专业目录、API 文档或定期维护知识库时
+- **数据时效**：规范核对日 `2026-12-29`
+- **权威源列表**：[../sources/sources.yaml](../references/creative-knowledge/sources/sources.yaml)
+
+## 一、时效分类
+
+| 类型 | 典型内容 | 建议复核周期 | 过期处理 |
+| --- | --- | --- | --- |
+| 高度易变 | 薪资区间、招聘门槛、在行新规、平台签约政策、新职业公示、API 版本与条款 | 月度或季度 | 写作前重新核查，不直接引用旧缓存 |
+| 年度更新 | 本科专业目录、BLS OOH、O*NET 数据库、ESCO 增量版本 | 每年（教育目录关注 4–5 月） | 核对新旧版本号差异 |
+| 中低频变动 | 韩国 KSCO/KECO、日本 job tag、国家职业分类大典、ISO/ISCO | 每 2–3 年或事件驱动 | 检查官方是否启动修订（如 ISCO-08 修订进展） |
+| 长期稳定 | 基础物理/化学定义、历史官制（须标朝代）、架空建模模板 | 仅在学术定论修正或发现错漏时 | 保持版本记录 |
+
+## 二、卡片复核要求
+
+- 每张卡片须填写 `valid_from` / `valid_to`（架空卡可填 `story-canon`）与来源 `checked_at`（`YYYY-MM-DD`）。
+- 故事发生年代早于现行法规时，**必须按历史时期核对**，避免用 2026 年的新职业或新法条穿越回 2005 年。
+- 维护者每季度随机抽查 `cards/` 中 10% 的卡片链接与内容有效性。
+
+
+
+============================================================
+# 五步自动检索与核验流程
+
+- **适用范围**：`profession`、`factcheck` 及需要外部现实资料支撑的其他技能
+- **何时读**：收到职业、专业、学科、跨国制度、方言或事实核查请求时
+- **数据时效**：规范核对日 `2026-12-29`
+- **权威源列表**：[../sources/sources.yaml](../references/creative-knowledge/sources/sources.yaml)
+
+## 一、五步检索流程
+
+1. **识别任务**：确认领域、国家/地区、故事年代、角色重要性、输出体裁（小说 / 短剧 / 影视剧本 / AI漫剧 / 非虚构文章）。
+2. **选择深度（L0–L3）**：按下方表格给出建议（作者可随时覆盖）；**遇到医疗、法律、工程安全、现实机构权限、具体数字与现行政策时，强制提高核验深度**。
+3. **路由来源**：按 [../sources/sources.yaml](../references/creative-knowledge/sources/sources.yaml) 与 [query-templates.md](../references/creative-knowledge/retrieval/query-templates.md) 选择对应国家/领域的 A/B 级源；C 级源仅作体验与行话补充。
+4. **提取并交叉核对**：抽取定义、职责、权限边界、流程、工具、数字、适用日期；同一源的转载不算独立来源；若冲突则执行 [conflict-resolution.md](../references/creative-knowledge/retrieval/conflict-resolution.md)；若查不到则执行 [fallback.md](../references/creative-knowledge/retrieval/fallback.md)。
+5. **生成交付物**：分别输出可写内容、术语卡（符合 [../schemas/term-card.md](../references/creative-knowledge/schemas/term-card.md)）、来源与查证日、待核清单。**只有作者明确确认后，才写入通用库或作品专属档案。**
+
+## 二、L0–L3 检索深度（仅代表投入深度，不是质量等级）
+
+| 级别 | 建议用途 | 高风险例外 | 最低交付 |
+| --- | --- | --- | --- |
+| **L0 氛围级** | 路人、背景板、一句话带过 | 医疗、法律、安全、具体数字、现实机构权限**不得跳过核查** | 职业/身份称谓 + 1 个可观察细节；默认不做深度检索 |
+| **L1 术语级** | 配角、短场景、功能性角色（≥3 场独立台词） | 同上 | 基础定义 + 3–8 个可靠术语 + 1 个真实流程/场景节点 |
+| **L2 流程级** | 主角职业、关键配角、推动转折的剧情线 | 同上 | 职责、权限边界、工作流程、工具、风险禁忌、交接冲突、权威来源交叉核验（按事实类型选源，不强制社区帖） |
+| **L3 专家级** | 整本书以此行业/学科为核心舞台 | 同上 | L2 + 一手资料/权威教材或专业访谈 + 争议点与外行误区审查 |
+
+## 三、联网状态透明规则
+
+- 有联网工具或通过 `python3 tools/knowledge_lookup.py --live` 实查时：记录 URL、标题、适用地区/日期、查证日 `YYYY-MM-DD`。
+- 无联网条件或请求失败时：明确输出“未联网核实 / 未能访问来源”，列出建议检索式与待核项，严禁假装已核查。
+
+
+
+============================================================
+# 分领域检索式模板
+
+- **适用范围**：联网检索与 `knowledge_lookup.py` 辅助查询
+- **何时读**：执行 [protocol.md](../references/creative-knowledge/retrieval/protocol.md) 第 3 步“路由来源”时
+- **数据时效**：核对日 `2026-12-29`
+- **权威源列表**：[../sources/sources.yaml](../references/creative-knowledge/sources/sources.yaml)
+
+| 任务 | 推荐检索式（替换 `<>` 内容） | 期望级别 |
+| --- | --- | --- |
+| 中国职业分类 | `site:mohrss.gov.cn "职业分类大典" <职业名>` 或 `site:osta.mohrss.gov.cn <职业名>` | A |
+| 中国职业技能标准 | `site:osta.mohrss.gov.cn <职业名> 国家职业技能标准` | A |
+| 中国新职业 | `site:mohrss.gov.cn 新职业 <年份或关键词>` | A |
+| 中国大学专业目录 | `site:moe.gov.cn 普通高等学校本科专业目录 <专业名>` | A |
+| 中国学科标准术语 | `site:termonline.cn <学科名> <概念名>` | A |
+| 中国行业分类标准 | `site:openstd.samr.gov.cn GB/T 4754 <行业名>` | A |
+| 中国现行法律法规 | `site:flk.npc.gov.cn <法规或罪名关键词>` | A |
+| 大学课程骨架 | `site:<目标高校域名> <专业名> 培养方案 课程设置` 或 `site:icourse163.org <课程名>` | B |
+| 美国职业任务与技能 | `site:onetonline.org <occupation> tasks skills` | A |
+| 美国薪资与就业展望 | `site:bls.gov/ooh <occupation>` | A |
+| 欧盟多语种职业 | `site:esco.ec.europa.eu <occupation>` | A |
+| 日本职业信息 | `site:shigoto.mhlw.go.jp <職業名>` | A |
+| 韩国职业辞典与分类 | `site:work24.go.kr <직업명>` 或 `site:kssc.kostat.go.kr <분류명>` | A |
+| 科学/工程/化学术语 | `site:goldbook.iupac.org <term>` / `site:nist.gov <term>` / `site:nlm.nih.gov/mesh <term>` | A |
+| 综述与学术前沿 | `<领域> review systematic <年份>`（OpenAlex / Crossref / PubMed / arXiv） | B |
+| 中国方言与语区 | `site:zhongguoyuyan.cn <地名或方言名>` 或 `<市县名> 方言志 <词汇>` | A/B |
+| 一线体验与行话补充 | `<职业名> 一天 工作流程 交接 痛点`（仅作 C 级体验补充，不得单独证事实） | C |
+
+> **小提示**：写中国冷门岗位时，若 A 级源无直接词条，可同时搜“<行业监管部门> <管理办法>”+ 拆解成相邻工种。
+
+
+
+============================================================
+# 资料来源等级（A / B / C / D）
+
+- **适用范围**：所有现实职业、学科、制度、语言与事实核查引用
+- **何时读**：判断某条搜索结果或资料能否支撑结论、是否需要交叉验证时
+- **数据时效**：规范核对日 `2026-12-29`
+- **权威源列表**：[../sources/sources.yaml](../references/creative-knowledge/sources/sources.yaml)
+
+| 等级 | 来源类型 | 可支持的结论 | 不可独自支撑的结论 |
+| --- | --- | --- | --- |
+| **A** | 主管部门、法律法规、国家/国际标准、官方统计、原始数据库（如人社部、OSTA、教育部、O*NET、BLS、ESCO、ISCO） | 定义、法定资格、制度框架、统计口径、官方标准 | 职场日常情绪、非正式潜规则 |
+| **B** | 高校、公立医院、研究机构、专业学会、同行评审研究、开放教材（如术语在线配合学会、PubMed、OpenStax、NIST、MIT OCW、大百科） | 专业概念解释、知识结构、研究结论、实践框架 | 替代现行地方法规效力、把预印本当学术共识 |
+| **C** | 一线从业者访谈、招聘 JD 样本、行业媒体、社区问答、纪实纪录片 | 工作节奏体验、常见抱怨、沟通习惯、日常冲突素材 | 法定权限、标准编号、刑期阈值、权威统计数据 |
+| **D** | 无出处转载、营销软文、AI 生成内容、匿名传言、未注明来源的百科镜像 | 仅作为查找原始出处的线索 | 任何客观事实或正文确定性断言 |
+
+## 独立来源判定
+
+- 同一份公告或报告被十家媒体转载，**只算一个独立来源**。
+- arXiv 等预印本在注明“未经同行评审”后按 B 级待复核资料使用，不得与正式刊发共识混为一谈。
+- 涉及存在争议的主张（如行业标准过渡期、学界未定论假说），并列记录争议各方与适用范围，不强行合并为单一结论。
+
+
+
+============================================================
+# 国家与地区制度卡规范
+
+- **适用范围**：跨国题材、海外背景迁移、留学生/跨国公司剧情（`card_type: country_system`）
+- **何时读**：角色跨国活动、涉及美/韩/日/欧/英/加/澳/新/港澳台职场、教育、医疗、司法或称谓时
+- **数据时效**：模板核对日 `2026-12-29`
+- **权威源列表**：[sources/intl/global-classifications.md](../references/creative-knowledge/sources/intl/global-classifications.md) 及各地区专页
+
+## 一、八模块档案
+
+| 模块 | 记录重点 |
+| --- | --- |
+| 基础信息 | 国家、地区/州/省、城市、语言、故事年代、季节与地理环境 |
+| 教育 | 学制、学位、入学途径、校园组织、专业与实习路径 |
+| 职场 | 雇佣关系（如美国 at-will / 工会）、职级体系、工时、晋升与离职（标注公司类型） |
+| 医疗 | 保险/付费顺序、急诊分诊、家庭医生/转诊、机构层级 |
+| 法律与公共服务 | 警务权限、司法程序、行政机关边界、地区差异 |
+| 生活文化 | 家庭结构、节日、饮食、租住、交通、支付习惯 |
+| 语言与称谓 | 敬语阶、亲疏距离、职场称呼、姓名顺序、语域切换 |
+| 资料时效 | 政策生效日、来源链接、查证日期、适用范围 |
+
+## 二、反单一化红线
+
+- 禁止把“欧美”当成一个制度。
+- 禁止把某一家韩国财阀或日本老牌制造业的职级顺序写成全国法定阶梯。
+- 翻译的是**社会位置与制度约束**，不是字面直译职业名称。
+
+
+
+============================================================
+# 学科与课程卡扩展规范
+
+- **适用范围**：大学专业、课程设置、学科概念与科研方法（`card_type: discipline`）
+- **何时读**：写校园文、学霸文、高校实验室、医学/理工/人文专业人物或审校专业术语时
+- **数据时效**：模板核对日 `2026-12-29`；具体培养方案以对应学校与入学年份为准
+- **权威源列表**：[sources/cn/education-and-disciplines.md](../references/creative-knowledge/sources/cn/education-and-disciplines.md)、[sources/academic/open-courses.md](../references/creative-knowledge/sources/academic/open-courses.md)
+
+## 一、五层分离原则
+
+学科、专业、课程、概念和研究方法必须分开建模，不得因为角色“读某专业”就默认其掌握全部前沿知识：
+
+| 层级 | 示例 | 主要核查源 |
+| --- | --- | --- |
+| 学科分类 | 工学、理学、医学、社会科学 | 教育部学科门类、UNESCO ISCED-F |
+| 专业分类 | 生物医学工程、计算机科学与技术 | 教育部本科/职教/研究生目录、NCES CIP |
+| 具体课程 | 数据结构、信号与系统、病理学 | 高校公开培养方案、中国大学 MOOC、MIT OCW |
+| 知识概念 | TCP 拥塞控制、细胞凋亡、贝叶斯推断 | 术语在线、OpenStax、MeSH、IUPAC、NIST |
+| 研究方法 | 实验设计、样本选择、统计检验、同行评审 | 课程大纲、研究方法教材、权威期刊论文 |
+
+## 二、建模前必问四项
+
+1. **国家/地区**：中美欧课程节奏与学位结构不同。
+2. **院校类型**：研究型大学、应用型本科、高职专科或医学院校差异明显。
+3. **学位层次与年级**：大一通识、大三专业核心、硕士开题与博士独立课题能掌握的深度不同。
+4. **入学年份**：专业目录与课程会年度调整。
+
+## 三、红线
+
+- 资料不足时提供**通用可替换课程方案**并标注待核实，**严禁编造某所真实大学的官方课表、学分或培养方案编号**。
+- 抽象概念卡不强制填写职业类的“物件/禁忌”，改填 `units_or_formulas`（单位与适用公式）和 `applicability_conditions`（成立条件）。
+
+
+
+============================================================
+# 架空设定统一规则卡（12 字段）
+
+- **适用范围**：修仙、玄幻、西幻、硬/软科幻中的虚构参数、系统流、无限流、异能与完全原创世界规则（`card_type: fictional_rule`）
+- **何时读**：新增或修订影响剧情因果、资源、胜负或解谜的世界规则时
+- **数据时效**：模板核对日 `2026-12-29`
+- **权威源列表**：属于作者虚构设定，默认 `archive_scope: project_only`，不冒充现实来源
+
+## 一、十二字段规则表
+
+| 字段 | 说明 |
+| --- | --- |
+| `setting_id` | 作品内唯一规则编号（如 `W-R01`、`SYS-03`） |
+| `status` | `fictional` / `inspired-by-real` / `real`（混用时拆开两条记录） |
+| `scope` | 适用世界、地区、组织、人群与时间 |
+| `rule` | 规则的准确描述（无歧义，可执行检查） |
+| `trigger` | 触发条件 |
+| `cost` | 资源消耗、寿命/精神/社会代价 |
+| `limit` | 能力边界与明确做不到的事 |
+| `counter` | 反制方式或失效条件 |
+| `exception` | 例外情况及前置原因（禁止临时开挂补洞） |
+| `evidence_in_story` | 作品内哪一章通过什么可观察事件证明了该规则 |
+| `author_approval` | `draft` / `pending` / `confirmed` / `discarded` |
+| `first_used / last_checked` | 首次使用章节与最近核对日期 |
+
+## 二、与现实资料的关系
+
+- 现实制度（职称、军衔、官阶、学位等）只是**可选灵感模板**，允许无等级、非线性或完全原创的体系。
+- 涉及真实物理/医学约束的科幻参数应另建 `status: real` 核查条目；作者设定的数字标 `fictional`，一旦确认就交给 `continuity` 检查全书前后一致。
+
+
+
+============================================================
+# 职业卡扩展与场景转化协议
+
+- **适用范围**：现实职业、冷门职业、新兴职业与跨国岗位卡片（`card_type: occupation`）
+- **何时读**：建立或审校职业卡、把职业资料转为人物小传或工作场景时
+- **数据时效**：模板核对日 `2026-12-29`
+- **权威源列表**：中国见 [sources/cn/occupation.md](../references/creative-knowledge/sources/cn/occupation.md)，跨国见 [sources/intl/global-classifications.md](../references/creative-knowledge/sources/intl/global-classifications.md)
+
+## 一、职业专属扩展字段
+
+| 字段 | 写什么 | 避免什么 |
+| --- | --- | --- |
+| 职责 (`duties`) | 日常必须交付的工作结果 | 把整个行业的目标算在一个岗位头上 |
+| 权限 (`authority_limits`) | 有权决定什么、无权决定什么、须向谁报批 | 让实习生宣布判决、让助理独自签死因 |
+| 流程 (`workflow`) | 3–6 个关键节点与时间压力 | 只写名词没有动作顺序 |
+| 物件 (`tools`) | 证件、表单、系统界面、防护装具、仪器 | 空泛“高科技设备” |
+| 风险与禁忌 (`risks_taboos`) | 签字责任、法规底线、常见事故后果 | 凭空编造罪名或罚则 |
+| 交接 (`handoffs`) | 与上下游岗位之间传递什么材料、卡在哪个确认点 | 一人包办所有科室/部门 |
+| 行话与真实分歧 (`shop_talk` / `role_frictions`) | 交接时的口语、不同岗位在速度/安全/成本上的真实冲突 | 写刻板“鄙视链”或段子 |
+| 常见误解 (`misconceptions`) | 影视剧和外行最容易写错的 2–4 点 | 把个人经验扩写成行业铁律 |
+| 资格与职级 (`qualifications` / `ranks`) | 国家/地区/组织类型/年代下的准入与晋级路径 | 忽略地区和企业差异 |
+
+> **从资料到剧情**：一个专业名词只有在影响人物的选择、行动、关系、风险或结果时，才真正进入故事。
+
+## 二、四种输出模式
+
+| 模式 | 适用场景 | 交付内容 |
+| --- | --- | --- |
+| 快速设定 | 背景职业、短过场 | 身份、3 个可靠术语、1 件道具、1 个生活细节 |
+| 人物档案 | 主角或重要配角 | 入行路径、职责权限、能力边界、工作关系、说话特征、职业冲突 |
+| 场景写作 | 具体工作现场或专业事件 | 按下方七要素结构输出场景节拍、对白与剧情结果（不写成百科） |
+| 专业审稿 | 已有章节查错 | 原句位置、问题类型、依据来源、风险等级、最小替换建议 |
+
+## 三、职业场景七要素结构
+
+1. **场景目标**：角色此刻要完成什么工作或作出什么决定？
+2. **流程节点**：现实流程走到哪一步？卡在时间、权限还是资源？
+3. **可见物件**：文件、设备、工牌、屏幕提示、制服与工作台状态。
+4. **权力边界**：谁拍板、谁背责、谁在等上级或家属回复？
+5. **专业冲突**：标准与现实、效率与安全、个人判断与组织制度之间的张力。
+6. **语言表达**：只在交接、争论、判断或紧急沟通时带出 1–2 个必要术语。
+7. **剧情结果**：这一段专业行动如何改变风险、关系、信息差或线索？
+
+
+
+============================================================
+# 统一术语卡规范与九项规则修正
+
+- **适用范围**：所有进入 `references/creative-knowledge/cards/` 或作品专属档案的知识卡片
+- **何时读**：新增、审校或落库任何职业、学科、制度、方言、架空或影视场景卡前
+- **数据时效**：规范核对日 `2026-12-29`
+- **权威源列表**：机器校验见 [term-card.schema.json](../references/creative-knowledge/schemas/term-card.schema.json)
+
+## 一、公共基础字段（所有卡片必填）
+
+| 字段 | 说明 |
+| --- | --- |
+| `id` | 稳定唯一编号，如 `cn-occ-0001`、`intl-occ-0001`、`acad-term-0001`、`fiction-rule-0001` |
+| `card_type` | `occupation` / `discipline` / `country_system` / `dialect_language` / `fictional_rule` / `media_scene` |
+| `term` / `aliases` | 标准名称与别名、缩写、俗称、旧称 |
+| `language` / `country_region` | 语种变体（如 `zh-CN`、`en-US`、`ko-KR`）及适用国家/地区 |
+| `domain` / `subdomain` | 一级领域与细分领域 |
+| `status` | `real` / `historical` / `disputed` / `inferred` / `fictional` / `inspired-by-real` |
+| `definition` | 简明定义，供作者快速核对，不直接抄进正文当百科旁白 |
+| `level` | 检索深度 `L0`–`L3`（仅代表检索投入，不是质量等级） |
+| `sources` | 列表：标题、等级（A/B/C/D）、URL、发布/查证日期、直接支持的内容 |
+| `confidence` / `confidence_reason` | `high` / `medium` / `low` 及判定理由 |
+| `valid_from` / `valid_to` | 适用年代或版本区间 |
+| `misuse_risk` | 写错可能引发的事实硬伤或剧情风险 |
+| `related_terms` | 关联词、上位/下位词与易混概念 |
+| `author_approval` | `draft` / `pending` / `confirmed` / `discarded` |
+| `archive_scope` | `general`（可跨书复用）或 `project_only`（仅限当前作品，绝不污染通用库） |
+
+> 按 `card_type` 选读扩展块：[职业卡](../references/creative-knowledge/schemas/occupation-card.md)、[学科术语卡](../references/creative-knowledge/schemas/discipline-card.md)、[国家制度卡](../references/creative-knowledge/schemas/country-system-card.md)、[架空设定卡](../references/creative-knowledge/schemas/fictional-rule-card.md)。
+
+## 二、九项强制修正规则（执行底线）
+
+1. **L0 高风险例外**：L0 默认不做深度检索，但涉及医疗、法律、安全、具体数字或现实机构权限时，必须提高核验深度。
+2. **来源按事实类型选择**：不强制 L2 卡片包含社区来源；C 级社区帖子仅补充工作体验与情绪，不承担官方定义、法规或数字的事实证明。
+3. **公共字段 + 类型扩展**：不把“权力/流程/物件/禁忌”硬套到数学概念、语言变体或抽象理论卡片上。
+4. **去掉刻板“职业鄙视链”**：改写为真实的角色协作边界、评价标准差异、责任归属与利益冲突。
+5. **修仙无唯一标准阶梯**：常见境界仅作市场参考模板，不同作品必须写清自己的条件、寿命与战力关系。
+6. **架空体系不限于现实换皮**：现实职级/军衔/职称只是可选参考模板，允许完全原创、无等级或非线性体系。
+7. **国外职级必带范围**：任何外国职级必须标注国家、行业、组织类型（传统大厂/财阀/初创等）与适用年代，不得当成全国法律标准。
+8. **数字双轨制**：现实数字必须带来源；作者设定的虚构数字标记 `fictional`，并交由 `continuity` 检查内部一致性。
+9. **低置信内容禁止冒充事实**：未核实或 `low` 置信内容不得作为客观事实写入正文（也不得以“借传闻说出来”的方式规避核查）；仅在作者明确确认虚构后才可标记 `fictional` 入档。
+
+
+
+============================================================
+# 国际教育分类与开放课程入口
+
+- **适用范围**：跨国高校专业对照、美国/欧洲大学生课程设置、自学与教材查证
+- **何时读**：设计留学生、海外学者或指定年级大学生的课表与实验日常时
+- **数据时效**：核对日 `2026-12-29`
+- **权威源列表**：[../sources.yaml](../references/creative-knowledge/sources/sources.yaml)（`unesco-uis`、`us-nces-cip`、`cn-icourse163`、`mit-ocw`、`openstax`）
+
+## 一、核心入口
+
+- **UNESCO UIS / ISCED-F**：[uis.unesco.org](https://uis.unesco.org/)（国际教育与学科分类对齐）
+- **美国 NCES CIP 2020**：[nces.ed.gov/ipeds/cipcode](https://nces.ed.gov/ipeds/cipcode/)（美国高校专业分类与代码）
+- **MIT OpenCourseWare**：[ocw.mit.edu](https://ocw.mit.edu/)（核对典型课程大纲、习题与实验结构）
+- **OpenStax**：[openstax.org](https://openstax.org/)（免费同行评审基础教材，核对入门级知识）
+- **中国大学 MOOC**：[icourse163.org](https://www.icourse163.org/)（中文高校课程目录参考）
+
+## 二、写作提醒
+
+按 [../../schemas/discipline-card.md](../references/creative-knowledge/schemas/discipline-card.md) 明确国家、院校类型、学位层次、年级和入学年份；不把 MIT 或清华的单校培养方案当作所有学校的通用课表，也不编造不存在的官方课号。
+
+
+
+============================================================
+# 学术文献与研究数据库入口
+
+- **适用范围**：核查论文元数据、DOI、学科前沿、实验方法与研究综述
+- **何时读**：角色是科研人员、医生、工程师，或强逻辑非虚构文章需要核查研究证据时
+- **数据时效**：核对日 `2026-12-29`
+- **权威源列表**：[../sources.yaml](../references/creative-knowledge/sources/sources.yaml)（`nih-pubmed`、`acm-dl`、`crossref`、`openalex`、`arxiv`、`cn-ncpssd`）
+
+## 一、可用数据库与开放 API
+
+| 数据库 | 强项 | 是否支持开放 API | 核查提醒 |
+| --- | --- | --- | --- |
+| [OpenAlex](https://openalex.org/) | 跨学科元数据、作者/机构/被引 | 是（免密钥 JSON，`knowledge_lookup.py` 支持） | 元数据 CC0；读全文需回出版页 |
+| [Crossref](https://www.crossref.org/) | 核验真实 DOI、作者、刊名、出版年 | 是（免密钥 JSON，`knowledge_lookup.py` 支持） | 防止 AI 幻觉编造不存在的论文 |
+| [arXiv](https://arxiv.org/) | 物理、数学、CS 最新技术边界 | 是（免密钥 Atom XML，`knowledge_lookup.py` 支持） | **预印本≠同行评审共识**，引用必须标明 |
+| [PubMed](https://pubmed.ncbi.nlm.nih.gov/) | 生物医学研究与系统综述 | 网页直接检索 | 区分个案、动物实验与人类临床结论 |
+| [ACM DL](https://dl.acm.org/) | 计算机科学与工程会议/期刊 | 网页直接检索 | 部分全文需订阅 |
+| [国家哲学社会科学文献中心](https://www.ncpssd.cn/) | 中文历史、人文、社科 | 需免费注册 | 引用须遵守版权规范 |
+
+## 二、证据边界
+
+在小说或文章中引用研究时，区分：**① 单个实验/预印本 ② 同行评审论文 ③ 系统综述/教科书共识 ④ 未经验证的假说**。严禁编造 DOI 或把动物实验结果写成人类临床定论。
+
+
+
+============================================================
+# 国际与中文学科标准术语源
+
+- **适用范围**：物理、化学、生物、医学、工程、计算机等学科专有名词与单位核对
+- **何时读**：角色台词或旁白涉及专业概念、公式、实验指标或计量单位时
+- **数据时效**：核对日 `2026-12-29`
+- **权威源列表**：[../sources.yaml](../references/creative-knowledge/sources/sources.yaml)（`cn-termonline`、`nih-mesh`、`iupac-goldbook`、`us-nist`）
+
+## 一、核心权威词表
+
+| 领域 | 权威源 | 用途与许可提示 |
+| --- | --- | --- |
+| 综合中文审定译名 | [术语在线](https://www.termonline.cn/) | 约百个学科国家审定名词，统一中英文对应 |
+| 医学与生命科学 | [NLM MeSH](https://www.nlm.nih.gov/mesh/meshhome.html) | 国际受控医学主题词层级 |
+| 化学 | [IUPAC Gold Book](https://goldbook.iupac.org/)（第 5 版，2025） | 含 14,588 条定义与 REST API（单词条 CC BY-SA 4.0） |
+| 测量、物理单位、工程与安全框架 | [NIST](https://www.nist.gov/) | SI 单位、测量不确定度与标准术语 |
+
+## 二、量子物理等高误区学科的核查规则
+
+写专业概念时，每条卡片须拆出：**定义 + 成立/适用条件 + 量纲/单位 + 常见误用 + 来源**。
+- 例：量子纠缠不可超光速传递可控信息；“光年”是距离单位不是时间单位；`mg` 与 `mL` 不可直接换算。
+- **严禁编造公式、常数或看似严谨的假参数**。查不到来源时改用定性/模糊描写或标记待核实。
+
+
+
+============================================================
+# 中国高校专业、学科与课程资料源
+
+- **适用范围**：中国本科、研究生、高职/中职专业分类、课程设置与审定中文术语
+- **何时读**：写中国校园文、科研角色、大学课程表或需要标准学科名词时
+- **数据时效**：核对日 `2026-12-29`（教育部本科专业目录每年 4–5 月更新，已发布至 2026 年版通知）
+- **权威源列表**：[../sources.yaml](../references/creative-knowledge/sources/sources.yaml)（`cn-moe-undergrad`、`cn-termonline`、`cn-icourse163`、`cn-ncpssd`、`cn-zgbk`）
+
+## 一、三套目录与两大术语源
+
+| 需求 | 权威入口 | 使用要点 |
+| --- | --- | --- |
+| 本科专业名称与门类 | [教育部本科专业目录](http://www.moe.gov.cn/jyb_xxgk/xxgk/neirong/fenlei/sxml_gdjy/gdjy_bkzysz/bkzysz_bkzyml/) | 确认专业全称与学位门类（如 2026 年最新调整，历史年代角色用当年目录） |
+| 研究生学科/硕博点 | [教育部政府门户](http://www.moe.gov.cn/) 搜索“研究生教育学科专业目录” | 区分学硕/专硕、一级学科与研究方向 |
+| 高职/中职专业名 | 教育部职业教育专业目录 | 不要把高职专业名混写成普通本科名 |
+| 学科标准中文名词 | [术语在线](https://www.termonline.cn/) | 查国家审定标准译名与简明定义 |
+| 课程骨架 | [中国大学 MOOC](https://www.icourse163.org/)、目标高校公开培养方案 | 按学期列出大一/大三实际可能接触的课名，避免让大一新生精通博二方向 |
+| 人文社科文献 | [国家哲学社会科学文献中心](https://www.ncpssd.cn/) | 免费注册查公开论文，注明作者与出版年 |
+
+## 二、写进正文的克制规则
+
+- **一幕只放 1–2 个必要术语**，让角色用它完成检查、交接、争执或决策，不做教科书式连续解释。
+- 用**真实协作分歧**体现专业身份（例如“实验组要样本完整性，工程组要按时交付原型”），不写扁平刻板的“专业鄙视链”。
+- 若无法查到某所具体大学的官方培养方案，使用通用参考课程并明确标注“待按目标院校核实”。
+
+
+
+============================================================
+# 方言、敬语与社会语层模型
+
+- **适用范围**：汉语方言、少数民族语言地区背景、行业黑话、代际/网络流行语与阶层语体
+- **何时读**：给角色加地方口音、写广西/川渝/粤港澳/东北等地生活场景、或担心“方言太重读不懂 / 流行语穿帮”时
+- **数据时效**：核对日 `2026-12-29`
+- **权威源列表**：[../sources.yaml](../references/creative-knowledge/sources/sources.yaml)（`cn-zhongguoyuyan`）；另配合各省市《方言志》/地方志、高校语言学研究
+
+## 一、四层语层模型（按层使用，避免整篇方言腔）
+
+| 语言层 | 应用方式 | 注意事项 |
+| --- | --- | --- |
+| **叙述语层** | 旁白以通用书面汉语为主，最多 1 个地域色彩词点染（如“落雨”“日头”） | 禁止整段难懂方言旁白 |
+| **人物语层** | 对白采用“**三点式**”：①称呼词 ②语气词 ③1 个特征句式 | 区分年龄、教育、职业与亲疏；禁止加方言解释脚注 |
+| **地域语层** | 地名、饮食、天气、街巷布局与市井声景 | 先确认具体城市和片区，禁止把不同方言区词汇混成一锅 |
+| **社会语层** | 行业行话、网络语、阶层语体、代际表达 | **必标年代**（如 2010 年前、2015 年前后、2020 年后不得混穿） |
+
+## 二、广西与多方言区核对示例（禁止混用）
+
+广西内部并存**西南官话桂柳片（桂柳话）**、**粤语（白话）**、**壮语**、**平话**及客家话、闽语等。写广西角色前，**必须先锁定具体城市、县区与人物家庭语言背景**：
+
+- 桂柳话（官话系）：常见特征偏向声调与部分词汇（如句末语气词“咯”“咧”“啵”，疑问可简收“没”）；具体县市用法须对照地方志/语保平台复核。
+- 白话（粤语系）：称谓、句式与入声系统与官话明显不同，不可与桂柳话随意混装在同一家庭无交代切换。
+- 壮语/双语地区：若涉及少数民族语言环境，应查中国少数民族语言资源相关研究，并尊重当地真实语言生活。
+
+## 三、权威源与反刻板印象红线
+
+- 规范分区、采录语音与词汇：优先查 [中国语言资源保护工程采录展示平台](https://zhongguoyuyan.cn/)（备用 [service.zhongguoyuyan.cn](https://service.zhongguoyuyan.cn/)）与目标市县《方言志》。
+- 影视剧、短视频与方言博主**仅作 C 级口语体验补充**，不可独自证明读音规范或地区普遍性。
+- **不猎奇、不污名化**：方言是角色真实的生活坐标，不是专门用来制造笑料或标注“土/低素质”的标签。
+- 对话标点继续遵守简体网文弯引号 `“”`/`‘’`；作者明确锁定的原句方言不得擅自“普通话化”。
+
+
+
+============================================================
+# 中国法律、司法与公共服务制度入口
+
+- **适用范围**：当代中国刑侦、律政、民事/行政纠纷、公检法司职责边界写作
+- **何时读**：剧情涉及报案、取证、强制措施、诉讼阶段、律师权限、判决生效或责任认定前
+- **数据时效**：核对日 `2026-12-29`（法律法规属于高风险易变项，写前必查最新生效文本）
+- **权威源列表**：[../sources.yaml](../references/creative-knowledge/sources/sources.yaml)（`cn-flk-npc`、`cn-court`）
+
+## 一、权威入口
+
+- **现行有效法律与行政法规**：[国家法律法规数据库](https://flk.npc.gov.cn/)（核对法条正文、生效与修订时间）。
+- **司法解释与公开制度**：[最高人民法院](https://www.court.gov.cn/)（备用案例入口：[中国裁判文书网](https://wenshu.court.gov.cn/)）。
+
+## 二、写作高频权限红线（必须核查，禁止照搬美剧/港剧）
+
+- **公安 / 检察 / 法院 / 律师各司其职**：律师负责代理、辩护与提出意见，无权“宣布有罪”或代替机关采信证据；侦查、审查起诉、审判阶段名称与时限不得混用。
+- **地区与年代差异**：民事/刑事程序法近年有修订，写 2000 年代、2010 年代与 2026 年的案子不能混套新旧条款。
+- **非法律建议与安全边界**：仅围绕公开程序、角色权限边界与叙事合理性提供参考；不提供现实规避侦查、伪造证据或危险操作的方法。
+
+## 三、查不到具体法条时
+
+按 [../../retrieval/fallback.md](../references/creative-knowledge/retrieval/fallback.md) 处理：不编造“刑法第 XXX 条”或具体量刑月数，改为“涉嫌相关责任，具体条款待核实”或以角色等待律师/法官书面裁定推进剧情。
+
+
+
+============================================================
+# 中国医疗卫生与医院协作参考
+
+- **适用范围**：当代中国医院急诊、门诊、住院、检验影像协作、医患沟通与签字权限
+- **何时读**：写医生、护士、急诊、检验、药学或医院悬疑/职场场景前
+- **数据时效**：核对日 `2026-12-29`（医疗属于高风险领域，具体阈值/药名/流程须核查官方或教材原文）
+- **权威源列表**：[../sources.yaml](../references/creative-knowledge/sources/sources.yaml)（`cn-nhc`、`nih-pubmed`、`nih-mesh`、`cn-termonline`）
+
+## 一、权威入口
+
+- **卫健政策与医院制度**：[国家卫生健康委员会](https://www.nhc.gov.cn/)。
+- **中文医学规范术语**：[术语在线](https://www.termonline.cn/)。
+- **国际医学主题词与综述检索**：[MeSH](https://www.nlm.nih.gov/mesh/meshhome.html)、[PubMed](https://pubmed.ncbi.nlm.nih.gov/)。
+
+## 二、常见写作错位检查（中美差异）
+
+- **就医与付费流程**：不要把美国“家庭医生转诊 + 先保险账单后分摊”直接套到中国三甲急诊挂号/预检分诊/缴费取药流程上。
+- **岗位协作与真实分歧**：急诊医师抢时间控风险，影像/检验守样本质量与报告签发流程，护理关注医嘱核对与交接记录——写“优先级差异”比写刻板“科室鄙视链”更可信。
+- **签字与权限**：家属签署的是知情同意或相关授权文件，不能代替执业医师签发诊断意见或处方；实习/规培阶段权限受上级医师审核约束。
+- **单位与剂量红线**：`mg`（质量）≠ `mL`（体积）；体温须标 `°C`；**未核实的剂量、致死量、急救药物操作一律不得编造**。
+
+> 免责：所有医疗内容仅服务文学/影视叙事合理性，不构成现实诊疗建议。
+
+
+
+============================================================
+# 中国现实职业、冷门职业与新职业资料源
+
+- **适用范围**：当代中国职业体系、冷门职业、新兴职业、岗位职级与招聘语料提炼
+- **何时读**：设定中国背景角色的职业、查冷门职业日常流程或核对职级/资格路径时
+- **数据时效**：核对日 `2026-12-29`（注意人社部每年会征集和公示新职业）
+- **权威源列表**：[../sources.yaml](../references/creative-knowledge/sources/sources.yaml)（`cn-mohrss`、`cn-osta-fenlei`、`cn-osta-biaozhun`、`cn-stats`）
+
+## 一、四层拆分（禁止用一份目录推导出全部岗位权限）
+
+1. **职业叫什么** → 《中华人民共和国职业分类大典（2022年版）》及年度新职业公示（[人社部](https://www.mohrss.gov.cn/)、[OSTA 分类系统](http://osta.mohrss.gov.cn/fenlei.html)）。
+2. **标准要求做什么** → **国家职业技能标准**（[OSTA 标准系统](http://osta.mohrss.gov.cn/biaozhun.html)，备用 [中国职业培训在线](https://px.class.com.cn/search/index/index)），拆出“职业功能 → 工作内容 → 技能要求 → 相关知识”。
+3. **哪些行为受限制** → 劳动法规、行业准入与机构内部制度（配合 [law-and-public-service.md](../references/creative-knowledge/sources/cn/law-and-public-service.md) 查验）。
+4. **日常工作体验** → 行业协会白皮书、招聘 JD（看 15–20 条提取常用工具、排班与硬门槛）、从业者访谈与纪实节目（仅 C 级体验补充，不得替代官方权限）。
+
+## 二、五套可选中国层级参考（非唯一模板）
+
+| 序列 | 参考层级 | 适用题材 |
+| --- | --- | --- |
+| 专业技术职称 | 技术员/初级 → 助理级 → 中级 → 副高级 → 正高级 | 医院、高校、科研、设计院、工程单位 |
+| 职业技能等级 | 五级（初级工）→ 四级（中级工）→ 三级（高级工）→ 二级（技师）→ 一级（高级技师） | 制造、检修、技能工种 |
+| 学历/学位 | 专科/本科 → 硕士 → 博士 → 博士后（研究经历，非学位） | 校园、科研线 |
+| 机关/事业单位 | 按具体年份、级别与岗职核查现行规定 | 公共服务与职场文（高风险须查原文） |
+| 互联网/民企 | 按具体企业规模与业务线设定（不可默认全国统一） | 都市商战与职场文 |
+
+## 三、冷门与新兴职业三条路径
+
+1. **从职业分类大典反查**：大典及历年新职业包含大量鲜为人知却真实存在的岗位（如宠物殡葬/无害化服务相关工种、呼吸治疗师、碳排放管理员、民宿管家、无人机驾驶员等——落卡前须逐项在 OSTA 确认是否已立标准及具体称谓）。
+2. **从国家职业技能标准反查**：按行业翻阅标准目录，每一份标准天然就是剧情流程节拍表。
+3. **现实职业 × 新场景组合**：例如“文物修复师 + 短视频鉴定”。改造真实职业必须标 `status: inspired-by-real` 或 `fictional`，并说明与现实原型的差异点。
+
+## 四、薪资口径提示
+
+- 引用国家统计局数据时标注年份、地区与平均/中位数口径；引用招聘 JD 薪资时标注城市、税前范围与“挂牌价≠实发收入”。
+
+
+
+============================================================
+# 中国行业标准与十类写作领域分流
+
+- **适用范围**：商战、产业链、行业文及跨领域写作的第一站分流
+- **何时读**：不知道某中国细分行业该找哪个主管部门或标准数据库时
+- **数据时效**：核对日 `2026-12-29`
+- **权威源列表**：[../sources.yaml](../references/creative-knowledge/sources/sources.yaml)（`cn-samr-std`、`cn-stats`、`cn-zgbk`）
+
+## 一、底层入口
+
+- **国民经济行业分类（GB/T 4754-2017）**：[国家标准全文公开系统](https://openstd.samr.gov.cn/)（核对行业名称与上下游边界）。
+- **宏观规模与统计口径**：[国家统计局](https://www.stats.gov.cn/)。
+- **跨学科概念核对**：[中国大百科全书第三版网络版](https://www.zgbk.com/)（仅查核概念并改写，不整段照搬）。
+
+## 二、十类行业优先检索分流
+
+| 写作领域 | 优先检索的官方/专业入口方向 |
+| --- | --- |
+| 医疗、护理、药学 | 国家卫健委、公立医院公开制度、专业学会指南、医学教材与论文 |
+| 法律、司法、检察 | 国家法律法规数据库、最高法/最高检、司法行政机关、公开裁判材料 |
+| 考古、文物修复、博物馆 | 国家文物局、公立博物馆与高校文博研究机构、公开保护规范 |
+| 消防、应急管理 | 应急管理部、消防救援机构公开规范与典型案例通报 |
+| 航空、飞行、空乘 | 民航局公开规章、航空公司公开服务说明、公开事故调查报告 |
+| 金融、银行、证券、会计 | 人民银行、金融监管总局、证监会、财政部、税务总局公开规定 |
+| 教育、科研、大学生活 | 教育部、高校公开培养方案、公开课大纲与实验室安全手册 |
+| 农业、畜牧、兽医 | 农业农村部、农科院及地方畜牧兽医公开技术规范 |
+| 非遗、传统手艺 | 中国非物质文化遗产网、地方文化馆、博物馆与传承人口述 |
+| 主播、自媒体、新兴职业 | 人社部新职业资料、平台公开规则、行业报告与招聘 JD 样本 |
+
+> 写入正文前需核对故事所在省市是否有地方性补充规定；涉及专业标准编号时，未查到原文不得编造。
+
+
+
+============================================================
+# 修仙、仙侠与玄幻体系建模指南
+
+- **适用范围**：修仙、仙侠、玄幻、宗门/世家与“修仙工业化”架空世界（`status: fictional`）
+- **何时读**：搭建或检查修炼境界、灵气经济、寿元矛盾、宗门权力和反制手段时
+- **数据时效**：模板核对日 `2026-12-29`
+- **权威源列表**：传统公版文化参考 [中国大百科全书第三版](https://www.zgbk.com/)（“道教”条目）；其余为作者原创设定，非唯一行业标准
+
+## 一、常见参考阶梯（非唯一标准）
+
+市场常见参考结构之一：`练气 → 筑基 → 金丹 → 元婴 → 化神 → 炼虚 → 合体 → 大乘 → 渡劫`（另有引气、元神等常见变体）。
+**注意**：不同作品的层级数量、突破条件、寿元与跨级战力并不统一；**不得把某一套阶梯标记为“唯一官方标准”**。完全可以自创无境界、非线性或双轨体系。
+
+## 二、八维建模表（每维必能长出剧情冲突）
+
+| 维度 | 必须回答的问题 | 可长出的冲突 |
+| --- | --- | --- |
+| 能量来源 | 灵气/灵脉/信仰/血脉从哪来？会不会枯竭或污染？ | 资源争夺、工业开采与生态反噬 |
+| 修炼路径 | 如何入门、突破与传承？是否有多条路线？ | 师承垄断、天赋差异、路线冲突 |
+| 等级规则 | 每级可观察的能力表现与上限是什么？ | 越级挑战、阶层壁垒 |
+| 突破瓶颈 | 卡在资源、悟性、心魔、试炼还是仪式？ | 试炼、交易、背叛 |
+| 寿命与代价 | 寿元、身体、记忆或情感是否受不可逆影响？ | 代际矛盾、牺牲 |
+| 资源与经济 | 丹药/灵石/法器如何生产、流通、定价与分配？ | 宗门财政、黑市、工业化产能 |
+| 组织与权力 | 宗门、世家、王朝、散修如何分配权力？（可选借用公司/职称/科举结构，也可原创） | 派系斗争、制度改革 |
+| 例外与反制 | 禁法、克制、失效条件与可被利用的规则漏洞？ | 智斗、规则反转 |
+
+## 三、公版文化资源与防抄名红线
+
+- **可自由查证借用的传统结构**：道教内丹（炼精化气 → 炼气化神 → 炼神还虚）、洞天福地、符箓/斋醮/丹鼎等传统门类。
+- **防抄名红线**：**禁止直接搬用他人网络小说独创的境界名、门派名、功法名或体系专名**。检验法：搜索引擎一搜就能直接指向某一部当代作品的专名，必须改写或另创。
+- 所有设定统一按 [../../schemas/fictional-rule-card.md](../references/creative-knowledge/schemas/fictional-rule-card.md) 登记为 `archive_scope: project_only`。
+
+
+
+============================================================
+# 西幻与魔法体系建模指南
+
+- **适用范围**：西幻、魔法学院、教会与骑士团、元素/契约/代价魔法（`status: fictional`）
+- **何时读**：设计魔法规则、施法代价、多组织权力博弈、称谓或货币经济时
+- **数据时效**：模板核对日 `2026-12-29`
+- **权威源列表**：架空创作方法论参考（Brandon Sanderson 魔法三定律仅作叙事参考）；规则均为作者虚构
+
+## 一、先判硬 / 软 / 混合
+
+| 类型 | 设计重心 | 风险 |
+| --- | --- | --- |
+| 硬魔法 | 明确来源、媒介、施法距离、准备时间、材料消耗、失败后果与反制 | 写太细易成说明书，规则写死后自己忘 |
+| 软魔法 | 保持神秘感，但必须划清“绝对不能轻易做到什么” | 容易变成随时救场的万能机械降神 |
+| 混合体系 | 日常/学院部分硬规则，远古/神祇部分留软边界 | 需明确二者冲突时的优先级 |
+
+## 二、写作必配五项
+
+1. **法术代价与限制**：体力、寿命、材料、精神、契约或社会禁忌必须真实兑现（限制 > 力量）。
+2. **多组织权限与冲突**：魔法学院、法师塔、教会、骑士团、公会与王权各自管什么、谁能审谁、信仰与法术是否互斥。
+3. **反制与失效条件**：沉默、反魔材料、禁咒反噬、环境克制——让高阶战力仍受策略约束。
+4. **称谓不混炖**：按世界内部文化设计（不要把英国爵位、法国头衔、拉丁教阶和中式宗门礼节无交代地混成一套）。
+5. **货币与购买力**：定死兑换比与面包/日薪锚点，交给 `continuity` 守住全书经济账。
+
+
+
+============================================================
+# 原创世界观建模与自造词规范
+
+- **适用范围**：非传统等级、非线性、生态/关系/契约驱动的完全原创世界及专有名词造词
+- **何时读**：不想照搬修仙/西幻套路、需要自造词保持全书一致，或把现实制度当可选模板而非死框时
+- **数据时效**：模板核对日 `2026-12-29`
+- **权威源列表**：通用模板见 [../../schemas/fictional-rule-card.md](../references/creative-knowledge/schemas/fictional-rule-card.md)
+
+## 一、不止“现实等级换皮”
+
+现实制度（职称、技能等级、军衔、官阶、学位）是**省力且易懂的可选模板**，但不是唯一写法。同样成立的原创结构包括：
+
+- **无等级/横切体系**：没有“几阶几级”，力量按用途、代价或环境互斥划分（如剪刀石头布式克制）。
+- **契约与债务网**：能力来自交换、记账、人情或失忆代价，重点在违约后果而非升级打怪。
+- **非线性生态**：某种能力越用越弱、或随季节/潮汐/社会共识浮动。
+- **社会组织映射**：若确实要借用现实架构，明确写清与现实组织的差异（例如宗门借了企业部门分工，却受寿元与师徒人身依附约束）。
+
+## 二、自造词词根法与一致性
+
+- 给每组自造词定**词根逻辑**：例如用航运词“接驳”形容神经接口，隐含“身体如同货柜”的世界观基调。
+- 同一个概念全书只保留一个标准词与明确允许的俗称，禁止第 3 章叫“灵能锚”、第 15 章无解释变成“以太桩”。
+- 确认后的原创词表属于 `archive_scope: project_only`，不要混入通用现实术语库。
+
+
+
+============================================================
+# 科幻与未来技术约束指南
+
+- **适用范围**：硬科幻、近未来、太空/月球基地、赛博、AI、脑机接口与生物科技
+- **何时读**：写作涉及轨道力学、通信延迟、辐射剂量、能源生保、前沿科技参数或虚构工程指标时
+- **数据时效**：核对日 `2026-12-29`（前沿科技基线需结合论文/机构最新进展核查）
+- **权威源列表**：[../sources.yaml](../references/creative-knowledge/sources/sources.yaml)（`cn-termonline`、`us-nist`、`arxiv`、`openalex`）
+
+## 一、先定“什么不存在”，再区分真实与虚构
+
+1. **技术基线与否定清单**：先明确故事年代里**明确不存在**什么（例如无超光速通信、无重力发生器、无万能纳米修复），其余工程约束尽量沿用现实。
+2. **双轨标注数字与参数**：
+   - **真实物理/医学/工程参数**（`status: real`）：必须核查来源，例如光速通信延迟、辐射剂量单位（Sv/mSv）、delta-v 预算概念。
+   - **作者设定的未来参数**（`status: fictional`）：明确标 `fictional`，**不必伪造现实出处，但必须检查全书内部一致**。
+   - 无法查证的现实数字不得硬编“3.7×10^6 焦耳”等伪精确数值；改用定性后果描写或标 `待核实`。
+
+## 二、技术成熟度四档（AI / 脑机 / 生物题材必标）
+
+| 档位 | 定义 | 写法约束 |
+| --- | --- | --- |
+| 已实现 | 当前已商业化或工程验证 | 按真实局限写 |
+| 实验阶段 | 实验室/临床早期验证 | 不可写成无副作用成熟日用品 |
+| 理论研究 | 有论文或物理推演但未落地 | 写清未解决的工程瓶颈 |
+| 纯虚构 | 突破当前已知物理/技术边界 | 标 `fictional` 并设代价与反制 |
+
+## 三、太空与月球基地高频约束清单
+
+重点核对：**轨道窗口与 delta-v、光速通信延迟、推进比冲、辐射防护（Sv/mSv）、闭环生命保障（氧气/水/热排散）、月尘/微重力与能源供给**。每一个工程限制都是天然的悬疑与求生冲突源。
+
+
+
+============================================================
+# 系统流、无限流与异能规则表
+
+- **适用范围**：系统流、LitRPG、无限流副本、规则怪谈与异能体系（`status: fictional`）
+- **何时读**：设计属性面板、任务结算、副本重置/继承、真假规则或需要防后期数值崩盘时
+- **数据时效**：模板核对日 `2026-12-29`
+- **权威源列表**：属于作者虚构设定（`archive_scope: project_only`），一经确认交由 `continuity` 校验
+
+## 一、规则说明书（`system-rulesheet`）必写字段
+
+| 项目 | 需要锁定的问题 |
+| --- | --- |
+| 触发条件 | 什么行为激活系统/规则/副本？ |
+| 任务来源与动机 | 系统/规则背后的发布机制是什么（留白也需在作者私页标注）？ |
+| 奖励与惩罚 | 数值、物品、权限与失败代价是什么？ |
+| 失败判定 | 判定时点、豁免条件与是否存在“告示 ≠ 真实规则”？ |
+| 信息显示范围 | 只有主角能见，还是他人可察觉异常？角色能否质疑或试错？ |
+| 重置与继承 | 无限流跨副本哪些清空、哪些保留（记忆/道具/货币/伤势）？ |
+| 规则是否可变 | 若后期改规则，须写明前提、代价并回放受影响的旧章 |
+
+## 二、数值一致性
+
+升级公式、掉率、技能冷却与兑换比例一旦由作者确认为 `confirmed`，应同步登记入作品的“规则例外”与“数值记录”表，防止前后章凭空多出货币或临时免除冷却。
+
+
+
+============================================================
+# 加拿大职业与制度资料源
+
+- **适用范围**：加拿大联邦职业分类、TEER 等级与省级执业差异
+- **何时读**：写加拿大移民、留学、职场、医疗或司法题材时
+- **数据时效**：核对日 `2026-12-29`
+- **权威源列表**：[../sources.yaml](../references/creative-knowledge/sources/sources.yaml)（`ca-noc`）
+
+## 一、权威入口与高频区分
+
+- **职业分类**：[NOC 2021](https://noc.esdc.gc.ca/)（5 位码，第 2 位对应 `TEER 0–5` 培训/教育/经验/责任层级）。
+- **联邦 vs 省级**：医生、律师、工程师等受规管职业由各省行业协会发牌；魁北克省在私法上采大陆法系传统，与其他省普通法系不同；双语环境（英/法）需按城市核对。
+
+
+
+============================================================
+# 欧盟及德法职业与制度资料源
+
+- **适用范围**：欧洲跨国背景、德国双元制职业培训、法国就业与多语种技能对齐
+- **何时读**：写欧盟、德国、法国或其他欧洲成员国职场/留学/行业背景时
+- **数据时效**：核对日 `2026-12-29`
+- **权威源列表**：[../sources.yaml](../references/creative-knowledge/sources/sources.yaml)（`eu-esco`、`de-berufenet`、`fr-travail`）
+
+## 一、权威入口
+
+- **欧盟多语种职业与技能库**：[ESCO v1.2](https://esco.ec.europa.eu/en)（28 种语言，提供免费下载及公开 JSON 搜索 API：`https://ec.europa.eu/esco/api/search`）。
+- **德国**：[Bundesagentur für Arbeit BERUFENET](https://berufenet.arbeitsagentur.de/)（查双元制 `Ausbildung` 学徒路径与资格要求）。
+- **法国**：[France Travail](https://www.francetravail.fr/accueil/)（就业与职业信息）。
+
+## 二、反“欧盟一国论”提醒
+
+欧盟内部各成员国在执业执照、劳工合同、医疗保险、高校学位转换与司法体系上差异显著。剧情涉及具体法条、工时、退休或薪资时，必须锁定到**具体国家、年份与行业集体协议**。
+
+
+
+============================================================
+# 跨国职业坐标系与三条硬规则
+
+- **适用范围**：跨国题材、海外角色、中外职业对照与本地化迁移
+- **何时读**：将中国职业映射到海外岗位，或编写跨国公司/留学生/多国人物戏前
+- **数据时效**：核对日 `2026-12-29`（ILO 官方注明 ISCO-08 正在修订中）
+- **权威源列表**：[../sources.yaml](../references/creative-knowledge/sources/sources.yaml)（`ilo-isco08`、`eu-esco`、`us-onet-online`）
+
+## 一、公共坐标系：ILO ISCO-08
+
+- [ILOSTAT ISCO-08](https://ilostat.ilo.org/methods/concepts-and-definitions/classification-occupation/) 是国际职业映射的公共坐标，适合先把“中国职业 ↔ 美国 ↔ 韩国 ↔ 日本 ↔ 欧盟”对齐到同一功能组。
+- **重要限制**：ISCO 只能当“检索入口”，**不能**据此判定某国的法定执业资格、薪酬水平、雇佣保护或公司内部职级。
+
+## 二、跨文化写作三条硬规则
+
+1. **翻译社会位置，不要字面翻译职称**：如美国的 “civil servant” 涉及工会、雇佣分类与执照体系，与中国“公务员”的考核和保障机制不同。
+2. **用制度差异制造剧情，不用文化刻板标签**：医疗是先看诊还是保险审批、警方取证与权利告知程序、韩国前后辈敬语阶、日本稟議（ringi）书面流转——制度约束自然长出戏剧冲突。
+3. **敬语、称谓与职级必标范围**：标注国家、行业、公司类型（财阀/跨国/初创）与年代，禁止把某一家企业的职级顺序写成全国法定阶梯。
+
+## 三、分国别入口
+
+- [美国 (us.md)](../references/creative-knowledge/sources/intl/us.md) · [韩国 (korea.md)](../references/creative-knowledge/sources/intl/korea.md) · [日本 (japan.md)](../references/creative-knowledge/sources/intl/japan.md) · [欧盟 (eu.md)](../references/creative-knowledge/sources/intl/eu.md)
+- [英国 (uk.md)](../references/creative-knowledge/sources/intl/uk.md) · [加拿大 (canada.md)](../references/creative-knowledge/sources/intl/canada.md) · [澳/新/港/台及其他地区 (other-regions.md)](../references/creative-knowledge/sources/intl/other-regions.md)
+
+
+
+============================================================
+# 日本职业、职场与敬语资料源
+
+- **适用范围**：当代日本职场、公司制度、行政流程与日语敬语表达
+- **何时读**：写日本背景角色、企业审批流转、上下级沟通或日系职业剧场景时
+- **数据时效**：核对日 `2026-12-29`（job tag 数据已于 2026-03 更新 v7.00）
+- **权威源列表**：[../sources.yaml](../references/creative-knowledge/sources/sources.yaml)（`jp-jobtag`）
+
+## 一、权威入口
+
+- **日本版 O*NET**：[厚生労働省 職業情報提供サイト（job tag）](https://shigoto.mhlw.go.jp/User/)（数据下载 [download](https://shigoto.mhlw.go.jp/User/download)）。
+- **版权署名提示**：下载数据库版权归独立行政法人劳动政策研究・研修机构（JILPT）所有，公开引用须标注“職業情報データベース”文件名与版本号。
+
+## 二、常见职级参考与制度细节
+
+- **传统企业常见参考序列**：`担当 → 係長 → 課長 → 部長 → 本部長 → 取締役`（外资、IT 初创及各行业差异明显，必须标注企业类型与年代）。
+- **制度冲突源**：`稟議`（ringi，层层传阅盖章的共识审批流程）、年度应届批量入职与轮岗、社内外称呼差异（对外称呼己方上司时不加敬称）。
+- **敬语三分**：`尊敬語`（抬高对方动作）/ `謙譲語`（放低己方动作）/ `丁寧語`（基础礼貌）。对白中文转译时可借助称谓、停顿与请求委婉度传达距离感，不要硬堆日式翻译腔。
+
+
+
+============================================================
+# 韩国职业、职场与敬语资料源
+
+- **适用范围**：当代韩国职场、财阀大企业、初创公司、公职与校园/医疗题材
+- **何时读**：写韩国背景角色、韩剧式职场称谓、上下级敬语或跨国韩企对接时
+- **数据时效**：核对日 `2026-12-29`
+- **权威源列表**：[../sources.yaml](../references/creative-knowledge/sources/sources.yaml)（`kr-work24`、`kr-kssc`）
+
+## 一、权威入口
+
+- **韩国本土职业与招聘信息**：[고용24（Work24，整合原 Work.go.kr）](https://www.work24.go.kr/)（备用旧域 [work.go.kr](https://www.work.go.kr/)）。
+- **标准职业分类与雇佣分类**：[韩国统计分类门户 KSCO 8차 / KECO](http://kssc.kostat.go.kr/)（含 KSCO-8 与 ISCO-08 对照表）。
+
+## 二、职场职级（必标公司类型，非全国法律标准）
+
+- **传统大型企业/部分财阀常见参考序列**：`사원 → 주임/대리 → 과장 → 차장 → 부장 → 이사 → 상무 → 전무 → 부사장 → 사장`。
+- **现代 IT/平台/初创企业差异**：不少企业已简化职级，采用 `님`（姓名+님）、`프로`、`매니저` 等扁平称呼。
+- **硬规则**：落笔前必须写明是**传统财阀/制造业大企、中小公司还是扁平 IT 企业**以及故事年代，**不得将单一职级表当成全韩国统一法规**。
+
+## 三、敬语阶与戏剧张力
+
+- 常见语体阶差异：`합쇼체`（正式敬语）/ `해요체`（日常礼貌语）/ `해체`（平语）。关系破裂、突然降阶或打破前后辈称谓，比直接喊“我很生气”更有韩国语境真实感。
+
+
+
+============================================================
+# 澳大利亚、新加坡、香港、台湾及其他地区入口
+
+- **适用范围**：澳、新、港澳台及其他未单独建页的国家/地区职业与资历核查
+- **何时读**：写上述地区职场、资历等级或跨国分支剧情时
+- **数据时效**：核对日 `2026-12-29`
+- **权威源列表**：[../sources.yaml](../references/creative-knowledge/sources/sources.yaml)（`au-jsa`、`sg-skillsfuture`、`hk-hkqf`、`tw-taiwanjobs`、`ilo-isco08`）
+
+## 一、已核实官方入口
+
+| 地区 | 入口 | 用途 |
+| --- | --- | --- |
+| 澳大利亚 | [Jobs and Skills Australia](https://www.jobsandskills.gov.au/) | 劳动力市场与紧缺职业清单 |
+| 新加坡 | [SkillsFuture Singapore](https://www.skillsfuture.gov.sg/) | 行业技能框架与职业培训体系 |
+| 香港 | [香港资历架构 HKQF](https://www.hkqf.gov.hk/) | 资历级别与行业能力标准 |
+| 台湾 | [台湾就业通](https://www.taiwanjobs.gov.tw/) | 职业与就业资讯 |
+
+## 二、未单独列出国家的兜底流程
+
+1. 先通过 [ILO ISCO-08](https://ilostat.ilo.org/methods/concepts-and-definitions/classification-occupation/) 定位职业大类。
+2. 搜索 `<country> government occupation classification` 或 `<country> ministry of labour`。
+3. 找不到权威 A 级源时按 [../../retrieval/fallback.md](../references/creative-knowledge/retrieval/fallback.md) 标“待核实”，不得套用美国或中国制度补洞。
+
+
+
+============================================================
+# 英国职业与制度资料源
+
+- **适用范围**：英国（重点注意英格兰/苏格兰/威尔士/北爱差异）职场、法律、医疗与教育
+- **何时读**：写英国留学、律政、NHS 医疗或本土企业背景时
+- **数据时效**：核对日 `2026-12-29`
+- **权威源列表**：[../sources.yaml](../references/creative-knowledge/sources/sources.yaml)（`uk-ncs`）
+
+## 一、权威入口与高频区分
+
+- **职业简介、日常任务与薪资参考**：[UK National Careers Service](https://nationalcareers.service.gov.uk/)（主要覆盖英格兰政策框架）。
+- **法律职业区分**：英格兰与威尔士区分 `solicitor`（事务律师）与 `barrister`（出庭大律师），苏格兰采用不同法律体系，禁止与美国 `attorney` 混写。
+- **医疗体系**：`NHS` 分诊、全科医生 `GP` 转诊等待与急诊 `A&E` 边界，与中美收费和直挂科室模式明显不同。
+
+
+
+============================================================
+# 美国职业与制度资料源
+
+- **适用范围**：当代美国背景职场、医疗、法医/警务、司法、高校与职业技能
+- **何时读**：写美国背景角色、留学生、律政/医疗/刑侦美剧感场景时
+- **数据时效**：核对日 `2026-12-29`
+- **权威源列表**：[../sources.yaml](../references/creative-knowledge/sources/sources.yaml)（`us-onet-online`、`us-onet-api`、`us-bls-ooh`、`us-nces-cip`）
+
+## 一、权威入口
+
+- **任务、工具、技能与工作环境**：[O*NET OnLine](https://www.onetonline.org/)；程序化调用见 [O*NET Web Services API v2.0](https://services.onetcenter.org/)（需个人账号 `ONET_API_KEY`，严禁将密钥写入仓库）。
+- **薪资中位数、入行路径与展望**：[BLS Occupational Outlook Handbook](https://www.bls.gov/ooh/)（注意是全美口径中位数，写纽约/旧金山/中西部须核地区差异）。
+- **美国高校专业代码**：[NCES CIP 2020](https://nces.ed.gov/ipeds/cipcode/)。
+
+## 二、州级与系统差异提醒
+
+- **法医角色不可混写**：美国各州/县体系不同，须区分 `Forensic Pathologist`（法医病理学家，执业医师，负责尸检与死因判断）、`Medical Examiner`（医学验尸官制度）、`Coroner`（部分县为选举产生，未必是医生）和 `Forensic Science Technician`（法医科学技师，偏向现场与实验室检材分析）。
+- **职场与医疗**：关注 at-will employment、工会覆盖、医疗保险网络（in-network / out-of-network）与急诊分诊流程。
+- **警务与司法**：州法与联邦法管辖权分开，证据可采性与权利告知程序（Miranda rights 适用条件）须按剧情年代与州份复核。
+
+
+
+============================================================
+# AI 漫剧与竖屏短剧职业可视化矩阵
+
+- **适用范围**：AI 漫剧分镜、竖屏短剧脚本与图片/视频提示词策划（**注意：本库只生成剧本/分镜/提示词，不执行实际视频渲染**）
+- **何时读**：把急诊、刑侦、律政、实验室、修仙工坊等专业工作流程改写成漫剧镜头时
+- **数据时效**：核对日 `2026-12-29`
+- **权威源列表**：配合 [screen-and-props.md](../references/creative-knowledge/sources/media/screen-and-props.md) 与 [../../../../references/script-format.md](../references/script-format.md)
+
+## 一、六行漫剧转化表（禁止写成知识讲座）
+
+| 资料信息 | 漫剧 / 分镜转化方式 |
+| --- | --- |
+| 职业工具 | 外形特写、握持动作、摆放位置、使用前后的状态变化（如满格/归零、封条完整/拆开） |
+| 工作流程 | 3–5 镜动作顺序、物品交接手部特写、屏幕/表单/仪器变化 |
+| 专业术语 | 只放短对白、屏幕字或 1 行简短贴片字；删除大段旁白解释 |
+| 制度限制 | 刷卡失败红灯、等待签字栏空白、玻璃门隔开内外、被退回的单据 |
+| 专业风险 | 蜂鸣、色温变化、异常读数、角色下意识戴好防护或退后半步的反应 |
+| 环境细节 | 制服细节、工作台杂物、墙面标识、顶灯冷暖、走廊纵深与噪声层次 |
+
+## 二、急诊场景示例（非教学讲座）
+
+- **差写法**（旁白念科普）：画外音解释预检分诊四级标准和急诊绿色通道流程。
+- **好分镜**：
+  1. 近景：护士扫腕带，分诊台屏幕跳出计时框与待复核红标。
+  2. 手部特写：急诊医生接过交接单，指尖压在“送检时间”空白栏，抬头看门口推车。
+  3. 短对白（医生）：“交接条没时间。先别签收。”
+  4. 卡点：门外冷链箱上的温度记录纸，折角处还挂着没干的霜。
+
+> 提醒：AI 漫剧提示词涉及制服、徽章、真实医院或机关标识时，请避免冒充具体真实机构；医疗操作画面止于非操作性叙事表达。
+
+
+
+============================================================
+# 剧本与小说场景的可见道具与空间转化
+
+- **适用范围**：小说细节、影视剧本、竖屏短剧的职业现场可视化
+- **何时读**：专业设定写出来像说明书、想把术语藏进动作和环境道具里时
+- **数据时效**：核对日 `2026-12-29`
+- **权威源列表**：配合仓库 [../../../../references/script-format.md](../references/script-format.md) 与 [../../../../references/detail-ledger.md](../references/detail-ledger.md)
+
+## 一、把“抽象专业”换成镜头能拍到的四类信息
+
+| 抽象信息 | 转为可见画面/动作 |
+| --- | --- |
+| 岗位权限 | 谁刷得开门禁、谁的平板弹红框“需上级复核”、谁只能把单子递过窗口等签字 |
+| 工作流程 | 交接时的复述、核对条码/编号、戴摘手套的顺序、计时器倒数 |
+| 职业风险 | 警报指示灯、异常读数停顿、先撤离还是先封存的肌肉反应 |
+| 专业水平 | 不是背定义，而是“一眼扫过单子就指着右下角那栏问是谁改的” |
+
+## 二、克制原则
+
+每场戏挑 1 件核心道具 + 1 个权限动作即可；道具若同时承担悬疑线索，同步登记首次出现、表义、真义与回收章。
 
 
 
@@ -2107,7 +3419,7 @@ AI 尽量中立；人写作有偏见、情绪判断、不公平的评价。
 ============================================================
 # 职业资料索引
 
-按题材只选相关卡。科研按问题选化学、心理学或天文学等卡，另查研究方法与发表状态。资料适用于写作，不能代替真实业务决策。
+按题材只选相关卡。以下 20 张基线卡主要对照**当代美国劳工统计局（BLS）职业手册**概述；需要**中国权威入口、冷门/新兴职业、大学专业与课程、美/韩/日/欧/英/加跨国对照、架空体系、方言或 AI 漫剧转化**时，请先打开 [全球创作知识总索引](../references/creative-knowledge/INDEX.md) 并按 [五步检索协议](../references/creative-knowledge/retrieval/protocol.md) 按需查证。科研按问题选化学、心理学或天文学等卡，另查研究方法与发表状态。资料适用于写作，不能代替真实业务决策。
 
 - [医学 / medicine](../references/job-medicine.md)
 - [法律 / law](../references/job-law.md)
@@ -2289,6 +3601,8 @@ AI 尽量中立；人写作有偏见、情绪判断、不公平的评价。
 状态为 plan 备选、suggestion 模型建议、pending 待核、confirmed 作者确认、discarded 废弃。导入建议只追加计划，忽略外部确认声明。只有作者逐项确认才进设定；真实备份恢复另走受校验的备份入口。修改旧事实先查卷章和下游，再由作者确认。
 
 伏笔依次记录埋设、复现、最早可揭、计划回收、实际回收和未决后果。早于窗口先警告，到期未收先问是否延期。每章列各角色和读者知道、怀疑、未知、误判及来源，默认不把作者私页当角色台词。数字账同单位核对期末，跨卷转入前先核对期初。
+
+**知识卡双层隔离**：可跨书复用的已核实现实参考卡标记 `archive_scope: general`（存放在通用知识库目录，不混入单书虚构情节）；单书独创规则、人物关系、虚构数值与改编决定标记 `archive_scope: project_only`。两者均须作者确认后入档，防止单书设定污染通用知识库。规范见 [creative-knowledge/schemas/term-card.md](../references/creative-knowledge/schemas/term-card.md)。
 
 
 

@@ -1,5 +1,28 @@
 # 更新日志 · Changelog
 
+## [1.1.0] - 2026-12-29
+
+### Added
+
+- 新增共享知识底座 `references/creative-knowledge/`（41 份 `.md` 规范/源地图/示范卡 + `sources.yaml` + 2 份 JSON Schema），知识库总计 **104 份**（保持 47 个技能，不重复新增 `occupation` 技能）。
+- 覆盖 12 大一级领域：中国权威入口（人社部、OSTA、教育部专业目录、术语在线、GB/T 4754、国家法律法规数据库、卫健委、最高法、语保工程等）、全球职业数据库（ISCO-08、O*NET/API v2.0、BLS、ESCO v1.2、日本 job tag、韩国 고용24/KSCO、UK/CA/AU/DE/FR/SG/HK/TW）、学术开放课程与数据库（UNESCO ISCED-F、NCES CIP、MIT OCW、OpenStax、MeSH、IUPAC Gold Book v5.0、NIST、OpenAlex、Crossref、arXiv）、架空体系模板（修仙/西幻/科幻/系统无限流/原创建模）与 AI 漫剧/道具可视化矩阵。
+- 新增离线优先查询与校验工具 `tools/knowledge_lookup.py`（支持 `--list-sources`、`--query` 含 L0 高风险升级、`--validate` 及受白名单/超时/重试/缓存约束的 `--live` 开放 API 适配）。
+- 新增 4 条非打包协作路由（`world-modeling`、`global-culture`、`dialect`、`comic-visual`）及 `knowledge_topics` 按需加载表。
+- 新增 `tools/package_skills.py --install-agents` 一键安装 Antigravity / Codex / Qoder 的 `.agents/skills/` 目录，并将 `creative-knowledge/` 纳入 `profession.zip` 与 `factcheck.zip`。
+- 评测题库从 40 题扩至 **52 题**（新增中国冷门职业、美国法医、韩国职场、中国大学专业、量子物理术语、修仙工业化、西幻魔法、月球基地科幻、广西多方言区、AI 漫剧急诊、薪资口径冲突、不存在证书拒答），并附六项质量指标。
+- 新增 [Antigravity 试写与体检报告](docs/ANTIGRAVITY-TRIAL-v1.1.md)。
+
+### Changed
+
+- 增强 `profession`、`factcheck`、`world`、`globalize`、`dialogue`、`memory`、`continuity`、`micro-detail`、`script`、`character` 及 `project-memory.md`、`profession-index.md`，明确职责边界，落实九项方法论修正（L0 高风险例外、来源按事实选级、取消刻板鄙视链、修仙/国外职级去单一化、数字 `real`/`fictional` 双轨、通用库与作品专属卡双层隔离）。
+- 试写发现物理线索易被过度当作排他证据，已在 `mystery` 中补充经 `factcheck` 排除环境替代解释的提示。
+- `tools/build_exports.py`、`web/scripts/build.mjs`、`web/public/logic.mjs`、`tools/check_release.py` 改为递归支持嵌套 `references/` 与 `knowledge_topics` 按需加载；补齐网页英文模式 8 个专项技能标签。
+- 版本号同步升至 `v1.1.0`。
+
+### Testing
+
+- [验收记录](docs/RELEASE-1.1.md) · [试写与体检（悬疑短章 + 强逻辑文章 + 6 题知识实测）](docs/ANTIGRAVITY-TRIAL-v1.1.md) · [原创题库](docs/BENCHMARK.md) · [网页回归](web/TESTING.md)
+
 ## [1.0.0] - 2026-12-28
 
 ### Added

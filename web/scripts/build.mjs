@@ -20,13 +20,18 @@ for (const name of (await readdir(path.join(repo, "skills"))).sort()) {
   skills.push({ name, description, content });
 }
 const references = {};
-for (const name of await readdir(path.join(repo, "references"))) {
-  if (name.endsWith(".md"))
-    references[name] = await readFile(
-      path.join(repo, "references", name),
-      "utf8",
-    );
+async function collectRefs(dir, prefix = "") {
+  for (const entry of (await readdir(dir, { withFileTypes: true })).sort(
+    (a, b) => a.name.localeCompare(b.name),
+  )) {
+    const full = path.join(dir, entry.name);
+    const key = prefix ? `${prefix}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) await collectRefs(full, key);
+    else if (entry.name.endsWith(".md"))
+      references[key] = await readFile(full, "utf8");
+  }
 }
+await collectRefs(path.join(repo, "references"));
 await mkdir(path.join(root, "public"), { recursive: true });
 await writeFile(
   path.join(root, "public", "skills.json"),

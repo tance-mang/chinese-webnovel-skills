@@ -73,6 +73,25 @@ export function ledgerExport(project, tables, markdown = false) {
     .join("\n\n");
 }
 
+const TOPIC_ROUTES = new Set([
+  "profession",
+  "factcheck",
+  "world-modeling",
+  "global-culture",
+  "dialect",
+  "comic-visual",
+  "world",
+  "globalize",
+  "dialogue",
+  "script",
+]);
+
+function normalizeRefKey(raw) {
+  let key = raw.replaceAll("\\", "/").replace(/^(?:\.\.\/)+/, "");
+  if (key.startsWith("references/")) key = key.slice("references/".length);
+  return key;
+}
+
 export function bundle(registry, name, task, includeRefs) {
   const flow = registry.workflows?.routes[name];
   const ids = flow?.skills || [name];
@@ -81,11 +100,21 @@ export function bundle(registry, name, task, includeRefs) {
     .join("\n");
   const refs = new Set(flow?.refs.map((x) => x + ".md") || []);
   if (includeRefs)
-    for (const match of body.matchAll(/([a-z-]+\.md)/g)) refs.add(match[1]);
+    for (const match of body.matchAll(/([a-zA-Z0-9_./-]+\.md)/g)) {
+      const key = normalizeRefKey(match[1]);
+      if (registry.references[key]) refs.add(key);
+    }
+  const lowered = (task || "").toLowerCase();
   if (["profession", "factcheck"].includes(name))
     for (const [key, label] of Object.entries(registry.workflows?.jobs || {}))
-      if (task.includes(label) || task.toLowerCase().includes(key))
+      if ((task || "").includes(label) || lowered.includes(key))
         refs.add("job-" + key + ".md");
+  if (TOPIC_ROUTES.has(name))
+    for (const meta of Object.values(
+      registry.workflows?.knowledge_topics || {},
+    ))
+      if (meta.keywords.some((k) => lowered.includes(k.toLowerCase())))
+        for (const ref of meta.refs) refs.add(ref + ".md");
   return [
     flow?.goal || "",
     body,

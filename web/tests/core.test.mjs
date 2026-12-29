@@ -418,3 +418,28 @@ test("ledger files, cyclic dependencies and article routing", () => {
     /logic-body/,
   );
 });
+test("bundle resolves nested creative-knowledge refs and topic scoping", () => {
+  const registry = {
+    workflows,
+    skills: [
+      {
+        name: "profession",
+        content:
+          "see [IDX](../../references/creative-knowledge/INDEX.md) for info",
+      },
+    ],
+    references: {
+      "profession-index.md": "idx-base",
+      "creative-knowledge/INDEX.md": "ck-index",
+      "creative-knowledge/retrieval/protocol.md": "ck-protocol",
+      "creative-knowledge/sources/cn/occupation.md": "cn-occ-doc",
+      "creative-knowledge/sources/intl/korea.md": "kr-occ-doc",
+      "creative-knowledge/schemas/occupation-card.md": "occ-card-doc",
+    },
+  };
+  const out = bundle(registry, "profession", "中国冷门职业 宠物殡葬师", true);
+  assert.match(out, /ck-index/);
+  assert.match(out, /ck-protocol/);
+  assert.match(out, /cn-occ-doc/);
+  assert.doesNotMatch(out, /kr-occ-doc/);
+});

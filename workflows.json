@@ -74,7 +74,7 @@
       ]
     },
     "profession": {
-      "goal": "按地区与岗位查询职业资料，列未核实项。",
+      "goal": "按地区、年代与 L0-L3 深度查询职业/冷门岗位/专业课程，转化场景并列未核实项。",
       "en": "Professional research",
       "skills": [
         "profession"
@@ -86,14 +86,19 @@
         "专业知识",
         "专业审稿",
         "查职业",
+        "冷门职业",
+        "大学专业",
+        "课程表",
         "professional research"
       ],
       "refs": [
-        "profession-index"
+        "profession-index",
+        "creative-knowledge/INDEX",
+        "creative-knowledge/retrieval/protocol"
       ]
     },
     "factcheck": {
-      "goal": "逐条核对主张、来源、适用日期及数量级。",
+      "goal": "按 A/B/C/D 来源等级核对主张、地区年代、冲突口径及数量级，严禁编造。",
       "en": "Fact checking",
       "skills": [
         "factcheck"
@@ -102,10 +107,15 @@
         "事实核查",
         "核实事实",
         "核对单位",
+        "资料冲突",
+        "来源核验",
         "fact check"
       ],
       "refs": [
-        "fact-review"
+        "fact-review",
+        "creative-knowledge/retrieval/source-tiers",
+        "creative-knowledge/retrieval/conflict-resolution",
+        "creative-knowledge/retrieval/fallback"
       ]
     },
     "multiline": {
@@ -176,6 +186,183 @@
       "refs": [
         "logic-chains"
       ]
+    },
+    "world-modeling": {
+      "goal": "构建修仙、魔法、科幻或系统架空规则表，分离 real 与 fictional。",
+      "en": "World modeling",
+      "skills": [
+        "world",
+        "narrative-logic"
+      ],
+      "keywords": [
+        "修仙工业化",
+        "修仙体系",
+        "魔法学院",
+        "西幻魔法",
+        "科幻参数",
+        "月球基地",
+        "架空规则",
+        "world modeling"
+      ],
+      "refs": [
+        "worldbuilding",
+        "creative-knowledge/schemas/fictional-rule-card"
+      ]
+    },
+    "global-culture": {
+      "goal": "核对目标国家与公司类型的制度、职级、医疗司法与敬语差异。",
+      "en": "Global culture & institutions",
+      "skills": [
+        "globalize",
+        "profession",
+        "dialogue"
+      ],
+      "keywords": [
+        "韩国财阀",
+        "韩国职场",
+        "日本职场",
+        "跨国职场",
+        "美国法医",
+        "海外制度",
+        "global culture"
+      ],
+      "refs": [
+        "bilingual-adaptation",
+        "creative-knowledge/schemas/country-system-card",
+        "creative-knowledge/sources/intl/global-classifications"
+      ]
+    },
+    "dialect": {
+      "goal": "确认方言片区、年龄与年代，按四层语层与三点式法配置对白。",
+      "en": "Dialect & registers",
+      "skills": [
+        "dialogue",
+        "globalize"
+      ],
+      "keywords": [
+        "方言",
+        "桂柳话",
+        "白话",
+        "敬语",
+        "社会语层",
+        "地方语言",
+        "dialect"
+      ],
+      "refs": [
+        "dialogue-library",
+        "creative-knowledge/sources/cn/language-and-dialect"
+      ]
+    },
+    "comic-visual": {
+      "goal": "将专业流程、道具与权限转化为漫剧分镜动作、画面文字与短对白。",
+      "en": "Comic drama visualization",
+      "skills": [
+        "script",
+        "profession",
+        "micro-detail"
+      ],
+      "keywords": [
+        "ai漫剧",
+        "漫剧分镜",
+        "短剧可视化",
+        "职业分镜",
+        "comic visual"
+      ],
+      "refs": [
+        "script-format",
+        "creative-knowledge/sources/media/comic-drama-visualization",
+        "creative-knowledge/sources/media/screen-and-props"
+      ]
+    }
+  },
+  "knowledge_topics": {
+    "cn-occupation": {
+      "keywords": ["中国职业", "冷门职业", "新职业", "宠物殡葬", "职业分类大典", "技能标准", "职称", "osta", "mohrss"],
+      "refs": ["creative-knowledge/sources/cn/occupation", "creative-knowledge/schemas/occupation-card"]
+    },
+    "cn-education": {
+      "keywords": ["本科", "研究生", "高职", "大一", "大二", "大三", "大四", "生物医学工程", "专业目录", "培养方案", "教育部", "大学专业"],
+      "refs": ["creative-knowledge/sources/cn/education-and-disciplines", "creative-knowledge/schemas/discipline-card"]
+    },
+    "cn-standards": {
+      "keywords": ["行业分类", "gb/t 4754", "国家标准", "统计局", "产业链", "非遗", "考古"],
+      "refs": ["creative-knowledge/sources/cn/standards-and-industry"]
+    },
+    "cn-law": {
+      "keywords": ["中国法", "刑法", "民法", "诉讼", "法院", "检察", "公安", "裁判文书", "律师"],
+      "refs": ["creative-knowledge/sources/cn/law-and-public-service"]
+    },
+    "cn-medicine": {
+      "keywords": ["三甲", "急诊", "卫健委", "门诊", "病房", "医院", "规培", "预检分诊"],
+      "refs": ["creative-knowledge/sources/cn/medicine-and-health"]
+    },
+    "cn-dialect": {
+      "keywords": ["方言", "广西", "桂柳话", "白话", "壮语", "平话", "粤语", "川话", "东北话", "语保"],
+      "refs": ["creative-knowledge/sources/cn/language-and-dialect"]
+    },
+    "intl-us": {
+      "keywords": ["美国", "美剧", "usa", "united states", "o*net", "onet", "bls", "法医病理", "medical examiner", "coroner", "miranda", "at-will"],
+      "refs": ["creative-knowledge/sources/intl/us", "creative-knowledge/schemas/country-system-card"]
+    },
+    "intl-korea": {
+      "keywords": ["韩国", "韩企", "财阀", "keco", "ksco", "work24", "work.go.kr", "科长", "部长", "代理", "韩语敬语"],
+      "refs": ["creative-knowledge/sources/intl/korea", "creative-knowledge/schemas/country-system-card"]
+    },
+    "intl-japan": {
+      "keywords": ["日本", "日企", "job tag", "稟議", "敬语", "课长", "係長", "取締役", "mhlw"],
+      "refs": ["creative-knowledge/sources/intl/japan", "creative-knowledge/schemas/country-system-card"]
+    },
+    "intl-eu": {
+      "keywords": ["欧盟", "欧洲", "德国", "法国", "esco", "berufenet", "ausbildung", "france travail"],
+      "refs": ["creative-knowledge/sources/intl/eu", "creative-knowledge/schemas/country-system-card"]
+    },
+    "intl-uk": {
+      "keywords": ["英国", "nhs", "barrister", "solicitor", "英格兰", "苏格兰"],
+      "refs": ["creative-knowledge/sources/intl/uk", "creative-knowledge/schemas/country-system-card"]
+    },
+    "intl-canada": {
+      "keywords": ["加拿大", "noc 2021", "teer", "魁北克"],
+      "refs": ["creative-knowledge/sources/intl/canada", "creative-knowledge/schemas/country-system-card"]
+    },
+    "intl-other": {
+      "keywords": ["澳大利亚", "澳洲", "新加坡", "香港", "hkqf", "台湾", "skillsfuture", "taiwanjobs", "isco"],
+      "refs": ["creative-knowledge/sources/intl/other-regions", "creative-knowledge/sources/intl/global-classifications"]
+    },
+    "academic-terminology": {
+      "keywords": ["术语在线", "量子", "化学", "iupac", "mesh", "nist", "概念", "公式", "单位", "量纲"],
+      "refs": ["creative-knowledge/sources/academic/terminology"]
+    },
+    "academic-courses": {
+      "keywords": ["课程", "培养方案", "mit ocw", "openstax", "mooc", "nces cip", "isced", "课表"],
+      "refs": ["creative-knowledge/sources/academic/open-courses"]
+    },
+    "academic-papers": {
+      "keywords": ["论文", "文献", "预印本", "arxiv", "openalex", "crossref", "pubmed", "doi", "同行评审"],
+      "refs": ["creative-knowledge/sources/academic/research-databases"]
+    },
+    "fiction-cultivation": {
+      "keywords": ["修仙", "仙侠", "玄幻", "宗门", "金丹", "元婴", "练气", "筑基", "修仙工业化"],
+      "refs": ["creative-knowledge/sources/fiction/cultivation", "creative-knowledge/schemas/fictional-rule-card"]
+    },
+    "fiction-magic": {
+      "keywords": ["西幻", "魔法", "法师塔", "教会", "骑士团", "法术", "魔力"],
+      "refs": ["creative-knowledge/sources/fiction/fantasy-magic", "creative-knowledge/schemas/fictional-rule-card"]
+    },
+    "fiction-scifi": {
+      "keywords": ["科幻", "月球基地", "轨道", "delta-v", "辐射", "脑机", "硬科幻", "近未来", "赛博"],
+      "refs": ["creative-knowledge/sources/fiction/science-fiction", "creative-knowledge/schemas/fictional-rule-card"]
+    },
+    "fiction-system": {
+      "keywords": ["系统流", "无限流", "副本", "规则怪谈", "异能", "面板", "掉落"],
+      "refs": ["creative-knowledge/sources/fiction/system-and-infinite-flow", "creative-knowledge/schemas/fictional-rule-card"]
+    },
+    "fiction-original": {
+      "keywords": ["原创体系", "无等级", "非线性", "造词", "词根"],
+      "refs": ["creative-knowledge/sources/fiction/original-world-modeling", "creative-knowledge/schemas/fictional-rule-card"]
+    },
+    "media-visual": {
+      "keywords": ["漫剧", "分镜", "短剧", "服化道", "镜头", "急诊场景", "道具"],
+      "refs": ["creative-knowledge/sources/media/comic-drama-visualization", "creative-knowledge/sources/media/screen-and-props"]
     }
   },
   "jobs": {

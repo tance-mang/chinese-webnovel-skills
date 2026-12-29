@@ -1,6 +1,6 @@
-# WebNovel Studio v1.0.0
+# WebNovel Studio v1.1.0
 
-47 skills · 63 references
+47 skills · 104 references
 
 ## Skills
 
@@ -18,7 +18,7 @@
 - [emotion](../skills/emotion/SKILL.md) · 中文网文情绪描写（show don't tell）。当用户要把"我很心疼/我好痛苦/他很愤怒"这类直白喊情绪的句子改成可感的描写、要让读者自己感受到情绪、嫌情绪写得太直白/太空/没代入、或要写虐点/感动/紧张等情绪场景时使用。用神态/动作/生理反应/潜台词把情绪演出来，而不是说出来。
 - [english](../skills/english/SKILL.md) · 英文小说原创、中文小说海外改编和忠实翻译。适用于用中文表达创作意图并交付英文正文、译稿或英文投稿材料。
 - [expand](../skills/expand/SKILL.md) · 中文网文正文扩写。当用户要把大纲/章纲写成正文、扩写某一章、续写下一章、把简介扩成场景、或要"按这个细纲写 3000 字"时使用。按平台字数和节奏产出可直接发布的网文正文，保持人设与伏笔连贯。
-- [factcheck](../skills/factcheck/SKILL.md) · 事实核查。核实小说或文章中的外部事实、日期、地理、职业、历史、法律、医学、科学、技术、价格和单位。架空规则自洽交 world。
+- [factcheck](../skills/factcheck/SKILL.md) · 事实核查。核实小说或文章中的外部事实、日期、地理、职业、历史、法律、医学、科学、技术、价格和单位。架空规则自洽交 world，职业资料构建与场景转化交 profession。
 - [fanfic](../skills/fanfic/SKILL.md) · 中文同人文创作与版权合规检测。当用户要写同人文（影视/动漫/小说/游戏 IP 衍生）、问某个同人能不能商用签约、做同人版权风险检测、或需要安全改写规避侵权时使用。结合各平台同人政策给创作方案和合规校验。
 - [genre-style](../skills/genre-style/SKILL.md) · 为英文类型小说选定或调整叙事风格。适用于比较言情、悬疑、LitRPG、成长奇幻等题材，或为写作、审稿和改编建立可复用的类型卡。
 - [globalize](../skills/globalize/SKILL.md) · 将中文小说本地化为英文稿，保留故事因果和人物动机。适用于作者要保留中国背景、做中西混合设定，或迁移到指定海外背景的改编任务。
@@ -38,7 +38,7 @@
 - [native-edit](../skills/native-edit/SKILL.md) · 对英文小说做母语化编辑，识别翻译腔、对白语域、时态视角、节奏、情感连续性和文化语境问题。
 - [outline](../skills/outline/SKILL.md) · 中文网文大纲设计。当用户要写小说大纲、卷纲、章节细纲、规划主线支线、设计伏笔、或安排剧情节奏时使用。从整本书架构到单章细纲分层产出，保证长线连贯与爽点节奏。
 - [plot-twist](../skills/plot-twist/SKILL.md) · 多层反转。设计或诊断单次、连续、嵌套、跨卷反转。普通章尾留问无需反转。
-- [profession](../skills/profession/SKILL.md) · 职业与专业知识。查职业资料、写职业场景、专业审稿。核查单条外部主张用 factcheck。
+- [profession](../skills/profession/SKILL.md) · 职业与专业知识。查现实或冷门职业、跨国岗位、大学专业与课程、学科术语、写职业场景及专业审稿。单条外部主张终审交 factcheck，架空规则交 world，全书前后矛盾交 continuity。
 - [proofread](../skills/proofread/SKILL.md) · 中文网文错别字校对与敏感词/违禁内容过审检查。当用户要查错别字(的地得/在再/做作等)、查敏感词违禁词、投稿前过审自检、问"这段会不会被屏蔽/被标红/过不了审"、或要"像番茄那样标出错字并给一键替换建议"时使用。逐句扫描，给出"原词→建议词"对照供作者一键替换。
 - [review](../skills/review/SKILL.md) · 中文网文审稿与追读诊断。当用户要审稿、检查剧情漏洞、查伏笔有没有回收、人设是否前后一致、爽点密度够不够、或想知道"读者为什么追读会掉/这章为什么留不住人"时使用。产出数据化诊断报告和可执行的修改建议。
 - [script](../skills/script/SKILL.md) · 写剧本（竖屏短剧/影视/广播剧），按正规剧本格式。当用户要写剧本、短剧、分集剧本、把小说改成剧本、写台词本、或问剧本怎么写/格式怎么排时使用。默认竖屏短剧写法，只写镜头能拍到的（动作/对白/音效），不写心理描写，每集强卡点。
@@ -61,6 +61,47 @@
 - [case-studies](../references/case-studies.md) · 爆款拆解案例库（Case Studies）
 - [channel-guide](../references/channel-guide.md) · 男频、女频与跨市场创作选择
 - [continuity-check](../references/continuity-check.md) · 连贯性与逻辑检查库（Continuity & Logic）
+- [creative-knowledge/INDEX](../references/creative-knowledge/INDEX.md) · 全球创作知识与专业术语索引（Creative Knowledge Index）
+- [creative-knowledge/cards/academic/acad-term-0001-biomedical-engineering](../references/creative-knowledge/cards/academic/acad-term-0001-biomedical-engineering.md) · 中国本科生物医学工程（大三五层拆解示范）
+- [creative-knowledge/cards/cn/cn-occ-0001-pet-funeral](../references/creative-knowledge/cards/cn/cn-occ-0001-pet-funeral.md) · 宠物殡葬师（示范卡 · 待当地细则复核）
+- [creative-knowledge/cards/fiction/fiction-rule-0001-industrial-cultivation](../references/creative-knowledge/cards/fiction/fiction-rule-0001-industrial-cultivation.md) · 修仙工业化示例卡（`project_only`）
+- [creative-knowledge/cards/intl/intl-occ-0001-us-forensic-roles](../references/creative-knowledge/cards/intl/intl-occ-0001-us-forensic-roles.md) · 美国法医相关岗位区分（示范卡）
+- [creative-knowledge/cards/language/lang-cn-0001-guangxi-dialect-layers](../references/creative-knowledge/cards/language/lang-cn-0001-guangxi-dialect-layers.md) · 广西具体城市方言核对示范卡
+- [creative-knowledge/retrieval/conflict-resolution](../references/creative-knowledge/retrieval/conflict-resolution.md) · 资料冲突处理协议
+- [creative-knowledge/retrieval/fallback](../references/creative-knowledge/retrieval/fallback.md) · 查不到时的六步降级协议与防编造红线
+- [creative-knowledge/retrieval/freshness](../references/creative-knowledge/retrieval/freshness.md) · 资料时效与复核机制
+- [creative-knowledge/retrieval/protocol](../references/creative-knowledge/retrieval/protocol.md) · 五步自动检索与核验流程
+- [creative-knowledge/retrieval/query-templates](../references/creative-knowledge/retrieval/query-templates.md) · 分领域检索式模板
+- [creative-knowledge/retrieval/source-tiers](../references/creative-knowledge/retrieval/source-tiers.md) · 资料来源等级（A / B / C / D）
+- [creative-knowledge/schemas/country-system-card](../references/creative-knowledge/schemas/country-system-card.md) · 国家与地区制度卡规范
+- [creative-knowledge/schemas/discipline-card](../references/creative-knowledge/schemas/discipline-card.md) · 学科与课程卡扩展规范
+- [creative-knowledge/schemas/fictional-rule-card](../references/creative-knowledge/schemas/fictional-rule-card.md) · 架空设定统一规则卡（12 字段）
+- [creative-knowledge/schemas/occupation-card](../references/creative-knowledge/schemas/occupation-card.md) · 职业卡扩展与场景转化协议
+- [creative-knowledge/schemas/term-card](../references/creative-knowledge/schemas/term-card.md) · 统一术语卡规范与九项规则修正
+- [creative-knowledge/sources/academic/open-courses](../references/creative-knowledge/sources/academic/open-courses.md) · 国际教育分类与开放课程入口
+- [creative-knowledge/sources/academic/research-databases](../references/creative-knowledge/sources/academic/research-databases.md) · 学术文献与研究数据库入口
+- [creative-knowledge/sources/academic/terminology](../references/creative-knowledge/sources/academic/terminology.md) · 国际与中文学科标准术语源
+- [creative-knowledge/sources/cn/education-and-disciplines](../references/creative-knowledge/sources/cn/education-and-disciplines.md) · 中国高校专业、学科与课程资料源
+- [creative-knowledge/sources/cn/language-and-dialect](../references/creative-knowledge/sources/cn/language-and-dialect.md) · 方言、敬语与社会语层模型
+- [creative-knowledge/sources/cn/law-and-public-service](../references/creative-knowledge/sources/cn/law-and-public-service.md) · 中国法律、司法与公共服务制度入口
+- [creative-knowledge/sources/cn/medicine-and-health](../references/creative-knowledge/sources/cn/medicine-and-health.md) · 中国医疗卫生与医院协作参考
+- [creative-knowledge/sources/cn/occupation](../references/creative-knowledge/sources/cn/occupation.md) · 中国现实职业、冷门职业与新职业资料源
+- [creative-knowledge/sources/cn/standards-and-industry](../references/creative-knowledge/sources/cn/standards-and-industry.md) · 中国行业标准与十类写作领域分流
+- [creative-knowledge/sources/fiction/cultivation](../references/creative-knowledge/sources/fiction/cultivation.md) · 修仙、仙侠与玄幻体系建模指南
+- [creative-knowledge/sources/fiction/fantasy-magic](../references/creative-knowledge/sources/fiction/fantasy-magic.md) · 西幻与魔法体系建模指南
+- [creative-knowledge/sources/fiction/original-world-modeling](../references/creative-knowledge/sources/fiction/original-world-modeling.md) · 原创世界观建模与自造词规范
+- [creative-knowledge/sources/fiction/science-fiction](../references/creative-knowledge/sources/fiction/science-fiction.md) · 科幻与未来技术约束指南
+- [creative-knowledge/sources/fiction/system-and-infinite-flow](../references/creative-knowledge/sources/fiction/system-and-infinite-flow.md) · 系统流、无限流与异能规则表
+- [creative-knowledge/sources/intl/canada](../references/creative-knowledge/sources/intl/canada.md) · 加拿大职业与制度资料源
+- [creative-knowledge/sources/intl/eu](../references/creative-knowledge/sources/intl/eu.md) · 欧盟及德法职业与制度资料源
+- [creative-knowledge/sources/intl/global-classifications](../references/creative-knowledge/sources/intl/global-classifications.md) · 跨国职业坐标系与三条硬规则
+- [creative-knowledge/sources/intl/japan](../references/creative-knowledge/sources/intl/japan.md) · 日本职业、职场与敬语资料源
+- [creative-knowledge/sources/intl/korea](../references/creative-knowledge/sources/intl/korea.md) · 韩国职业、职场与敬语资料源
+- [creative-knowledge/sources/intl/other-regions](../references/creative-knowledge/sources/intl/other-regions.md) · 澳大利亚、新加坡、香港、台湾及其他地区入口
+- [creative-knowledge/sources/intl/uk](../references/creative-knowledge/sources/intl/uk.md) · 英国职业与制度资料源
+- [creative-knowledge/sources/intl/us](../references/creative-knowledge/sources/intl/us.md) · 美国职业与制度资料源
+- [creative-knowledge/sources/media/comic-drama-visualization](../references/creative-knowledge/sources/media/comic-drama-visualization.md) · AI 漫剧与竖屏短剧职业可视化矩阵
+- [creative-knowledge/sources/media/screen-and-props](../references/creative-knowledge/sources/media/screen-and-props.md) · 剧本与小说场景的可见道具与空间转化
 - [dark-style](../references/dark-style.md) · 暗黑/灰度风格 + 双版本输出（Dark Style）
 - [decision-lab](../references/decision-lab.md) · 看不见对方底牌的排练
 - [detail-ledger](../references/detail-ledger.md) · 细节的两次阅读

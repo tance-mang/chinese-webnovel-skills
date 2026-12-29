@@ -56,12 +56,20 @@ def build_skills():
         out.append(f"\n\n{'='*60}\n## 技能：{name}\n**触发场景**：{desc}\n\n{export_links(body, f)}")
     return '\n'.join(out), len(files)
 
+def ref_files():
+    from pathlib import Path
+    refs_dir = Path(ROOT) / 'references'
+    return sorted(refs_dir.rglob('*.md'), key=lambda p: p.relative_to(refs_dir).as_posix())
+
+
 def build_references():
+    from pathlib import Path
+    refs_dir = Path(ROOT) / 'references'
     out = [f"# 网文工坊 v{version()} · 知识库合集\n",
            "> 本文件由 tools/build_exports.py 自动生成。供各技能调用的网文 know-how。\n"]
-    files = sorted(glob.glob(os.path.join(ROOT, 'references', '*.md')))
+    files = ref_files()
     for f in files:
-        out.append(f"\n\n{'='*60}\n{export_links(read(f), f)}")
+        out.append(f"\n\n{'='*60}\n{export_links(read(str(f)), str(f))}")
     return '\n'.join(out), len(files)
 
 def main():
@@ -75,7 +83,8 @@ def main():
         f.write(refs_md)
     from pathlib import Path
     root = Path(ROOT)
-    refs = sorted((root / 'references').glob('*.md'))
+    refs_dir = root / 'references'
+    refs = ref_files()
     skills = sorted((root / 'skills').glob('*/SKILL.md'))
     lines = [f"# WebNovel Studio v{version()}\n", f"{nskills} skills · {nrefs} references\n", "## Skills\n"]
     for path in skills:
@@ -83,8 +92,10 @@ def main():
         lines.append(f"- [{name}](../skills/{name}/SKILL.md) · {desc}")
     lines.append("\n## References\n")
     for path in refs:
+        rel = path.relative_to(refs_dir).as_posix()
+        stem = rel[:-3] if rel.endswith('.md') else path.stem
         title = next((l[2:] for l in read(path).splitlines() if l.startswith('# ')), path.stem)
-        lines.append(f"- [{path.stem}](../references/{path.name}) · {title}")
+        lines.append(f"- [{stem}](../references/{rel}) · {title}")
     (root / 'exports' / 'catalog.md').write_text('\n'.join(lines)+'\n', encoding='utf-8')
     # 版本号
     try:

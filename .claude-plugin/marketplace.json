@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "中文网文写作 Claude Code 插件市场",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "webnovel",
       "source": "./",
       "description": "中英文小说、剧本、漫剧分镜与文章写作。支持强逻辑推演、悬疑反转、群像、职业资料、长篇档案、教学及投稿。",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "tance-mang"
       },

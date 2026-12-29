@@ -13,7 +13,7 @@ Choose a tool, review the request, then send it to your provider or copy the pro
 
 [打开创作网页](https://webnovel-studio-6js.pages.dev/) · [隐私与安全说明](SECURITY.md) · [实测记录](TESTING.md) · [调研与范围](RESEARCH.md)
 
-白色创作工作台，无广告、不强制账号、自带 API。直接复用仓库的 47 个 Skill 和 63 份参考库，保留原有 Claude Code 插件、CLI 和 Python 工具。
+白色创作工作台，无广告、不强制账号、自带 API。直接复用仓库的 47 个 Skill 和 104 份参考库，保留原有 Claude Code 插件、CLI 和 Python 工具。
 
 ## 创作首页与类型入口
 

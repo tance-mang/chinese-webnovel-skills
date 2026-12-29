@@ -9,6 +9,8 @@ description: 中文网文世界观先行搭建。当用户写玄幻/仙侠/历�
 
 给规则编号，列适用人群、触发、代价、可观察反例和生效卷章。规则怪谈分开告示与实际规律，无限流逐次写清重置和继承。改变规则前回放旧事件，给出受影响的资源、阵营和结局，未经同意保留旧版。
 
+**架空建模与现实边界**：现实职业/职级/常用修仙阶梯只是可选参考，非唯一标准；允许非线性或完全原创体系。涉及现实物理、医学或工程数字须标 `real` 交 `factcheck` 核验，作者自定参数标 `fictional` 并按 [12 字段规则卡](../../references/creative-knowledge/schemas/fictional-rule-card.md) 归入作品专属档案（`project_only`）。按题材选读：[修仙玄幻](../../references/creative-knowledge/sources/fiction/cultivation.md)、[西幻魔法](../../references/creative-knowledge/sources/fiction/fantasy-magic.md)、[科幻未来](../../references/creative-knowledge/sources/fiction/science-fiction.md)、[系统与无限流](../../references/creative-knowledge/sources/fiction/system-and-infinite-flow.md)、[原创建模与造词](../../references/creative-knowledge/sources/fiction/original-world-modeling.md)。
+
 
 强设定题材（玄幻/仙侠/历史/战争/末世/电竞）大多**世界观先行**：先搭世界规则，人物再在里面活动，才不逻辑崩。本技能帮你把世界搭成**可存档、随剧情变化、能约束人物**的体系，而不是写完就忘的背景板。
 

@@ -2,7 +2,7 @@
 
 # 网文工坊 · WebNovel Studio
 
-**[v1.0.0 · 首个正式版](https://github.com/tance-mang/chinese-webnovel-skills/releases/tag/v1.0.0)** · [打开网页创作工作台](https://webnovel-studio-6js.pages.dev/) · [测试记录](docs/RELEASE-1.md) · [Codex / Antigravity / Qoder](docs/AGENTS-SETUP.md)
+**[v1.1.0 · 全球创作知识引擎](https://github.com/tance-mang/chinese-webnovel-skills/releases/tag/v1.1.0)** · [打开网页创作工作台](https://webnovel-studio-6js.pages.dev/) · [验收记录](docs/RELEASE-1.1.md) · [试写体检](docs/ANTIGRAVITY-TRIAL-v1.1.md) · [Codex / Antigravity / Qoder](docs/AGENTS-SETUP.md)
 
 **中英文小说、剧本与逻辑写作工具**
 Claude Code 插件 · 也可用于 ChatGPT / DeepSeek / Gemini / Kimi 等兼容模型
@@ -12,8 +12,8 @@ Claude Code 插件 · 也可用于 ChatGPT / DeepSeek / Gemini / Kimi 等兼容�
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code Plugin](https://img.shields.io/badge/Claude%20Code-Plugin-blueviolet)](https://code.claude.com)
 [![Skills](https://img.shields.io/badge/skills-47-brightgreen)](#-47-个技能)
-[![Version](https://img.shields.io/badge/version-1.0.0-blue)](https://github.com/tance-mang/chinese-webnovel-skills/releases/tag/v1.0.0)
-[![References](https://img.shields.io/badge/references-63-blue)](exports/catalog.md#references)
+[![Version](https://img.shields.io/badge/version-1.1.0-blue)](https://github.com/tance-mang/chinese-webnovel-skills/releases/tag/v1.1.0)
+[![References](https://img.shields.io/badge/references-104-blue)](exports/catalog.md#references)
 [![CI](https://github.com/tance-mang/chinese-webnovel-skills/actions/workflows/web.yml/badge.svg?branch=main)](https://github.com/tance-mang/chinese-webnovel-skills/actions/workflows/web.yml)
 [![Awesome LLM Projects](https://awesome-llm.su/badge/tance-mang/chinese-webnovel-skills.svg)](https://awesome-llm.su/en/projects/tance-mang/chinese-webnovel-skills)
 [![Models](https://img.shields.io/badge/AI-Claude·ChatGPT·DeepSeek·Gemini·Kimi-orange)](#-支持哪些-ai不止-claude)
@@ -23,7 +23,7 @@ Claude Code 插件 · 也可用于 ChatGPT / DeepSeek / Gemini / Kimi 等兼容�
 
 </div>
 
-**v1.0.0 新增**　从结局反推大纲，为悬疑设计竞争解释，检查多层反转、群像交汇和人物决策。八个专项技能覆盖细节、职业与核查，也能单独审文章论证。11 张推演表按需使用，作者确认后才写入正式设定。
+**v1.1.0 新增**　上线共享**全球创作知识与专业术语引擎**（[总索引](references/creative-knowledge/INDEX.md) · [权威源注册表](references/creative-knowledge/sources/sources.yaml)），覆盖中国/美/韩/日/欧/英/加/澳/新/港澳台职业、大学专业与课程、科学术语、修仙/魔法/科幻/系统架空模板、四层方言语层与 AI 漫剧可视化。不新增重复技能，保持 47 个技能，知识库扩充至 **104 份**，评测题库扩至 **52 题**；附 `tools/knowledge_lookup.py` 与 Antigravity 一键安装指令。
 
 ---
 
@@ -228,13 +228,13 @@ python webnovel.py          # Windows 也可直接双击 cli/启动.bat
 
 ## 📚 知识库
 
-[完整分类目录与源文件](exports/catalog.md#references) · 63 份参考资料
+[完整分类目录与源文件](exports/catalog.md#references) · 104 份参考资料
 
 |分类|重点内容|
 |---|---|
 |构思与题材|[Genre library](references/genre-library.md) · [Outline & world](references/worldbuilding.md) · [Hooks](references/hook-library.md)|
 |推演与反转|[Logic](references/logic-chains.md) · [Mystery](references/mystery-contracts.md) · [Twists](references/turn-design.md) · [Decisions](references/decision-lab.md) · [Timelines](references/weaving.md) · [Details](references/detail-ledger.md)|
-|职业与核查|[20 个领域](references/profession-index.md) · [Fact review](references/fact-review.md)|
+|全球知识引擎|[总索引](references/creative-knowledge/INDEX.md) · [权威源注册表](references/creative-knowledge/sources/sources.yaml) · [美国基线 20 卡](references/profession-index.md) · [Fact review](references/fact-review.md)|
 |创作档案|[Memory](references/project-memory.md) · [Markdown](templates/logic.md) · [JSON](templates/logic.json)|
 |表达与投稿|[Voice](references/human-texture.md) · [Screenplays](references/script-format.md) · [Localization](references/bilingual-adaptation.md) · [Platforms](references/overseas-platforms.md)|
 

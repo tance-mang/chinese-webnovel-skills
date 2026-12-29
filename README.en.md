@@ -2,7 +2,7 @@
 
 # WebNovel Studio · 网文工坊
 
-**[v1.0.0 · First stable release](https://github.com/tance-mang/chinese-webnovel-skills/releases/tag/v1.0.0)** · [Web Studio](https://webnovel-studio-6js.pages.dev/) · [Tests](docs/RELEASE-1.md) · [Codex / Antigravity / Qoder](docs/AGENTS-SETUP.md)
+**[v1.1.0 · Global Creative Knowledge Engine](https://github.com/tance-mang/chinese-webnovel-skills/releases/tag/v1.1.0)** · [Web Studio](https://webnovel-studio-6js.pages.dev/) · [Release checks](docs/RELEASE-1.1.md) · [Trial audit](docs/ANTIGRAVITY-TRIAL-v1.1.md) · [Codex / Antigravity / Qoder](docs/AGENTS-SETUP.md)
 
 **Chinese and English fiction, screenplays and logical storytelling**
 Claude Code plugin · also works with ChatGPT / DeepSeek / Gemini / Kimi and compatible models
@@ -12,8 +12,8 @@ Idea → Spark → Outline → Killer opening → Golden-finger → Characters �
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code Plugin](https://img.shields.io/badge/Claude%20Code-Plugin-blueviolet)](https://code.claude.com)
 [![Skills](https://img.shields.io/badge/skills-47-brightgreen)](#-47-skills)
-[![Version](https://img.shields.io/badge/version-1.0.0-blue)](https://github.com/tance-mang/chinese-webnovel-skills/releases/tag/v1.0.0)
-[![References](https://img.shields.io/badge/references-63-blue)](exports/catalog.md#references)
+[![Version](https://img.shields.io/badge/version-1.1.0-blue)](https://github.com/tance-mang/chinese-webnovel-skills/releases/tag/v1.1.0)
+[![References](https://img.shields.io/badge/references-104-blue)](exports/catalog.md#references)
 [![CI](https://github.com/tance-mang/chinese-webnovel-skills/actions/workflows/web.yml/badge.svg?branch=main)](https://github.com/tance-mang/chinese-webnovel-skills/actions/workflows/web.yml)
 [![Awesome LLM Projects](https://awesome-llm.su/badge/tance-mang/chinese-webnovel-skills.svg)](https://awesome-llm.su/en/projects/tance-mang/chinese-webnovel-skills)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-success)](#-contributing)
@@ -22,7 +22,7 @@ Idea → Spark → Outline → Killer opening → Golden-finger → Characters �
 
 </div>
 
-**New in v1.0.0** · Eight specialist skills for reverse outlines, mystery, twists, decisions, parallel plots, details, professions and fact checking. Review arguments without a fiction template. Keep evidence, reveals and character knowledge in 11 optional tables.
+**New in v1.1.0** · Shared **Global Creative Knowledge & Terminology Engine** ([INDEX](references/creative-knowledge/INDEX.md) · [source registry](references/creative-knowledge/sources/sources.yaml)) covering Chinese, US, Korea, Japan, EU, UK, Canada, AU/SG/HK/TW occupations, academic majors & terminology, cultivation/magic/sci-fi/system modeling templates, 4-layer dialect registers and AI comic-drama visualization. 47 skills (zero duplicates), **104 references**, **52 benchmark cases**, `tools/knowledge_lookup.py` and one-command `.agents/skills/` install.
 
 ---
 
@@ -191,13 +191,13 @@ Start with `/webnovel:english` and choose `original`, `adapt`, or `translate`. U
 
 ## 📚 Knowledge base
 
-[Full linked index](exports/catalog.md#references) · 63 references
+[Full linked index](exports/catalog.md#references) · 104 references
 
 |Topic|Resources|
 |---|---|
 |Planning|[Genre library](references/genre-library.md) · [Outline & world](references/worldbuilding.md) · [Hooks](references/hook-library.md)|
 |Story logic|[Logic](references/logic-chains.md) · [Mystery](references/mystery-contracts.md) · [Twists](references/turn-design.md) · [Decisions](references/decision-lab.md) · [Timelines](references/weaving.md) · [Details](references/detail-ledger.md)|
-|Research|[20 fields](references/profession-index.md) · [Fact review](references/fact-review.md)|
+|Global Knowledge Engine|[INDEX](references/creative-knowledge/INDEX.md) · [Source registry](references/creative-knowledge/sources/sources.yaml) · [20 US baseline cards](references/profession-index.md) · [Fact review](references/fact-review.md)|
 |Records|[Memory](references/project-memory.md) · [Markdown](templates/logic.md) · [JSON](templates/logic.json)|
 |Writing & publishing|[Voice](references/human-texture.md) · [Screenplays](references/script-format.md) · [Localization](references/bilingual-adaptation.md) · [Platforms](references/overseas-platforms.md)|
 

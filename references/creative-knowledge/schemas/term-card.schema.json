@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/tance-mang/chinese-webnovel-skills/references/creative-knowledge/schemas/term-card.schema.json",
+  "title": "Creative Knowledge Term Card",
+  "description": "Unified base fields plus typed extensions for WebNovel Studio knowledge cards.",
+  "type": "object",
+  "required": [
+    "id",
+    "card_type",
+    "term",
+    "aliases",
+    "language",
+    "country_region",
+    "domain",
+    "subdomain",
+    "status",
+    "definition",
+    "level",
+    "sources",
+    "confidence",
+    "confidence_reason",
+    "valid_from",
+    "valid_to",
+    "misuse_risk",
+    "related_terms",
+    "author_approval",
+    "archive_scope"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)+$"
+    },
+    "card_type": {
+      "type": "string",
+      "enum": [
+        "occupation",
+        "discipline",
+        "country_system",
+        "dialect_language",
+        "fictional_rule",
+        "media_scene"
+      ]
+    },
+    "term": { "type": "string", "minLength": 1 },
+    "aliases": { "type": "array", "items": { "type": "string" } },
+    "language": { "type": "string", "minLength": 2 },
+    "country_region": { "type": "string", "minLength": 1 },
+    "domain": { "type": "string", "minLength": 1 },
+    "subdomain": { "type": "string", "minLength": 1 },
+    "status": {
+      "type": "string",
+      "enum": [
+        "real",
+        "historical",
+        "disputed",
+        "inferred",
+        "fictional",
+        "inspired-by-real"
+      ]
+    },
+    "definition": { "type": "string", "minLength": 1 },
+    "level": {
+      "type": "string",
+      "enum": ["L0", "L1", "L2", "L3"]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "authority", "url", "checked_at", "supports"],
+        "properties": {
+          "title": { "type": "string", "minLength": 1 },
+          "authority": { "type": "string", "enum": ["A", "B", "C", "D"] },
+          "url": { "type": "string" },
+          "publisher": { "type": "string" },
+          "published_at": { "type": "string" },
+          "checked_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "supports": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["high", "medium", "low"]
+    },
+    "confidence_reason": { "type": "string", "minLength": 1 },
+    "valid_from": { "type": "string" },
+    "valid_to": { "type": "string" },
+    "misuse_risk": { "type": "string", "minLength": 1 },
+    "related_terms": { "type": "array", "items": { "type": "string" } },
+    "author_approval": {
+      "type": "string",
+      "enum": ["draft", "pending", "confirmed", "discarded"]
+    },
+    "archive_scope": {
+      "type": "string",
+      "enum": ["general", "project_only"]
+    },
+    "occupation": {
+      "type": "object",
+      "properties": {
+        "duties": { "type": "array", "items": { "type": "string" } },
+        "authority_limits": { "type": "array", "items": { "type": "string" } },
+        "workflow": { "type": "array", "items": { "type": "string" } },
+        "tools": { "type": "array", "items": { "type": "string" } },
+        "environment": { "type": "string" },
+        "qualifications": { "type": "string" },
+        "ranks": { "type": "string" },
+        "risks_taboos": { "type": "array", "items": { "type": "string" } },
+        "handoffs": { "type": "array", "items": { "type": "string" } },
+        "shop_talk": { "type": "array", "items": { "type": "string" } },
+        "role_frictions": { "type": "array", "items": { "type": "string" } },
+        "misconceptions": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "discipline": {
+      "type": "object",
+      "properties": {
+        "discipline_group": { "type": "string" },
+        "major_catalog": { "type": "string" },
+        "courses": { "type": "array", "items": { "type": "string" } },
+        "concepts": { "type": "array", "items": { "type": "string" } },
+        "research_methods": { "type": "array", "items": { "type": "string" } },
+        "units_or_formulas": { "type": "array", "items": { "type": "string" } },
+        "applicability_conditions": { "type": "string" }
+      }
+    },
+    "country_system": {
+      "type": "object",
+      "properties": {
+        "country": { "type": "string" },
+        "region": { "type": "string" },
+        "era": { "type": "string" },
+        "authority_body": { "type": "string" },
+        "procedure": { "type": "array", "items": { "type": "string" } },
+        "rights_obligations": { "type": "array", "items": { "type": "string" } },
+        "regional_variance": { "type": "string" }
+      }
+    },
+    "dialect_language": {
+      "type": "object",
+      "properties": {
+        "variety": { "type": "string" },
+        "subregion": { "type": "string" },
+        "phonology_notes": { "type": "string" },
+        "lexical_examples": { "type": "array", "items": { "type": "string" } },
+        "pragmatics": { "type": "string" },
+        "speaker_constraints": { "type": "string" }
+      }
+    },
+    "fictional_rule": {
+      "type": "object",
+      "properties": {
+        "setting_id": { "type": "string" },
+        "scope": { "type": "string" },
+        "rule": { "type": "string" },
+        "trigger": { "type": "string" },
+        "cost": { "type": "string" },
+        "limit": { "type": "string" },
+        "counter": { "type": "string" },
+        "exception": { "type": "string" },
+        "evidence_in_story": { "type": "string" },
+        "first_used": { "type": "string" }
+      }
+    },
+    "media_scene": {
+      "type": "object",
+      "properties": {
+        "scene_purpose": { "type": "string" },
+        "visible_props": { "type": "array", "items": { "type": "string" } },
+        "actions": { "type": "array", "items": { "type": "string" } },
+        "camera_information": { "type": "array", "items": { "type": "string" } },
+        "production_constraints": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}
