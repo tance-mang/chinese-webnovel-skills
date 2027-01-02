@@ -21,7 +21,7 @@
 
 ### Testing
 
-- [验收记录](docs/RELEASE-1.1.md) · [试写与体检（悬疑短章 + 强逻辑文章 + 6 题知识实测）](docs/ANTIGRAVITY-TRIAL-v1.1.md) · [原创题库](docs/BENCHMARK.md) · [网页回归](web/TESTING.md)
+- [验收记录](docs/RELEASE-1.1.md) · [试写与体检（悬疑短章 + 强逻辑文章 + 6 题知识实测）](docs/ANTIGRAVITY-TRIAL-v1.1.md) · [原创题库](docs/BENCHMARK.md) · 网页端已迁移至独立私有仓库
 
 ## [1.0.0] - 2026-12-28
 
@@ -41,7 +41,7 @@
 
 ### Testing
 
-- [验收记录](docs/RELEASE-1.md) · [原创题库](docs/BENCHMARK.md) · [网页回归](web/TESTING.md)
+- [验收记录](docs/RELEASE-1.md) · [原创题库](docs/BENCHMARK.md) · 网页回归（原 `web/TESTING.md`，网页源码已迁至独立私有仓库）
 
 ### 前期主线变更
 

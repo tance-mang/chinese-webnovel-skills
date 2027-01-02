@@ -33,7 +33,7 @@ Idea → Spark → Outline → Killer opening → Golden-finger → Characters �
 
 ## 📑 Table of Contents
 
-- [Web workspace](web/README.md)
+- [Web workspace](https://webnovel-studio-6js.pages.dev/)
 
 - [Why use it](#-why-use-it)
 - [Install](#-install)
@@ -83,7 +83,7 @@ Restart the session. Verify by typing `/webnovel:idea`.
 /plugin install webnovel@webnovel-studio
 ```
 
-**C. [Web Studio](https://webnovel-studio-6js.pages.dev/)** · No installation or account. Manage projects and write long or short fiction, scripts, comic storyboards and English prose. Select specialist workflows from the writing toolkit. Use your own key or export a prompt. Your browser profile holds local work and its key. There is no cloud sync. Back up before clearing data. Ordinary backups are plaintext and omit saved API keys. Your chosen provider receives the approved text and may charge fees. [Local setup](web/README.md) · [Privacy](web/SECURITY.md).
+**C. [Web Studio](https://webnovel-studio-6js.pages.dev/)** · No installation or account. Manage projects and write long or short fiction, scripts, comic storyboards and English prose. Select specialist workflows from the writing toolkit. Use your own key or export a prompt. Your browser profile holds local work and its key. There is no cloud sync. Back up before clearing data. Ordinary backups are plaintext and omit saved API keys. Your chosen provider receives the approved text and may charge fees. The web frontend is maintained in a separate private repository; open the link above directly.
 
 ## 🌐 Supported AIs (not Claude-only)
 
@@ -205,11 +205,6 @@ Start with `/webnovel:english` and choose `original`, `adapt`, or `translate`. U
 
 ```
 chinese-webnovel-skills/
-├── web/                     # local encrypted workspace, deployment, guide and tests
-│   ├── public/              # HTML / CSS / JS / PWA
-│   ├── scripts/             # build / loopback connector
-│   ├── tests/               # offline functional tests
-│   └── start.bat            # Windows local launcher
 ├── .claude-plugin/
 │   ├── plugin.json          # plugin manifest
 │   └── marketplace.json     # marketplace manifest

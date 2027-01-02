@@ -50,25 +50,16 @@ def main():
     plugin = data('.claude-plugin/plugin.json')
     market = data('.claude-plugin/marketplace.json')
     version = plugin['version']
-    lock = data('web/package-lock.json')
-    web = data('web/dist/skills.json')
     catalog = data('workflows.json')
-    for other in [market['metadata']['version'], market['plugins'][0]['version'],
-                  data('web/package.json')['version'], lock['version'],
-                  lock['packages']['']['version'], web['version']]:
+    for other in [market['metadata']['version'], market['plugins'][0]['version']]:
         check(version == other, f'Version mismatch {other}')
     check(plugin['name'] == market['plugins'][0]['name'] and plugin['license'] == 'MIT', 'Plugin identity')
     check(re.fullmatch(r'\d+\.\d+\.\d+', version), 'Expected stable version')
     check(f'[{version}]' in read('CHANGELOG.md').split('## [', 1)[0] or
           read('CHANGELOG.md').split('## [', 1)[1].startswith(version + ']'), 'Changelog')
-    check('v'+version in read('web/dist/home.mjs'), 'Home version')
-    check('v'+version in read('web/dist/index.html') and version in read('web/dist/sw.js'), 'Web version')
-    check(web['workflows'] == catalog, 'Web workflow registry')
     skills = {p.parent.name: read(p) for p in root.glob('skills/*/SKILL.md')}
     refs_dir = root / 'references'
     refs = {p.relative_to(refs_dir).as_posix(): read(p) for p in refs_dir.rglob('*.md')}
-    check(refs == web['references'], 'Web reference content')
-    check(skills == {s['name']: s['content'] for s in web['skills']}, 'Web skills')
     for name, content in skills.items():
         header = yaml.safe_load(content.split('---', 2)[1])
         check(header['name'] == name and re.fullmatch('[a-z0-9-]{1,64}', name)

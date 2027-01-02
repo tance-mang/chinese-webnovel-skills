@@ -32,7 +32,7 @@ Claude Code 插件 · 也可用于 ChatGPT / DeepSeek / Gemini / Kimi 等兼容�
 
 ## 📑 目录
 
-- [网页创作工作台](web/README.md)
+- [网页创作工作台](https://webnovel-studio-6js.pages.dev/)
 
 - [为什么用它](#-为什么用它)
 - [安装](#-安装详细)
@@ -89,7 +89,7 @@ python webnovel.py          # Windows 也可直接双击 cli/启动.bat
 
 **C. [网页创作工作台](https://webnovel-studio-6js.pages.dev/)**
 
-免安装、免注册、无广告。管理多部作品，写长篇、短篇、剧本、漫剧分镜或英文小说。创作工具箱可选专项流程和参考资料。自带 API Key，也可只复制指令。作品和本机密钥保存在当前浏览器配置中，共用该配置的人可以打开。不同浏览器不自动同步。普通备份是明文，不含应用保存的 API Key，可选加密备份。确认发送后所选服务商会收到相应内容，可能计费。[本地部署](web/README.md) · [隐私边界](web/SECURITY.md)
+免安装、免注册、无广告。管理多部作品，写长篇、短篇、剧本、漫剧分镜或英文小说。创作工具箱可选专项流程和参考资料。自带 API Key，也可只复制指令。作品和本机密钥保存在当前浏览器配置中，共用该配置的人可以打开。不同浏览器不自动同步。普通备份是明文，不含应用保存的 API Key，可选加密备份。确认发送后所选服务商会收到相应内容，可能计费。网页前端源码已独立托管于私有仓库，点击上方链接即可直接使用。
 
 ## 🚀 安装（详细）
 
@@ -242,11 +242,6 @@ python webnovel.py          # Windows 也可直接双击 cli/启动.bat
 
 ```
 chinese-webnovel-skills/
-├── web/                     # 本地加密网页、Cloudflare 部署、使用与测试说明
-│   ├── public/              # HTML / CSS / JS / PWA
-│   ├── scripts/             # build / loopback connector
-│   ├── tests/               # offline functional tests
-│   └── start.bat            # Windows local launcher
 ├── .claude-plugin/
 │   ├── plugin.json          # 插件清单
 │   └── marketplace.json     # 插件市场清单
